@@ -15,7 +15,8 @@ except ImportError:
 
 import time
 VER = int(time.time())
-RESUME = "https://docs.google.com/document/d/1yvKBf5hrq4VFkRg4mFyIfYksxdkCLVXLtaU_foDh9WQ/edit?usp=sharing"
+RESUME = "Rhyan-Shah-Resume.pdf"
+SHOW_DRAFTS = False   # True shows the [FILL IN: ...] prompts as dashed notes (for local editing only)
 LINKEDIN = "https://www.linkedin.com/in/rhyan-shah-449252282/"
 
 e = html.escape
@@ -53,7 +54,8 @@ def para(t):
         if not s:
             continue
         if s.startswith("[FILL IN"):
-            out.append(f'<p class="draft">{e(s[1:-1])}</p>')
+            if SHOW_DRAFTS:
+                out.append(f'<p class="draft">{e(s[1:-1])}</p>')
         else:
             out.append(f"<p>{e(s)}</p>")
     return "".join(out)
@@ -62,6 +64,8 @@ def blocks(items):
     """items: list of (LABEL, text) or (LABEL, [award, ...])"""
     out = []
     for label, body in items:
+        if isinstance(body, str) and not para(body):
+            continue   # block is only an unfinished draft prompt
         out.append(f"<h4>{e(label)}</h4>")
         if isinstance(body, list):
             out.append('<ul class="awards">' + "".join(f"<li>{e(a)}</li>" for a in body) + "</ul>")
@@ -104,6 +108,16 @@ def banner(file, title, kicker="", back=None, lead="", facts=None):
         f = '<dl class="facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(v)}</dd></div>" for a, v in facts) + "</dl>"
     pic = f'<div class="wrap"><div class="ph-img">{img(file, "", zoom=False, lazy=False)}</div></div>' if file else ""
     return f'<header class="ph"><div class="wrap">{b}{k}<h1>{e(title)}</h1>{l}{f}</div>{pic}</header>'
+
+def pager(prev=None, nxt=None):
+    """Prev / next links at the bottom of a detail page. Each is (href, label, title)."""
+    def one(x, cls, arrow_l, arrow_r):
+        if not x:
+            return "<span></span>"
+        return (f'<a class="pg {cls}" href="{x[0]}"><span class="pg-k">{arrow_l}{e(x[1])}{arrow_r}</span>'
+                f'<span class="pg-t">{e(x[2])}</span></a>')
+    return ('<section class="sec"><div class="wrap"><nav class="pager" aria-label="More">'
+            + one(prev, "prev", "&larr; ", "") + one(nxt, "next", "", " &rarr;") + "</nav></div></section>")
 
 def intro(text, sub=""):
     s = f" {e(sub)}" if sub else ""
@@ -164,6 +178,7 @@ home = f"""
     <div class="hero-text">
       <p class="kicker">Mechanical Engineering · UC Berkeley</p>
       <h1>Rhyan<br>Shah</h1>
+      <p class="status"><span class="dot"></span>Incoming at SpaceX &amp; Tesla</p>
       <p class="lede">Welcome to my website and engineering portfolio! I love turning ideas into things I can build, test, and make better.</p>
       <div class="actions">
         <a class="btn" href="projects.html">View projects</a>
@@ -187,18 +202,27 @@ home = f"""
     <p>I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
     <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
     <dl class="facts compact">
-      <div><dt>Studying</dt><dd>Mechanical Engineering</dd></div>
-      <div><dt>Team</dt><dd>Berkeley Formula Racing</dd></div>
-      <div><dt>Robotics</dt><dd>9 VEX seasons</dd></div>
+      <div><dt>Degree</dt><dd>B.S. Mechanical Engineering</dd></div>
+      <div><dt>Minor</dt><dd>EECS</dd></div>
+      <div><dt>Graduating</dt><dd>May 2028</dd></div>
     </dl>
   </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <ul class="stats">
+    <li><b>10th</b><span>Overall at Formula SAE Michigan 2026 with Berkeley Formula Racing</span></li>
+    <li><b>4×</b><span>VEX Robotics World Championship qualifier, with a Worlds Build Award</span></li>
+    <li><b>48</b><span>Members across six teams led as VEX robotics captain</span></li>
+    <li><b>3</b><span>Engineering internships, from aerospace to telematics</span></li>
+  </ul>
 </div></section>
 
 <section class="sec"><div class="wrap">
   <div class="st row-head"><h2>Selected work</h2><a class="more" href="projects.html">All projects &rarr;</a></div>
   <div class="cards">
     <a class="card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><p class="tag">Robotics · 2016–2025</p><h3>VEX Robotics</h3><p>Nine seasons, from VEX IQ to leading 48 members across six teams as captain.</p></a>
-    <a class="card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><p class="tag">Formula SAE · 2025–present</p><h3>BFR Electromechanical</h3><p>Driver safety, electronics enclosures and the dashboard for Berkeley Formula Racing.</p></a>
+    <a class="card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><p class="tag">Formula SAE · 2025–present</p><h3>BFR Electromechanical</h3><p>Lead mechanical engineer on the electrical subteam: dashboard, driver protection and enclosures.</p></a>
     <a class="card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><p class="tag">Internship · Summer 2025</p><h3>Phillips Connect</h3><p>IP67 enclosures and gaskets, refined with NASTRAN and proven in leak testing.</p></a>
   </div>
 </div></section>
@@ -212,6 +236,27 @@ home = f"""
     <li><a href="tusd-robotics.html"><span class="when">2022–2025</span><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="go">&rarr;</span></a></li>
     <li><a href="tpsf-academy.html"><span class="when">Summers 2021–2024</span><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="go">&rarr;</span></a></li>
   </ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="st"><h2>Toolkit</h2></div>
+  <div class="skills">
+    <div><h3>Design &amp; analysis</h3><ul>{"".join(f"<li>{s}</li>" for s in ["SolidWorks", "Fusion 360", "Autodesk Inventor", "ANSYS Mechanical", "Autodesk NASTRAN", "GD&amp;T", "DFMA", "Design reviews"])}</ul></div>
+    <div><h3>Manufacturing &amp; testing</h3><ul>{"".join(f"<li>{s}</li>" for s in ["3D printing", "Composite fabrication", "Rapid prototyping", "IP67 validation", "Sheet metal", "CNC machining", "Machine shop"])}</ul></div>
+    <div><h3>Software</h3><ul>{"".join(f"<li>{s}</li>" for s in ["Python", "C++", "MATLAB", "NumPy", "Java", "Git"])}</ul><h3 class="sub">Languages</h3><ul><li>Spanish (fluent)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="st"><h2>Honors</h2></div>
+  <ul class="honors">
+    <li><span>Formula SAE Michigan 2026</span>10th Place Overall</li>
+    <li><span>VEX Robotics World Championship</span>Build Award</li>
+    <li><span>U.S. House of Representatives</span>Congressional Recognition for Robotics</li>
+    <li><span>VEX Robotics World Championship</span>4× Qualifier</li>
+    <li><span>Google</span>Community Award for Robotics</li>
+    <li><span>Dr. Joseph Watson Award</span>STEM Leadership</li>
+  </ul>
 </div></section>
 
 <section class="sec last"><div class="wrap">
@@ -228,28 +273,40 @@ page("index.html", "Rhyan Shah", home, "Home",
 EXP = [
     ("Summer 2026", "AEVEX Aerospace", "Aeromechanical Engineering Intern",
      "One of two mechanical engineers developing a jet-powered autonomous aircraft, from early requirements to an integrated, manufacturable design. I owned mechanical design across the fuselage, payload bays, and propulsion interfaces.",
-     "experience/03.jpg", None),
+     "experience/03.jpg", None, "Tampa, FL"),
     ("Summer 2025", "Phillips Connect", "Mechanical Engineering Intern",
      "Designed IP67-rated enclosures and sealing gaskets for commercial telematics products. I refined the designs with NASTRAN analysis, then ran immersion and pressure-decay tests to find leaks and confirm the seal.",
-     "experience/04.jpg", "phillips-connect.html"),
+     "experience/04.jpg", "phillips-connect.html", "Irvine, CA"),
     ("Summer 2024", "MSI", "Business Innovation Intern",
      "Programmed a 6-axis robotic arm to sort material samples, led early design of an automated cart for moving stone slabs, and built a voice-driven tool that helps sales reps find products during demos.",
-     "experience/05.jpg", "msi.html"),
+     "experience/05.jpg", "msi.html", "Orange, CA"),
     ("2022–2025", "Tustin Unified School District", "Robotics Coach",
      "Coached elementary and middle school VEX teams, from Title I schools starting their first robotics programs to World Championship qualifiers. I also helped organize about 14 tournaments, serving as a referee and judge.",
-     "experience/07.jpg", "tusd-robotics.html"),
+     "experience/07.jpg", "tusd-robotics.html", "Tustin, CA"),
     ("Summers 2021–2024", "Tustin Public Schools Foundation", "Lead Robotics Intern",
      "Taught hands-on robotics to elementary and middle school students over four summers. As lead, I planned curriculum, ran daily mentor meetings, and helped coordinate roughly 50 mentors and instructors across three class levels.",
-     "experience/06.jpg", "tpsf-academy.html"),
+     "experience/06.jpg", "tpsf-academy.html", "Tustin, CA"),
 ]
 items = "".join(
     f'<li><div class="logo">{img(logo, org + " logo", zoom=False)}</div><div>'
-    f'<p class="when">{e(when)}</p><h3>{e(org)}</h3><p class="role">{e(role)}</p><p>{e(txt)}</p>'
+    f'<p class="when">{e(when)}<span class="loc">{e(loc)}</span></p><h3>{e(org)}</h3><p class="role">{e(role)}</p><p>{e(txt)}</p>'
     f'{f"<a class=\"btn sm\" href=\"{link}\">Read more</a>" if link else ""}</div></li>'
-    for when, org, role, txt, logo, link in EXP)
+    for when, org, role, txt, logo, link, loc in EXP)
+LEAD = [
+    ("Aug 2025 – present", "Berkeley Formula Racing", "Lead Mechanical Engineer, Electrical Subteam",
+     "Lead mechanical design and integration of the electrical subsystem on our combustion Formula SAE car: the dashboard, driver impact defense system, electrical enclosures, mounting, harness routing and sensors.",
+     "bfr.html", "Project page"),
+    ("Jun 2021 – May 2025", "Beckman Competitive Robotics", "Captain",
+     "Captain and technical lead of a 48-member, six-team VEX program, directing mechanical, electrical and software work and keeping the program ranked in California’s top five.",
+     "vex.html", "Project page"),
+]
+lead_html = '<div class="lead-grid">' + "".join(
+    f'<a class="lcard" href="{h}"><p class="when">{e(w)}</p><h3>{e(o)}</h3><p class="role">{e(r)}</p><p>{e(t)}</p><span class="more">{e(cta)} &rarr;</span></a>'
+    for w, o, r, t, h, cta in LEAD) + "</div>"
 body = (banner("experience/02.jpg", "Experiences", kicker="Career",
                lead="Here are some of the places I’ve had the pleasure of pursuing my passion for engineering.") +
-        section(f'<ol class="timeline">{items}</ol>'))
+        section(st("Work") + f'<ol class="timeline">{items}</ol>') +
+        section(st("Leadership") + lead_html))
 page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
      "Rhyan Shah's engineering experience: AEVEX Aerospace, Phillips Connect, MSI, and robotics coaching.")
 
@@ -282,7 +339,7 @@ body = (banner("phillips/02.jpg", "Phillips Connect", back=BACK_EXP, kicker="Mec
         ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")]),
         mosaic(["phillips/12.jpg", "phillips/18.jpg"], "Validation testing"))) +
     section(st("Media Gallery") + gallery(["phillips/03.jpg", "phillips/09.jpg", "phillips/16.jpg", "phillips/04.jpg",
-        "phillips/10.jpg", "phillips/17.jpg", "phillips/05.jpg", "phillips/08.jpg", "phillips/11.jpg", "phillips/19.mp4"], "Phillips Connect")))
+        "phillips/10.jpg", "phillips/17.jpg", "phillips/05.jpg", "phillips/08.jpg", "phillips/11.jpg", "phillips/19.mp4"], "Phillips Connect")) + pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")))
 page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
 
@@ -305,7 +362,7 @@ body = (banner("msi/02.jpg", "MSI", back=BACK_EXP, kicker="Business Innovation I
         ("The Controls", "I drew the system schematics for motion control and emergency stop, built around stability, predictable motion, and stopping safely in tight spaces."),
         ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")]),
         mosaic(["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components"))) +
-    section(st("Media Gallery") + gallery(["msi/03.jpg", "msi/05.jpg", "msi/06.jpg", "msi/09.mp4", "msi/12.mp4"], "MSI")))
+    section(st("Media Gallery") + gallery(["msi/03.jpg", "msi/05.jpg", "msi/06.jpg", "msi/09.mp4", "msi/12.mp4"], "MSI")) + pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")))
 page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
 
@@ -328,7 +385,7 @@ body = (banner("tusd/02.jpg", "TUSD Robotics", back=BACK_EXP, kicker="Robotics C
         ("Running Tournaments", "I helped organize about 14 VEX tournaments with over 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and worked through rule disputes."),
         ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")]),
         mosaic(["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments"), flip=True)) +
-    section(st("Media Gallery") + gallery(["tusd/04.jpg", "tusd/05.jpg", "tusd/07.jpg", "tusd/08.jpg", "tusd/11.jpg", "tusd/12.jpg"], "TUSD Robotics")))
+    section(st("Media Gallery") + gallery(["tusd/04.jpg", "tusd/05.jpg", "tusd/07.jpg", "tusd/08.jpg", "tusd/11.jpg", "tusd/12.jpg"], "TUSD Robotics")) + pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")))
 page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
@@ -351,25 +408,25 @@ body = (banner("tpsf/02.jpg", "TPSF Academy", back=BACK_EXP, kicker="Lead Roboti
         ("Main Contact", "I was the go-to person for administrators, teachers, mentors, and students, and gave tours to guests and district representatives.")]),
         mosaic(["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy"), flip=True)) +
     section(st("Media Gallery") + gallery(["tpsf/06.jpg", "tpsf/05.jpg", "tpsf/07.jpg", "tpsf/10.mp4", "tpsf/08.jpg", "tpsf/09.jpg",
-                                           "tpsf/11.jpg", "tpsf/12.mp4", "tpsf/15.jpg"], "TPSF Summer Academy")))
+                                           "tpsf/11.jpg", "tpsf/12.mp4", "tpsf/15.jpg"], "TPSF Summer Academy")) + pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")))
 page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
      "Lead robotics intern at TPSF Summer Academy: teaching robotics and coordinating about 50 mentors.")
 
 # ================================================================ PROJECTS
 TILES = [
-    ("VEX Robotics", "Leading a team and building competition robots", "projects/04.jpg", "vex.html"),
-    ("BFR Electromechanical Projects", "Driver safety, enclosures and dashboard", "projects/11.jpg", "bfr.html"),
-    ("BFR Engine Projects", "Shifting system work for our race car", "projects/05.png", None),
-    ("Horizontal Axis Wind-Turbine", "A working wind turbine, designed and 3D printed", "projects/13.jpg", None),
-    ("WatchH2O", "Helping people save water at the sink", "projects/07.jpg", None),
-    ("StudyBot", "A Discord bot that makes studying easier", "projects/14.jpg", None),
-    ("Irvine CubeSat", "Hands-on work building a small satellite", "projects/09.jpg", None),
-    ("Online Attendance Tracker", "A simple way for students to check attendance", "projects/15.jpg", None),
+    ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ to captaining a 48-member, six-team program and a Worlds Build Award.", "projects/04.jpg", "vex.html"),
+    ("BFR Electromechanical", "Formula SAE · 2025–present", "Dashboard, driver impact defense system and sealed electronics enclosures for our combustion race car.", "projects/11.jpg", "bfr.html"),
+    ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", None),
+    ("WatchH2O", "Founder · 2024–2025", "A clip-on sink device that gives real-time water-use feedback, with ESP32 firmware written in C++.", "projects/07.jpg", None),
+    ("BFR Engine Projects", "Formula SAE", "Shifting system work for our race car.", "projects/05.png", None),
+    ("Irvine CubeSat", "Aerospace", "Hands-on work building a small satellite.", "projects/09.jpg", None),
+    ("StudyBot", "Software", "A Discord bot that makes studying easier.", "projects/14.jpg", None),
+    ("Online Attendance Tracker", "Software", "A simple way for students to check attendance.", "projects/15.jpg", None),
 ]
-def tile(t, s, f, link):
-    soon = "" if link else '<span class="soon">Page coming soon</span>'
+def tile(t, tag, s, f, link):
     fit = " fit" if f in ("projects/14.jpg", "projects/15.jpg") else ""
-    inner = f'<div class="img{fit}">{img(f, t, zoom=False)}{soon}</div><h3>{e(t)}</h3><p>{e(s)}</p>' + ('<span class="more">View project &rarr;</span>' if link else '')
+    foot = '<span class="more">View project &rarr;</span>' if link else '<span class="wip">Write-up in progress</span>'
+    inner = f'<div class="img{fit}">{img(f, t, zoom=False)}</div><p class="tag">{e(tag)}</p><h3>{e(t)}</h3><p>{e(s)}</p>{foot}'
     return f'<a class="tile" href="{link}">{inner}</a>' if link else f'<div class="tile">{inner}</div>'
 body = (banner("projects/02.jpg", "Projects", kicker="Work",
                lead="Here are some of the engineering projects that I have worked on and developed. Click each tile to explore each project in depth.") +
@@ -405,7 +462,7 @@ body = (banner("vex/02.jpg", "VEX Robotics", back=BACK_PROJ, kicker="Competitive
             "By high school, the focus had shifted from individual mechanisms and match play to developing a full robot over an entire season. Performance, reliability, and strategy shaped our designs, and we spent much more time refining each system through testing and iteration.",
             "I worked across the full design-build-test cycle, including CAD in Fusion 360, fabrication, assembly, and programming in C++. My programming expanded into custom PID control, real-time odometry, and autonomous routines, with a focus on consistent, repeatable motion. We kept improving the mechanical systems using driver feedback, testing data, and match results.",
             "In my final two years, my role grew beyond my own robot. As team captain, I helped coordinate design reviews and build timelines, supported technical development across our teams, and helped guide competition strategy throughout the season."],
-            "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"])))
+            "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"])) + pager(("projects.html", "All projects", "Projects"), ("vex-iq.html", "Start with", "VEX IQ")))
 page("vex.html", "VEX Robotics — Rhyan Shah", body, "Projects",
      "Nine seasons of competitive VEX robotics, from VEX IQ to high school team captain.")
 
@@ -439,7 +496,7 @@ body = (banner("vex-iq/04.jpg", "VEX IQ", back=BACK_VEX, kicker="2016–2019 · 
          ("The Robot", "This was an insanely meta bot. It pushed four hubs at a time with a fifth in the two-bar lift, stacked them efficiently, and then hung from the bar."),
          ("My Role", "I was the primary builder and programmer for this robot. We were taking robotics super seriously by now, so I spent a lot of the season iterating on the build to get it to the full meta. For programming, we set up multiple programs to run sequentially, fully targeting autonomous skills."),
          ("Awards", ["2x Excellence Award, Regionals", "Tournament Champions, Regionals", "Robot Skills Champions, State Championship"])],
-        ["vex-iq/08.jpg", "vex-iq/09.jpg", "vex-iq/10.jpg"], "gallery-vex-iq.html", True))
+        ["vex-iq/08.jpg", "vex-iq/09.jpg", "vex-iq/10.jpg"], "gallery-vex-iq.html", True) + pager(("vex.html", "Overview", "VEX Robotics"), ("vex-middle-school.html", "Next era", "Middle School")))
 page("vex-iq.html", "VEX IQ — Rhyan Shah", body, "Projects", "Three seasons of VEX IQ robotics: Crossover, Ringmaster and Next Level.")
 
 # ---------------------------------------------------------------- Middle school
@@ -461,7 +518,7 @@ body = (banner("vex-ms/04.jpg", "Middle School", back=BACK_VEX, kicker="2019–2
         "This was the COVID year, so sadly we didn’t compete. That didn’t stop us from continuing to design and develop our own systems and robots.",
         [("The Game", "Robots scored balls into nine goals and connected rows of them."),
          ("My Role", "My role became a lot more CAD heavy. Only a few of us could be there in person to build, so CAD was the only way we could keep up communication and keep designing together.")],
-        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, False))
+        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, False) + pager(("vex-iq.html", "Previous era", "VEX IQ"), ("vex-high-school.html", "Next era", "High School")))
 page("vex-middle-school.html", "Middle School Robotics — Rhyan Shah", body, "Projects", "Middle school VEX Robotics Competition seasons: Tower Takeover and Change Up.")
 
 # ---------------------------------------------------------------- High school
@@ -495,7 +552,7 @@ body = (banner("vex-hs/02.jpg", "High School", back=BACK_VEX, kicker="2021–202
          ("The Robot", "We built a meta bot that scored rings on high stakes and mobile goals, with strong goal possession. Our philosophy was speed: everything had to be the fastest and most accurate."),
          ("My Role", "As captain, I helped lead 48 members across six teams and was a source of guidance for younger members. On our robot, we developed 6+ autonomous routes in PROS, with control loops on our two-bar lifts and chassis and PID tuned to under a degree of error. We also really locked in our skills runs."),
          ("Awards", ["Excellence Award, Regionals", "Judges Award, Regionals", "Innovate Award, Regionals"])],
-        ["vex-hs/07.jpg", "vex-hs/06.jpg"], "gallery-high-stakes.html", False))
+        ["vex-hs/07.jpg", "vex-hs/06.jpg"], "gallery-high-stakes.html", False) + pager(("vex-middle-school.html", "Previous era", "Middle School"), ("projects.html", "Up next", "All projects")))
 page("vex-high-school.html", "High School Robotics — Rhyan Shah", body, "Projects", "High school VEX seasons: Tipping Point, Spin Up, Over Under and High Stakes.")
 
 # ---------------------------------------------------------------- galleries
@@ -524,9 +581,33 @@ for fname, slug, name, sub, back in GALS:
     page(fname, f"{name} Gallery — Rhyan Shah", body, "Projects", f"{name} VEX robotics photos and videos.")
 
 # ---------------------------------------------------------------- BFR
-body = (banner("bfr/02.jpg", "BFR Electromechanical", kicker="Berkeley Formula Racing · 2025–present", back=BACK_PROJ,
-               facts=[("Role", "Mechanical Engineer"), ("Subteam", "Electrical"), ("Focus", "Enclosures, DIDS, dashboard")]) +
-    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
+owns = ('<div class="focus">'
+        '<div><h3>Dashboard</h3><p>The driver’s controls, switches, lights and display, packaged around the steering wheel and the driver’s sightlines.</p></div>'
+        '<div><h3>Driver Impact Defense</h3><p>The driver impact defense system (DIDS), built to protect the driver in a crash.</p></div>'
+        '<div><h3>Electrical Enclosures</h3><p>Water-resistant housings for the BSPD, PDM and IMU, sealed with custom silicone gaskets.</p></div></div>')
+bfr_public = (
+    overview("", [
+        "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. I lead mechanical design and integration for the electrical subsystem, so I design the parts that hold, protect and connect the car’s electronics.",
+        "A bare circuit board won’t last long around water, heat and vibration, and it’s my job to make sure everything survives the track. That covers the dashboard, the driver impact defense system, the electrical enclosures, and the mounting, harness routing and sensor integration across the car."]) +
+    section(st("What I Own") + owns) +
+    section(st("Design & Review") + split(blocks([
+        ("In CAD", "I drive the subsystem CAD and design reviews in SolidWorks. Most of the work is in the interfaces: every part I design has to fit around the chassis, suspension and wiring."),
+        ("Across Teams", "I coordinate with the electrical, chassis and suspension teams to resolve structural, packaging, tolerance and serviceability constraints, so parts can still be reached once the car is built."),
+        ("Proving It", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")]),
+        mosaic(["projects/10.jpg"], "BFR dashboard"))) +
+    section(st("Electronics Enclosures") + split(blocks([
+        ("The Job", "The electrical team hands me a circuit board, and I design the box around it. It has to keep out water and dust, handle heat, and stop vibration from cracking the board."),
+        ("IMU (Motion Sensor)", "I designed this one to an IP67 target for water and dust."),
+        ("Making Them", "I 3D print the boxes and seal them with custom silicone gaskets, then carry each design from prototype through final vehicle assembly.")]),
+        mosaic(["bfr/02.jpg"], "Berkeley Formula Racing car on track"), flip=True)) +
+    section(st("Fabrication") + '<div class="overview"><p>I build what I design. Vehicle hardware goes through carbon-fiber layups, foam molding, CNC machining and 3D printing before it ever reaches the car.</p></div>') +
+    pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")))
+body = (banner("bfr/02.jpg", "BFR Electromechanical", kicker="Berkeley Formula Racing · Aug 2025 – present", back=BACK_PROJ,
+               lead="Mechanical design for the electrical subsystem of a combustion Formula SAE car.",
+               facts=[("Role", "Lead Mechanical Engineer"), ("Subteam", "Electrical"), ("Tools", "SolidWorks, ANSYS"), ("Team result", "10th overall, FSAE Michigan 2026")]) +
+        bfr_public)
+# The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
+bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
         "Berkeley Formula Racing designs and builds a Formula SAE race car. I’m the mechanical engineer on the electrical subteam, so I design the parts that hold, protect and connect the car’s electronics. A bare circuit board won’t last long around water, heat and vibration, and it’s my job to make sure everything survives the track."]) +
     section(st("Driver Impact Defense System") + '<div class="split"><div class="text">' + blocks([
         ("What It Does", "[FILL IN: What does it protect the driver from? Where does it sit on the car, and what would happen in a crash without it?]"),
@@ -554,6 +635,8 @@ body = (banner("bfr/02.jpg", "BFR Electromechanical", kicker="Berkeley Formula R
         mosaic(["projects/11.jpg"], "BFR dashboard"))) +
     section(st("Around the Car") + '<div class="overview">' + para("The rest of my work is everything in between: mounts, wiring paths and sensors. [FILL IN: How does the electrical system fit together, from the battery to the sensors, and which parts did you work on?]") + "</div>") +
     section(st("What I’d Do Differently") + '<div class="overview">' + para("[FILL IN: If you started these parts over tomorrow, what would you change first? What did this car teach you that a class couldn’t? Two or three honest sentences are enough.]") + "</div>"))
+if SHOW_DRAFTS:
+    body += bfr_drafts
 page("bfr.html", "Berkeley Formula Racing — Rhyan Shah", body, "Projects",
      "Electromechanical design for Berkeley Formula Racing: driver impact protection, electronics enclosures and dashboard.")
 
