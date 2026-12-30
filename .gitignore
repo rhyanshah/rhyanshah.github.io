@@ -1,0 +1,5 @@
+# local-only helpers, not part of the public site
+_preview.html
+assets/_map.json
+__pycache__/
+*.tmp.mp4
