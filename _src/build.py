@@ -205,9 +205,9 @@ def xp_row(org, role, when, logo, link):
 home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
+    <p class="h-hello">Welcome to my website and engineering portfolio!</p>
     <h1>Rhyan Shah</h1>
     <p class="h-role">Mechanical engineering student at UC&nbsp;Berkeley</p>
-    <p>I like turning ideas into things I can build, test, and make better.</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
@@ -221,7 +221,7 @@ home = f"""
     <div class="h-about-text">
       <h2>About me</h2>
       <p class="h-lead">I’m driven by three things: innovation, community, and impact.</p>
-      <p>The best part of building something is doing it alongside people who are just as excited to make a difference.</p>
+      <p>I love turning ideas into things I can build, test, and make better, especially alongside people who are just as excited to make a difference.</p>
       <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
       <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
     </div>
