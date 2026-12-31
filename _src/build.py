@@ -128,7 +128,7 @@ def overview(role, paras):
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
-HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html"}
+HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html", "tusd-robotics.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -154,7 +154,7 @@ def d_split(items, files, alt, flip=False, pair=False, solo=False):
 def d_overview(paras, focus):
     ps = "".join(f"<p>{e(p)}</p>" for p in paras)
     return (f'<div class="d-over{" one" if len(paras) == 1 else ""}">{ps}</div>'
-            '<ul class="d-focus">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>")
+            f'<ul class="d-focus{" two" if len(focus) == 2 else ""}">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>")
 
 def d_gallery(cols, alt):
     """cols: list of columns, each a list of files. The last item in each column stretches so the bottoms line up."""
@@ -421,25 +421,25 @@ page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
 
 # ---------------------------------------------------------------- TUSD
-teams = ('<div class="split"><div class="text">' + blocks([("New Programs", "Some teams were at Title I schools starting robotics for the first time. With them, I focused on basic engineering concepts, a clear design process, and beginner programming.")]) +
-         '</div><div class="media text">' + blocks([("Experienced Teams", "Others were already competing at the World Championship level. With them, the work shifted to refining mechanical designs, debugging code, and preparing for high-level matches.")]) + "</div></div>")
-body = (banner("tusd/02.jpg", "TUSD Robotics", back=BACK_EXP, kicker="Robotics Coach · Tustin Unified School District",
-               lead="Coaching elementary and middle school VEX teams across the district, and helping run their tournaments.",
-               facts=[("Role", "Robotics Coach"), ("When", "2022–2025"), ("Tournaments", "About 14"), ("Teams per event", "35+")]) +
-    overview("Robotics Coach · Tustin Unified School District", [
-        "I coached elementary and middle school robotics teams at Heideman Elementary, Hicks Canyon Elementary, Utt Middle School, Orchard Hills Middle School, and others across the district. I also helped run the VEX tournaments they competed in."]) +
-    section(st("The Teams") + teams) +
-    section(st("Technical Mentorship") + split(blocks([
+body = (d_hero("TUSD Robotics", "Robotics Coach · 2022–2025 · Tustin Unified School District",
+               "Coaching elementary and middle school VEX teams across the district, and helping run their tournaments.",
+               ["VEX Robotics", "About 14 tournaments", "35+ teams per event"], "tusd/02.jpg", BACK_EXP) +
+    d_sec("Overview", d_overview([
+        "I coached elementary and middle school robotics teams at Heideman Elementary, Hicks Canyon Elementary, Utt Middle School, Orchard Hills Middle School, and others across the district. I also helped run the VEX tournaments they competed in."], [
+        ("New Programs", "Some teams were at Title I schools starting robotics for the first time. With them, I focused on basic engineering concepts, a clear design process, and beginner programming."),
+        ("Experienced Teams", "Others were already competing at the World Championship level. With them, the work shifted to refining mechanical designs, debugging code, and preparing for high-level matches.")])) +
+    d_sec("Technical Mentorship", d_split([
         ("Building", "I took students from defining a problem through prototyping, building, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as they needed it."),
         ("Programming", "I coached C++, PID control, and autonomous routines, working with teams to debug their code and refine their control logic until it was reliable enough for matches."),
         ("Notebooks & Judging", "I taught students to keep an engineering notebook, record why they made each design decision, and present their work in interviews."),
-        ("How I Coached", "I tried not to hand out answers. I helped students break a problem into smaller steps, weigh the tradeoffs, and test their ideas for themselves.")]),
-        mosaic(["tusd/09.jpg", "tusd/10.jpg"], "Coaching robotics students"))) +
-    section(st("Program & Event Leadership") + split(blocks([
+        ("How I Coached", "I tried not to hand out answers. I helped students break a problem into smaller steps, weigh the tradeoffs, and test their ideas for themselves.")],
+        ["tusd/10.jpg"], "Coaching robotics students")) +
+    d_sec("Program & Event Leadership", d_split([
         ("Running Tournaments", "I helped organize about 14 VEX tournaments with over 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and worked through rule disputes."),
-        ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")]),
-        mosaic(["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments"), flip=True)) +
-    section(st("Media Gallery") + gallery(["tusd/04.jpg", "tusd/05.jpg", "tusd/07.jpg", "tusd/08.jpg", "tusd/11.jpg", "tusd/12.jpg"], "TUSD Robotics")) + pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")))
+        ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")],
+        ["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments", flip=True, pair=True)) +
+    d_sec("Media Gallery", d_gallery([["tusd/08.jpg", "tusd/04.jpg"], ["tusd/07.jpg", "tusd/05.jpg", "tusd/11.jpg"], ["tusd/12.jpg", "tusd/09.jpg"]], "TUSD Robotics") +
+        d_pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")), last=True))
 page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
