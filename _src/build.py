@@ -206,8 +206,7 @@ home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
     <h1>Rhyan Shah</h1>
-    <p>Welcome to my website and engineering portfolio!</p>
-    <p class="h-now"><span class="dot" aria-hidden="true"></span><span><b>Right now:</b> studying mechanical engineering at Berkeley and building a race car with Berkeley Formula Racing.</span></p>
+    <p>Welcome to my website and engineering portfolio! Take a look around at my projects, my experiences, and what I get up to outside of engineering.</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
