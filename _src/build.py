@@ -191,9 +191,9 @@ life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
 XP_HOME = [
-    ("SpaceX", "Mechanical Engineering Intern", "Summer 2027", None, None),
-    ("Tesla", "Mechanical Design Engineering Intern", "Spring 2027", None, None),
-    ("AEVEX Aerospace", "Aeromechanical Engineering Intern", "Summer 2026", "experience/03.jpg", None),
+    ("SpaceX", "Mechanical Engineering Intern", "Summer 2027", "experience/spacex.jpg", None),
+    ("Tesla", "Mechanical Design Engineering Intern", "Spring 2027", "experience/tesla.jpg", None),
+    ("AEVEX Aerospace", "Aeromechanical Engineering Intern", "Summer 2026", "experience/aevex-icon.jpg", None),
     ("Phillips Connect", "Mechanical Engineering Intern", "Summer 2025", "experience/04.jpg", "phillips-connect.html"),
     ("MSI", "Business Innovation Intern", "Summer 2024", "experience/05.jpg", "msi.html"),
     ("Tustin Unified School District", "Robotics Coach", "2022–2025", "experience/07.jpg", "tusd-robotics.html"),
@@ -202,7 +202,8 @@ XP_HOME = [
 def xp_row(org, role, when, logo, link):
     marks = {"Tesla": ("T", "tesla"), "SpaceX": ("X", "spacex")}
     letter, cls = marks.get(org, (org[0], ""))
-    badge = (f'<span class="logo">{img(logo, org + " logo", zoom=False)}</span>' if logo
+    full = " full" if org in ("Tesla", "SpaceX") else ""
+    badge = (f'<span class="logo{full}">{img(logo, org + " logo", zoom=False)}</span>' if logo
              else f'<span class="logo mono {cls}" aria-hidden="true">{e(letter)}</span>')
     inner = (f'{badge}<span class="org">{e(org)}</span>'
              f'<span class="role">{e(role)}</span><span class="when">{e(when)}</span>')

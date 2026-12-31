@@ -463,6 +463,10 @@ div.tile .img img{filter:saturate(.85)}
 
 .h-xp li:not(:has(a)){border-radius:0}
 
+.h-xp .logo.full{padding:0;box-shadow:none}
+.h-xp .logo:has(img[src*=aevex-icon]){padding:4px}
+.h-xp .logo.full img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+
 /* calm divider between the intro and About me */
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(32px,4vw,56px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
