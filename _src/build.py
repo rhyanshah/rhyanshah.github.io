@@ -222,17 +222,8 @@ home = f"""
       <p class="h-lead">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things:</p>
       <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
       <p>I love turning ideas into things I can build, test, and make better, especially alongside people who are just as excited to make a difference.</p>
-      <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
+      <p id="hobbies">Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
     </div>
-  </div>
-</div></section>
-
-<section class="h-sec" id="work"><div class="wrap">
-  <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
-  <div class="h-cards">
-    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Race car electronics</h3><p>Designing the dashboard, driver impact protection and sealed electronics enclosures for our Formula SAE car.</p></div></a>
-    <a class="h-card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><div class="body"><p class="note">Phillips Connect</p><h3>Sealed enclosures</h3><p>Waterproof enclosures and gaskets for truck telematics, refined in simulation and proven in leak tests.</p></div></a>
-    <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition robots</h3><p>Nine seasons of designing, building, breaking and rebuilding robots, from elementary school through high school.</p></div></a>
   </div>
 </div></section>
 
@@ -241,14 +232,13 @@ home = f"""
   <ul class="h-xp">{"".join(xp_row(*x) for x in XP_HOME)}</ul>
 </div></section>
 
-<section class="h-sec h-last" id="hobbies"><div class="wrap">
-  <div class="h-life">
-    <h2>When I’m not engineering</h2>
-    <div>
-      <ul class="h-hobbies">{"".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)}</ul>
-    </div>
+<section class="h-sec h-last" id="work"><div class="wrap">
+  <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
+  <div class="h-cards">
+    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Formula Racecar</h3><p>Designing the dashboard, driver impact protection and sealed electronics enclosures for our Formula SAE car.</p></div></a>
+    <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition Robotics</h3><p>Nine seasons of designing, building, breaking and rebuilding robots, from elementary school through high school.</p></div></a>
+    <a class="h-card" href="projects.html"><div class="img">{img("projects/13.jpg", "3D printed horizontal-axis wind turbine", zoom=False)}</div><div class="body"><p class="note">Mechanical design</p><h3>Wind Turbine</h3><p>Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.</p></div></a>
   </div>
-  {f'<div class="life-photos">{life_photos}</div>' if life_photos else ""}
 </div></section>
 """
 page("index.html", "Rhyan Shah", home, "Home",

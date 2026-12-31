@@ -454,6 +454,8 @@ div.tile .img img{filter:saturate(.85)}
 .h-intro p.h-role{margin-bottom:12px}
 /* welcome line under the name */
 .h-intro p.h-welcome{font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.45;color:var(--h-body);max-width:22em;margin-bottom:36px}
+.home [id]{scroll-margin-top:120px}
+
 /* calm divider between the intro and About me */
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(32px,4vw,56px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
