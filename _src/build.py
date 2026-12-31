@@ -206,7 +206,8 @@ home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
     <h1>Rhyan Shah</h1>
-    <p>Mechanical engineering student at UC Berkeley. I like turning ideas into things I can build, test, and make better.</p>
+    <p class="h-role">Mechanical engineering student at UC&nbsp;Berkeley</p>
+    <p>I like turning ideas into things I can build, test, and make better.</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>

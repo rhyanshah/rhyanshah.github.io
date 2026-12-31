@@ -446,6 +446,9 @@ div.tile .img img{filter:saturate(.85)}
 .h-now .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sea);animation:h-ping 2.4s ease-out infinite}
 @keyframes h-ping{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.h-now .dot::after{animation:none}}
+/* role line under the name */
+.h-intro p.h-role{max-width:none;font:500 clamp(1.2rem,1.7vw,1.45rem)/1.35 var(--h-sans);color:var(--h-ink);letter-spacing:-.005em;margin:0 0 14px}
+.h-intro p.h-role::before{content:"";display:block;width:32px;height:3px;border-radius:2px;background:var(--sea);opacity:.85;margin-bottom:18px}
 /* calm divider between the intro and About me */
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(48px,6vw,80px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
