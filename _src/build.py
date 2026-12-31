@@ -191,6 +191,8 @@ life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
 XP_HOME = [
+    ("SpaceX", "Mechanical Engineering Intern", "Summer 2027", None, None),
+    ("Tesla", "Mechanical Design Engineering Intern", "Spring 2027", None, None),
     ("AEVEX Aerospace", "Aeromechanical Engineering Intern", "Summer 2026", "experience/03.jpg", None),
     ("Phillips Connect", "Mechanical Engineering Intern", "Summer 2025", "experience/04.jpg", "phillips-connect.html"),
     ("MSI", "Business Innovation Intern", "Summer 2024", "experience/05.jpg", "msi.html"),
@@ -198,7 +200,9 @@ XP_HOME = [
     ("Tustin Public Schools Foundation", "Lead Robotics Intern", "Summers 2021–2024", "experience/06.jpg", "tpsf-academy.html"),
 ]
 def xp_row(org, role, when, logo, link):
-    inner = (f'<span class="logo">{img(logo, org + " logo", zoom=False)}</span><span class="org">{e(org)}</span>'
+    badge = (f'<span class="logo">{img(logo, org + " logo", zoom=False)}</span>' if logo
+             else f'<span class="logo mono" aria-hidden="true">{e(org[0])}</span>')
+    inner = (f'{badge}<span class="org">{e(org)}</span>'
              f'<span class="role">{e(role)}</span><span class="when">{e(when)}</span>')
     return f'<li><a href="{link}">{inner}</a></li>' if link else f"<li>{inner}</li>"
 
@@ -235,7 +239,7 @@ home = f"""
 <section class="h-sec h-last" id="work"><div class="wrap">
   <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
   <div class="h-cards">
-    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Formula Racecar</h3><p>Designing the dashboard, driver impact protection and sealed electronics enclosures for our Formula SAE car.</p></div></a>
+    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Formula Racecar</h3><p>Designing the dashboard, driver impact defense system, sealed electronics enclosures and shifting system for our Formula SAE car.</p></div></a>
     <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition Robotics</h3><p>Nine seasons of designing, building, breaking and rebuilding robots, from elementary school through high school.</p></div></a>
     <a class="h-card" href="projects.html"><div class="img">{img("projects/13.jpg", "3D printed horizontal-axis wind turbine", zoom=False)}</div><div class="body"><p class="note">Mechanical design</p><h3>Wind Turbine</h3><p>Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.</p></div></a>
   </div>
