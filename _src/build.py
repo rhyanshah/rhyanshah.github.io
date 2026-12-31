@@ -255,8 +255,6 @@ page("index.html", "Rhyan Shah", home, "Home",
 
 # ================================================================ EXPERIENCES
 EXP = [
-    ("Summer 2027", "SpaceX", "Mechanical Engineering Intern", "", "experience/spacex-icon.jpg", None, ""),
-    ("Spring 2027", "Tesla", "Mechanical Design Engineering Intern", "", "experience/tesla-icon.jpg", None, ""),
     ("Summer 2026", "AEVEX Aerospace", "Aeromechanical Engineering Intern",
      "One of two mechanical engineers developing a jet-powered autonomous aircraft, from early requirements to an integrated, manufacturable design. I owned mechanical design across the fuselage, payload bays, and propulsion interfaces.",
      "experience/aevex-icon.jpg", None, "Tampa, FL"),
@@ -278,9 +276,9 @@ def x_logo(org, logo):
     return f'<span class="x-logo{full}">{img(logo, org + " logo", zoom=False)}</span>'
 
 items = "".join(
-    f'<li>{x_logo(org, logo)}<div class="x-card">'
-    f'<p class="x-meta"><span class="when">{e(when)}</span>{f"<span>{e(loc)}</span>" if loc else ""}</p>'
-    f'<h3>{e(org)}</h3><p class="role">{e(role)}</p>{f"<p>{e(txt)}</p>" if txt else ""}'
+    f'<li><div class="x-when"><span class="when">{e(when)}</span>{f"<span class=\"loc\">{e(loc)}</span>" if loc else ""}</div>'
+    f'<div class="x-card"><div class="x-top">{x_logo(org, logo)}<div><h3>{e(org)}</h3><p class="role">{e(role)}</p></div></div>'
+    f'{f"<p>{e(txt)}</p>" if txt else ""}'
     f'{f"<a class=\"x-more\" href=\"{link}\">Read more <span>&rarr;</span></a>" if link else ""}</div></li>'
     for when, org, role, txt, logo, link, loc in EXP)
 LEAD = [
