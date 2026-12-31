@@ -191,8 +191,8 @@ life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
 XP_HOME = [
-    ("SpaceX", "Mechanical Engineering Intern", "Summer 2027", "experience/spacex.jpg", None),
-    ("Tesla", "Mechanical Design Engineering Intern", "Spring 2027", "experience/tesla.jpg", None),
+    ("SpaceX", "Mechanical Engineering Intern", "Summer 2027", "experience/spacex-icon.jpg", None),
+    ("Tesla", "Mechanical Design Engineering Intern", "Spring 2027", "experience/tesla-icon.jpg", None),
     ("AEVEX Aerospace", "Aeromechanical Engineering Intern", "Summer 2026", "experience/aevex-icon.jpg", None),
     ("Phillips Connect", "Mechanical Engineering Intern", "Summer 2025", "experience/04.jpg", "phillips-connect.html"),
     ("MSI", "Business Innovation Intern", "Summer 2024", "experience/05.jpg", "msi.html"),
