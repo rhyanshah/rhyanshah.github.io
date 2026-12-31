@@ -477,6 +477,9 @@ div.tile .img img{filter:saturate(.85)}
 @media (max-width:720px){
   .h-hero .wrap,.h-about,.h-life{grid-template-columns:minmax(0,1fr)}
   .h-hero .wrap{padding-top:28px}
+  .h-intro{text-align:center}
+  .h-intro p.h-welcome{margin-inline:auto}
+  .h-links{justify-content:center}
   .h-hero .snap{width:min(88%,380px)}
   .h-about .snap{width:min(80%,320px)}
   .h-life{gap:8px}
