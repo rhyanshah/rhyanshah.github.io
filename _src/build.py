@@ -148,7 +148,7 @@ def page(fname, title, body, section_key, desc):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v={VER}">
 </head>
-<body class="{'home' if section_key == 'Home' else ''}">
+<body class="{'home' if section_key in ('Home', 'Experiences') else ''}{' xp-page' if section_key == 'Experiences' else ''}">
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html">Rhyan Shah</a>
   <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -157,12 +157,10 @@ def page(fname, title, body, section_key, desc):
 <main>
 {body}
 </main>
-<footer class="foot"><div class="wrap">
-  <div class="foot-top">
-    <div><p class="sign">Rhyan <em>Shah</em></p><p class="soft">Thanks for stopping by.</p></div>
-    <nav><a href="index.html#about">About Me</a><a href="experience.html">Experiences</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Hobbies</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
-  </div>
-  <div class="foot-bot"><span>&copy; 2026 Rhyan Shah</span><a href="#" onclick="scrollTo({{top:0,behavior:'smooth'}});return false">Back to top &uarr;</a></div>
+<footer class="foot"><div class="wrap foot-row">
+  <span class="foot-c">&copy; 2026 Rhyan Shah</span>
+  <nav><a href="index.html#about">About Me</a><a href="experience.html">Experiences</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Hobbies</a></nav>
+  <a class="foot-top-link" href="#" onclick="scrollTo({{top:0,behavior:'smooth'}});return false">Back to top &uarr;</a>
 </div></footer>
 <script src="script.js?v={VER}"></script>
 </body>
@@ -257,9 +255,11 @@ page("index.html", "Rhyan Shah", home, "Home",
 
 # ================================================================ EXPERIENCES
 EXP = [
+    ("Summer 2027", "SpaceX", "Mechanical Engineering Intern", "", "experience/spacex-icon.jpg", None, ""),
+    ("Spring 2027", "Tesla", "Mechanical Design Engineering Intern", "", "experience/tesla-icon.jpg", None, ""),
     ("Summer 2026", "AEVEX Aerospace", "Aeromechanical Engineering Intern",
      "One of two mechanical engineers developing a jet-powered autonomous aircraft, from early requirements to an integrated, manufacturable design. I owned mechanical design across the fuselage, payload bays, and propulsion interfaces.",
-     "experience/03.jpg", None, "Tampa, FL"),
+     "experience/aevex-icon.jpg", None, "Tampa, FL"),
     ("Summer 2025", "Phillips Connect", "Mechanical Engineering Intern",
      "Designed IP67-rated enclosures and sealing gaskets for commercial telematics products. I refined the designs with NASTRAN analysis, then ran immersion and pressure-decay tests to find leaks and confirm the seal.",
      "experience/04.jpg", "phillips-connect.html", "Irvine, CA"),
@@ -273,10 +273,15 @@ EXP = [
      "Taught hands-on robotics to elementary and middle school students over four summers. As lead, I planned curriculum, ran daily mentor meetings, and helped coordinate roughly 50 mentors and instructors across three class levels.",
      "experience/06.jpg", "tpsf-academy.html", "Tustin, CA"),
 ]
+def x_logo(org, logo):
+    full = " full" if org in ("Tesla", "SpaceX") else ""
+    return f'<span class="x-logo{full}">{img(logo, org + " logo", zoom=False)}</span>'
+
 items = "".join(
-    f'<li><div class="logo">{img(logo, org + " logo", zoom=False)}</div><div>'
-    f'<p class="when">{e(when)}<span class="loc">{e(loc)}</span></p><h3>{e(org)}</h3><p class="role">{e(role)}</p><p>{e(txt)}</p>'
-    f'{f"<a class=\"btn sm\" href=\"{link}\">Read more</a>" if link else ""}</div></li>'
+    f'<li>{x_logo(org, logo)}<div class="x-card">'
+    f'<p class="x-meta"><span class="when">{e(when)}</span>{f"<span>{e(loc)}</span>" if loc else ""}</p>'
+    f'<h3>{e(org)}</h3><p class="role">{e(role)}</p>{f"<p>{e(txt)}</p>" if txt else ""}'
+    f'{f"<a class=\"x-more\" href=\"{link}\">Read more <span>&rarr;</span></a>" if link else ""}</div></li>'
     for when, org, role, txt, logo, link, loc in EXP)
 LEAD = [
     ("Aug 2025 – present", "Berkeley Formula Racing", "Lead Mechanical Engineer, Electrical Subteam",
@@ -286,20 +291,29 @@ LEAD = [
      "Captain and technical lead of a 48-member, six-team VEX program, directing mechanical, electrical and software work and keeping the program ranked in California’s top five.",
      "vex.html", "Project page"),
 ]
-lead_html = '<div class="lead-grid">' + "".join(
-    f'<a class="lcard" href="{h}"><p class="when">{e(w)}</p><h3>{e(o)}</h3><p class="role">{e(r)}</p><p>{e(t)}</p><span class="more">{e(cta)} &rarr;</span></a>'
+lead_html = '<div class="x-lead">' + "".join(
+    f'<a class="x-card x-link" href="{h}"><p class="x-meta"><span class="when">{e(w)}</span></p><h3>{e(o)}</h3><p class="role">{e(r)}</p><p>{e(t)}</p><span class="x-more">{e(cta)} <span>&rarr;</span></span></a>'
     for w, o, r, t, h, cta in LEAD) + "</div>"
-body = (banner("experience/02.jpg", "Experience",
-               lead="Here are some of the places I’ve had the pleasure of pursuing my passion for engineering.") +
-        section(st("Work") + f'<ol class="timeline">{items}</ol>') +
-        section(st("Leadership") + lead_html) +
-        section(st("Recognition") + '<ul class="honors">' + "".join(f"<li><span>{e(a)}</span>{e(b)}</li>" for a, b in [
-            ("Formula SAE Michigan 2026", "10th place overall, with Berkeley Formula Racing"),
-            ("VEX Robotics World Championship", "Build Award"),
-            ("U.S. House of Representatives", "Congressional Recognition for Robotics"),
-            ("VEX Robotics World Championship", "Four-time qualifier"),
-            ("Google", "Community Award for Robotics"),
-            ("Dr. Joseph Watson Award", "STEM Leadership")]) + "</ul>"))
+HONORS = [
+    ("Formula SAE Michigan 2026", "10th place overall, with Berkeley Formula Racing"),
+    ("VEX Robotics World Championship", "Build Award"),
+    ("U.S. House of Representatives", "Congressional Recognition for Robotics"),
+    ("VEX Robotics World Championship", "Four-time qualifier"),
+    ("Google", "Community Award for Robotics"),
+    ("Dr. Joseph Watson Award", "STEM Leadership"),
+]
+RULE = '<div class="wrap h-rule" aria-hidden="true"><span></span></div>'
+def x_sec(title, inner, last=False):
+    return (f'{RULE}<section class="h-sec{" h-last" if last else ""}"><div class="wrap">'
+            f'<div class="h-head"><h2>{e(title)}</h2></div>{inner}</div></section>')
+body = (f'''<section class="x-hero"><div class="wrap">
+  <div><h1>Experiences</h1><p>Here are some of the places I’ve had the pleasure of pursuing my passion for engineering.</p></div>
+  <figure class="snap tilt-r">{img("experience/02.jpg", "Engineering lab benches", zoom=False, lazy=False)}</figure>
+</div></section>''' +
+        x_sec("Work", f'<ol class="x-time">{items}</ol>') +
+        x_sec("Leadership", lead_html) +
+        x_sec("Recognition", '<ul class="x-honors">' + "".join(
+            f"<li><span class=\"what\">{e(b)}</span><span class=\"who\">{e(a)}</span></li>" for a, b in HONORS) + "</ul>", last=True))
 page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
      "Rhyan Shah's engineering experience: AEVEX Aerospace, Phillips Connect, MSI, and robotics coaching.")
 
