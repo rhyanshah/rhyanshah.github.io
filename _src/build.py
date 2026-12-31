@@ -190,18 +190,42 @@ def life_tile(slug, name, line):
 life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
+XP_HOME = [
+    ("AEVEX Aerospace", "Aeromechanical Engineering Intern", "Summer 2026", "experience/03.jpg", None),
+    ("Phillips Connect", "Mechanical Engineering Intern", "Summer 2025", "experience/04.jpg", "phillips-connect.html"),
+    ("MSI", "Business Innovation Intern", "Summer 2024", "experience/05.jpg", "msi.html"),
+    ("Tustin Unified School District", "Robotics Coach", "2022–2025", "experience/07.jpg", "tusd-robotics.html"),
+    ("Tustin Public Schools Foundation", "Lead Robotics Intern", "Summers 2021–2024", "experience/06.jpg", "tpsf-academy.html"),
+]
+def xp_row(org, role, when, logo, link):
+    inner = (f'<span class="logo">{img(logo, org + " logo", zoom=False)}</span><span class="org">{e(org)}</span>'
+             f'<span class="role">{e(role)}</span><span class="when">{e(when)}</span>')
+    return f'<li><a href="{link}">{inner}</a></li>' if link else f"<li>{inner}</li>"
+
 home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
     <h1>Hi, I’m Rhyan.</h1>
-    <p>I’m a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact. I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+    <p>Welcome to my website and engineering portfolio! I love turning ideas into things I can build, test, and make better.</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
 </div></section>
 
+<section class="h-sec" id="about"><div class="wrap">
+  <div class="h-about">
+    <figure class="snap tilt-l">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
+    <div class="h-about-text">
+      <h2>About me</h2>
+      <p class="h-lead">I’m a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
+      <p>I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+      <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
+    </div>
+  </div>
+</div></section>
+
 <section class="h-sec" id="work"><div class="wrap">
-  <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything &rarr;</a></div>
+  <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
   <div class="h-cards">
     <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Race car electronics</h3><p>The dashboard, driver protection and electronics enclosures on our Formula SAE car.</p></div></a>
     <a class="h-card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><div class="body"><p class="note">Phillips Connect</p><h3>Sealed enclosures</h3><p>Enclosures and gaskets, refined in simulation and proven in leak testing.</p></div></a>
@@ -210,26 +234,19 @@ home = f"""
 </div></section>
 
 <section class="h-sec"><div class="wrap">
-  <div class="h-head"><h2>Where I’ve been</h2><a href="experience.html">Full timeline &rarr;</a></div>
-  <ul class="h-xp">
-    <li><span class="org">AEVEX Aerospace</span><span class="role">Aeromechanical Engineering Intern</span><span class="when">Summer 2026</span></li>
-    <li><a href="phillips-connect.html"><span class="org">Phillips Connect</span><span class="role">Mechanical Engineering Intern</span><span class="when">Summer 2025</span></a></li>
-    <li><a href="msi.html"><span class="org">MSI</span><span class="role">Business Innovation Intern</span><span class="when">Summer 2024</span></a></li>
-    <li><a href="tusd-robotics.html"><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="when">2022–2025</span></a></li>
-    <li><a href="tpsf-academy.html"><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="when">Summers 2021–2024</span></a></li>
-  </ul>
+  <div class="h-head"><h2>Where I’ve been</h2><a href="experience.html">Full timeline <span>&rarr;</span></a></div>
+  <ul class="h-xp">{"".join(xp_row(*x) for x in XP_HOME)}</ul>
 </div></section>
 
 <section class="h-sec h-last" id="hobbies"><div class="wrap">
   <div class="h-life">
-    <figure class="snap tilt-l">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
+    <h2>When I’m not engineering</h2>
     <div>
-      <h2>When I’m not engineering</h2>
       <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
       <ul class="h-hobbies">{"".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)}</ul>
-      {f'<div class="life-photos">{life_photos}</div>' if life_photos else ""}
     </div>
   </div>
+  {f'<div class="life-photos">{life_photos}</div>' if life_photos else ""}
 </div></section>
 """
 page("index.html", "Rhyan Shah", home, "Home",
