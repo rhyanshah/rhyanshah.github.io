@@ -200,8 +200,10 @@ XP_HOME = [
     ("Tustin Public Schools Foundation", "Lead Robotics Intern", "Summers 2021–2024", "experience/06.jpg", "tpsf-academy.html"),
 ]
 def xp_row(org, role, when, logo, link):
+    marks = {"Tesla": ("T", "tesla"), "SpaceX": ("X", "spacex")}
+    letter, cls = marks.get(org, (org[0], ""))
     badge = (f'<span class="logo">{img(logo, org + " logo", zoom=False)}</span>' if logo
-             else f'<span class="logo mono" aria-hidden="true">{e(org[0])}</span>')
+             else f'<span class="logo mono {cls}" aria-hidden="true">{e(letter)}</span>')
     inner = (f'{badge}<span class="org">{e(org)}</span>'
              f'<span class="role">{e(role)}</span><span class="when">{e(when)}</span>')
     return f'<li><a href="{link}">{inner}</a></li>' if link else f"<li>{inner}</li>"
@@ -230,6 +232,8 @@ home = f"""
     </div>
   </div>
 </div></section>
+
+<div class="wrap h-rule" aria-hidden="true"><span></span></div>
 
 <section class="h-sec"><div class="wrap">
   <div class="h-head"><h2>Where I’ve been</h2><a href="experience.html">Full timeline <span>&rarr;</span></a></div>

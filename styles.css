@@ -458,6 +458,11 @@ div.tile .img img{filter:saturate(.85)}
 
 .h-xp .logo.mono{font:500 1.35rem/1 var(--h-serif);font-variation-settings:"SOFT" 50;color:var(--h-ink);background:var(--sand)}
 
+.h-xp .logo.tesla{background:#e31937;color:#fff;box-shadow:none;font:700 1.5rem/1 var(--h-sans)}
+.h-xp .logo.spacex{background:#000;color:#a7a9ac;box-shadow:none;font:600 1.5rem/1 var(--h-sans)}
+
+.h-xp li:not(:has(a)){border-radius:0}
+
 /* calm divider between the intro and About me */
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(32px,4vw,56px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
