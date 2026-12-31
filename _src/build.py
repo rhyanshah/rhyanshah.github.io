@@ -145,10 +145,10 @@ def page(fname, title, body, section_key, desc):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f4ef'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23161513' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v={VER}">
 </head>
-<body>
+<body class="{'home' if section_key == 'Home' else ''}">
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html">Rhyan Shah</a>
   <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -191,63 +191,45 @@ life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
 home = f"""
-<section class="hero"><div class="wrap">
-  <div class="hero-text">
-    <h1>Rhyan <em>Shah</em></h1>
-    <p class="lede">Welcome to my website and engineering portfolio! I love turning ideas into things I can build, test, and make better.</p>
-    <p class="text-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
+<section class="h-hero"><div class="wrap">
+  <div class="h-intro">
+    <h1>Hi, I’m Rhyan.</h1>
+    <p>I’m a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact. I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+    <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
-  <figure class="hero-photo">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
+  <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
 </div></section>
 
-<section class="sec" id="about"><div class="wrap">
-  <div class="hd"><h2>About</h2></div>
-  <div class="about">
-    <figure class="about-photo">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
-    <div class="about-text">
-      <p class="say">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
-      <p>I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+<section class="h-sec" id="work"><div class="wrap">
+  <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything &rarr;</a></div>
+  <div class="h-cards">
+    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Race car electronics</h3><p>The dashboard, driver protection and electronics enclosures on our Formula SAE car.</p></div></a>
+    <a class="h-card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><div class="body"><p class="note">Phillips Connect</p><h3>Sealed enclosures</h3><p>Enclosures and gaskets, refined in simulation and proven in leak testing.</p></div></a>
+    <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition robots</h3><p>Nine seasons of building, breaking and rebuilding robots.</p></div></a>
+  </div>
+</div></section>
+
+<section class="h-sec"><div class="wrap">
+  <div class="h-head"><h2>Where I’ve been</h2><a href="experience.html">Full timeline &rarr;</a></div>
+  <ul class="h-xp">
+    <li><span class="org">AEVEX Aerospace</span><span class="role">Aeromechanical Engineering Intern</span><span class="when">Summer 2026</span></li>
+    <li><a href="phillips-connect.html"><span class="org">Phillips Connect</span><span class="role">Mechanical Engineering Intern</span><span class="when">Summer 2025</span></a></li>
+    <li><a href="msi.html"><span class="org">MSI</span><span class="role">Business Innovation Intern</span><span class="when">Summer 2024</span></a></li>
+    <li><a href="tusd-robotics.html"><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="when">2022–2025</span></a></li>
+    <li><a href="tpsf-academy.html"><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="when">Summers 2021–2024</span></a></li>
+  </ul>
+</div></section>
+
+<section class="h-sec h-last" id="hobbies"><div class="wrap">
+  <div class="h-life">
+    <figure class="snap tilt-l">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
+    <div>
+      <h2>When I’m not engineering</h2>
       <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
+      <ul class="h-hobbies">{"".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)}</ul>
+      {f'<div class="life-photos">{life_photos}</div>' if life_photos else ""}
     </div>
   </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="hd"><h2>Selected work</h2><a class="more" href="projects.html">All projects</a></div>
-  <div class="features">
-    <a class="feature" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div>
-      <div class="ftext"><p class="meta">Berkeley Formula Racing · 2025–present</p><h3>Electromechanical design</h3><p>The dashboard, driver protection and electronics enclosures on our combustion Formula SAE car.</p><span class="more">Read more</span></div></a>
-    <a class="feature" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div>
-      <div class="ftext"><p class="meta">Phillips Connect · Summer 2025</p><h3>Sealed enclosures</h3><p>Enclosures and gaskets for telematics hardware, refined in simulation and proven in leak testing.</p><span class="more">Read more</span></div></a>
-    <a class="feature" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div>
-      <div class="ftext"><p class="meta">VEX Robotics · 2016–2025</p><h3>Competition robots</h3><p>Nine seasons of building, breaking and rebuilding robots, from elementary school to high school captain.</p><span class="more">Read more</span></div></a>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="hd"><h2>Experience</h2><a class="more" href="experience.html">Full timeline</a></div>
-  <ol class="xp">
-    <li><span class="when">2026</span><span class="org">AEVEX Aerospace</span><span class="role">Aeromechanical Engineering Intern</span><span class="go"></span></li>
-    <li><a href="phillips-connect.html"><span class="when">2025</span><span class="org">Phillips Connect</span><span class="role">Mechanical Engineering Intern</span><span class="go">&rarr;</span></a></li>
-    <li><a href="msi.html"><span class="when">2024</span><span class="org">MSI</span><span class="role">Business Innovation Intern</span><span class="go">&rarr;</span></a></li>
-    <li><a href="tusd-robotics.html"><span class="when">2022–25</span><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="go">&rarr;</span></a></li>
-    <li><a href="tpsf-academy.html"><span class="when">2021–24</span><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="go">&rarr;</span></a></li>
-  </ol>
-</div></section>
-
-<section class="sec" id="hobbies"><div class="wrap">
-  <div class="hd"><h2>Off the clock</h2></div>
-  {f'<div class="life-photos">{life_photos}</div>' if life_photos else f'<ul class="life-words">{life_words}</ul>'}
-</div></section>
-
-<section class="sec last"><div class="wrap">
-  <div class="hd"><h2>Toolkit</h2></div>
-  <dl class="skills">
-    <div><dt>Design &amp; analysis</dt><dd>{", ".join(["SolidWorks", "Fusion 360", "Autodesk Inventor", "ANSYS Mechanical", "Autodesk NASTRAN", "GD&amp;T", "DFMA"])}</dd></div>
-    <div><dt>Making &amp; testing</dt><dd>{", ".join(["3D printing", "composite fabrication", "rapid prototyping", "IP67 validation", "sheet metal", "CNC machining"])}</dd></div>
-    <div><dt>Software</dt><dd>{", ".join(["Python", "C++", "MATLAB", "NumPy", "Java", "Git"])}</dd></div>
-    <div><dt>Languages</dt><dd>English, Spanish</dd></div>
-  </dl>
 </div></section>
 """
 page("index.html", "Rhyan Shah", home, "Home",
