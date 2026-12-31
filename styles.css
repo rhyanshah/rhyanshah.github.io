@@ -509,3 +509,20 @@ div.tile .img img{filter:saturate(.85)}
   .h-xp .role{grid-column:2;grid-row:2;margin:0}
   .h-xp .when{grid-column:2;grid-row:3;text-align:left;font-size:.85rem}
 }
+/* landing footer: calm sand band, compact and centered on phones */
+.home .h-last{padding-bottom:clamp(72px,9vw,120px)}
+.home .foot{background:var(--sand);border-top:0}
+.home .foot-top{align-items:center;padding-block:clamp(40px,5vw,60px) clamp(28px,3vw,36px)}
+.home .sign{font-size:clamp(2rem,3.4vw,2.6rem);margin:0 0 6px}
+.home .foot .soft{color:var(--h-soft);font-size:1rem}
+.home .foot nav{gap:4px;font:500 1rem/1 var(--h-sans)}
+.home .foot nav a{color:var(--h-body);padding:10px 14px;border-radius:999px;transition:background .2s,color .2s}
+.home .foot nav a:hover{background:var(--card);color:var(--h-ink)}
+.home .foot-bot{border-color:var(--sand-2);padding-block:22px;font:400 .9rem/1.5 var(--h-sans);color:var(--h-soft)}
+.home .foot-bot a:hover{color:var(--h-ink)}
+@media (max-width:720px){
+  .home .foot-top{flex-direction:column;align-items:center;text-align:center;gap:18px}
+  .home .foot nav{justify-content:center}
+  .home .foot-bot{flex-direction:row;justify-content:space-between}
+}
+@media (max-width:1000px) and (min-width:601px){.h-cards>:last-child .img{aspect-ratio:16/9}.h-cards>:last-child img{object-position:center 20%}}
