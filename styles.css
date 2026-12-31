@@ -423,9 +423,9 @@ div.tile .img img{filter:saturate(.85)}
 .h-xp .when{color:var(--h-soft);font-size:.92rem;text-align:right;white-space:nowrap}
 
 /* hobbies */
-.h-life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;background:var(--sand);border-radius:28px;padding:clamp(32px,5vw,64px)}
+.h-life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;background:var(--sand);border-radius:28px;padding:clamp(32px,5vw,64px)}
 .h-life p{font-size:clamp(1.1rem,1.5vw,1.25rem);margin-bottom:0;padding-top:8px}
-.h-hobbies{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.h-hobbies{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .h-hobbies li{font:500 1.1rem/1 var(--h-serif);font-variation-settings:"SOFT" 50;color:var(--h-ink);background:var(--card);padding:14px 20px;border-radius:999px;box-shadow:0 1px 2px rgba(60,42,24,.06)}
 .home .life-photos{margin-top:20px}
 .home .life-photos img{border-radius:16px}

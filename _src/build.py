@@ -127,7 +127,7 @@ def overview(role, paras):
     return section(st("Overview") + '<div class="overview">' +
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
-NAV = [("index.html#about", "About"), ("experience.html", "Experience"), ("projects.html", "Projects"), ("index.html#hobbies", "Life")]
+NAV = [("index.html#about", "About Me"), ("experience.html", "Experiences"), ("projects.html", "Projects"), ("index.html#hobbies", "Hobbies")]
 
 def page(fname, title, body, section_key, desc):
     links = "".join(
@@ -160,7 +160,7 @@ def page(fname, title, body, section_key, desc):
 <footer class="foot"><div class="wrap">
   <div class="foot-top">
     <div><p class="sign">Rhyan <em>Shah</em></p><p class="soft">Thanks for stopping by.</p></div>
-    <nav><a href="index.html#about">About</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Life</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <nav><a href="index.html#about">About Me</a><a href="experience.html">Experiences</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Hobbies</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
   </div>
   <div class="foot-bot"><span>&copy; 2026 Rhyan Shah</span><a href="#" onclick="scrollTo({{top:0,behavior:'smooth'}});return false">Back to top &uarr;</a></div>
 </div></footer>
@@ -205,8 +205,8 @@ def xp_row(org, role, when, logo, link):
 home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
-    <h1>Hi, I’m Rhyan.</h1>
-    <p>Welcome to my website and engineering portfolio! I love turning ideas into things I can build, test, and make better.</p>
+    <h1>Rhyan Shah</h1>
+    <p>Welcome to my website and engineering portfolio! Pull up a chair and take a look around at what I’ve been building.</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
@@ -217,8 +217,9 @@ home = f"""
     <figure class="snap tilt-l">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
     <div class="h-about-text">
       <h2>About me</h2>
-      <p class="h-lead">I’m a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
-      <p>I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+      <p class="h-lead">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
+      <p>I love turning ideas into things I can build, test, and make better, especially alongside people who are just as excited to make a difference.</p>
+      <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
       <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
     </div>
   </div>
@@ -227,9 +228,9 @@ home = f"""
 <section class="h-sec" id="work"><div class="wrap">
   <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
   <div class="h-cards">
-    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Race car electronics</h3><p>The dashboard, driver protection and electronics enclosures on our Formula SAE car.</p></div></a>
-    <a class="h-card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><div class="body"><p class="note">Phillips Connect</p><h3>Sealed enclosures</h3><p>Enclosures and gaskets, refined in simulation and proven in leak testing.</p></div></a>
-    <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition robots</h3><p>Nine seasons of building, breaking and rebuilding robots.</p></div></a>
+    <a class="h-card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><div class="body"><p class="note">Berkeley Formula Racing</p><h3>Race car electronics</h3><p>Designing the dashboard, driver impact protection and sealed electronics enclosures for our Formula SAE car.</p></div></a>
+    <a class="h-card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><div class="body"><p class="note">Phillips Connect</p><h3>Sealed enclosures</h3><p>Waterproof enclosures and gaskets for truck telematics, refined in simulation and proven in leak tests.</p></div></a>
+    <a class="h-card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><div class="body"><p class="note">VEX Robotics</p><h3>Competition robots</h3><p>Nine seasons of designing, building, breaking and rebuilding robots, from elementary school through high school.</p></div></a>
   </div>
 </div></section>
 
@@ -242,7 +243,6 @@ home = f"""
   <div class="h-life">
     <h2>When I’m not engineering</h2>
     <div>
-      <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
       <ul class="h-hobbies">{"".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)}</ul>
     </div>
   </div>
@@ -297,7 +297,7 @@ body = (banner("experience/02.jpg", "Experience",
             ("VEX Robotics World Championship", "Four-time qualifier"),
             ("Google", "Community Award for Robotics"),
             ("Dr. Joseph Watson Award", "STEM Leadership")]) + "</ul>"))
-page("experience.html", "Experiences — Rhyan Shah", body, "Experience",
+page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
      "Rhyan Shah's engineering experience: AEVEX Aerospace, Phillips Connect, MSI, and robotics coaching.")
 
 BACK_EXP = ("experience.html", "All experiences")
@@ -330,7 +330,7 @@ body = (banner("phillips/02.jpg", "Phillips Connect", back=BACK_EXP, kicker="Mec
         mosaic(["phillips/12.jpg", "phillips/18.jpg"], "Validation testing"))) +
     section(st("Media Gallery") + gallery(["phillips/03.jpg", "phillips/09.jpg", "phillips/16.jpg", "phillips/04.jpg",
         "phillips/10.jpg", "phillips/17.jpg", "phillips/05.jpg", "phillips/08.jpg", "phillips/11.jpg", "phillips/19.mp4"], "Phillips Connect")) + pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")))
-page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experience",
+page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
 
 # ---------------------------------------------------------------- MSI
@@ -353,7 +353,7 @@ body = (banner("msi/02.jpg", "MSI", back=BACK_EXP, kicker="Business Innovation I
         ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")]),
         mosaic(["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components"))) +
     section(st("Media Gallery") + gallery(["msi/03.jpg", "msi/05.jpg", "msi/06.jpg", "msi/09.mp4", "msi/12.mp4"], "MSI")) + pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")))
-page("msi.html", "MSI — Rhyan Shah", body, "Experience",
+page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
 
 # ---------------------------------------------------------------- TUSD
@@ -376,7 +376,7 @@ body = (banner("tusd/02.jpg", "TUSD Robotics", back=BACK_EXP, kicker="Robotics C
         ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")]),
         mosaic(["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments"), flip=True)) +
     section(st("Media Gallery") + gallery(["tusd/04.jpg", "tusd/05.jpg", "tusd/07.jpg", "tusd/08.jpg", "tusd/11.jpg", "tusd/12.jpg"], "TUSD Robotics")) + pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")))
-page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experience",
+page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
 # ---------------------------------------------------------------- TPSF
@@ -399,7 +399,7 @@ body = (banner("tpsf/02.jpg", "TPSF Academy", back=BACK_EXP, kicker="Lead Roboti
         mosaic(["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy"), flip=True)) +
     section(st("Media Gallery") + gallery(["tpsf/06.jpg", "tpsf/05.jpg", "tpsf/07.jpg", "tpsf/10.mp4", "tpsf/08.jpg", "tpsf/09.jpg",
                                            "tpsf/11.jpg", "tpsf/12.mp4", "tpsf/15.jpg"], "TPSF Summer Academy")) + pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")))
-page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experience",
+page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
      "Lead robotics intern at TPSF Summer Academy: teaching robotics and coordinating about 50 mentors.")
 
 # ================================================================ PROJECTS
