@@ -128,7 +128,7 @@ def overview(role, paras):
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
-HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html", "tusd-robotics.html"}
+HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -153,8 +153,8 @@ def d_split(items, files, alt, flip=False, pair=False, solo=False):
 
 def d_overview(paras, focus):
     ps = "".join(f"<p>{e(p)}</p>" for p in paras)
-    return (f'<div class="d-over{" one" if len(paras) == 1 else ""}">{ps}</div>'
-            f'<ul class="d-focus{" two" if len(focus) == 2 else ""}">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>")
+    cards = (f'<ul class="d-focus{" two" if len(focus) == 2 else ""}">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>") if focus else ""
+    return f'<div class="d-over{" one" if len(paras) == 1 else ""}{" solo" if not focus else ""}">{ps}</div>' + cards
 
 def d_gallery(cols, alt):
     """cols: list of columns, each a list of files. The last item in each column stretches so the bottoms line up."""
@@ -444,25 +444,25 @@ page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
 # ---------------------------------------------------------------- TPSF
-body = (banner("tpsf/02.jpg", "TPSF Academy", back=BACK_EXP, kicker="Lead Robotics Intern · Tustin Public Schools Foundation",
-               lead="Four summers teaching robotics to elementary and middle school students, and coordinating the program.",
-               facts=[("Role", "Lead Robotics Intern"), ("When", "Summers 2021–2024"), ("Mentors coordinated", "About 50"), ("Class levels", "3")]) +
-    overview("Lead Robotics Intern · Tustin Public Schools Foundation", [
-        "I spent four summers teaching robotics to elementary and middle school students at TPSF Summer Academy, an enrichment program run by a nonprofit that supports the district’s schools. For many of them, it was their first time doing robotics or engineering. By my last summer, I was helping coordinate the whole robotics program."]) +
-    section(st("Program and Instruction") + split(blocks([
+body = (d_hero("TPSF Academy", "Lead Robotics Intern · Summers 2021–2024 · Tustin Public Schools Foundation",
+               "Four summers teaching robotics to elementary and middle school students, and coordinating the program.",
+               ["VEX IQ & VRC", "About 50 mentors", "Three class levels"], "tpsf/15.jpg", BACK_EXP) +
+    d_sec("Overview", d_overview([
+        "I spent four summers teaching robotics to elementary and middle school students at TPSF Summer Academy, an enrichment program run by a nonprofit that supports the district’s schools. For many of them, it was their first time doing robotics or engineering. By my last summer, I was helping coordinate the whole robotics program."], [])) +
+    d_sec("Program and Instruction", d_split([
         ("Robotics 1", "The youngest students used VEX IQ to design and build robots that could play a past competition game. We focused on basic mechanical systems, teamwork, and improving the robot as they went."),
         ("Robotics 1.5", "This class introduced VEX Robotics Competition (VRC) through challenges like cone stacking and robot soccer. Students learned drivetrain control, mechanisms, and match strategy."),
         ("Robotics 2.0", "Middle schoolers went through the full engineering design cycle to build a competition-ready VRC robot, then put it to the test in a scrimmage before the new season."),
-        ("My Role", "I worked across all three classes over the four summers, adjusting how I taught to each group’s skill level and project.")]),
-        mosaic(["tpsf/13.mp4", "tpsf/14.mp4"], "Robotics classes"))) +
-    section(st("Mentor Coordination & Leadership") + split(blocks([
+        ("My Role", "I worked across all three classes over the four summers, adjusting how I taught to each group’s skill level and project.")],
+        ["tpsf/13.mp4", "tpsf/14.mp4", "tpsf/12.mp4"], "Robotics classes")) +
+    d_sec("Mentor Coordination & Leadership", d_split([
         ("Lead Mentor", "In my final summer, and part of the one before it, I was the lead robotics student mentor. I helped coordinate the classes and kept about 50 mentors and instructors on the same page."),
         ("Before Class", "Each morning I led a planning session with the mentors to go over goals, lesson plans, and anything that went wrong the day before. I also helped plan the curriculum for the four-week and two-week programs."),
         ("During Class", "I floated between classrooms, checking in with instructors, helping with robot builds, troubleshooting code, and tracking down spare parts and tools."),
-        ("Main Contact", "I was the go-to person for administrators, teachers, mentors, and students, and gave tours to guests and district representatives.")]),
-        mosaic(["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy"), flip=True)) +
-    section(st("Media Gallery") + gallery(["tpsf/06.jpg", "tpsf/05.jpg", "tpsf/07.jpg", "tpsf/10.mp4", "tpsf/08.jpg", "tpsf/09.jpg",
-                                           "tpsf/11.jpg", "tpsf/12.mp4", "tpsf/15.jpg"], "TPSF Summer Academy")) + pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")))
+        ("Main Contact", "I was the go-to person for administrators, teachers, mentors, and students, and gave tours to guests and district representatives.")],
+        ["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy", flip=True)) +
+    d_sec("Media Gallery", d_gallery([["tpsf/05.jpg", "tpsf/10.mp4", "tpsf/06.jpg"], ["tpsf/07.jpg", "tpsf/09.jpg"], ["tpsf/08.jpg", "tpsf/11.jpg"]], "TPSF Summer Academy") +
+        d_pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")), last=True))
 page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
      "Lead robotics intern at TPSF Summer Academy: teaching robotics and coordinating about 50 mentors.")
 

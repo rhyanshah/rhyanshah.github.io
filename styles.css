@@ -797,3 +797,4 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-focus.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .d-focus.two p{font-size:1.02rem;color:var(--h-body)}
 @media (max-width:720px){.d-focus.two{grid-template-columns:minmax(0,1fr)}}
+.d-over.solo{margin-bottom:0}
