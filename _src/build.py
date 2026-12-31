@@ -276,12 +276,11 @@ def x_logo(org, logo):
     return f'<span class="x-logo{full}">{img(logo, org + " logo", zoom=False)}</span>'
 
 items = "".join(
-    f'<details class="x-row"><summary>{x_logo(org, logo)}'
-    f'<span class="x-or"><span class="org">{e(org)}</span><span class="role">{e(role)}</span></span>'
-    f'<span class="x-wl"><span class="when">{e(when)}</span>{f"<span class=\"loc\">{e(loc)}</span>" if loc else ""}</span>'
-    f'<span class="x-chev" aria-hidden="true"></span></summary>'
-    f'<div class="x-body">{f"<p>{e(txt)}</p>" if txt else ""}'
-    f'{f"<a class=\"x-more\" href=\"{link}\">Read more <span>&rarr;</span></a>" if link else ""}</div></details>'
+    f'<li><div class="x-c"><div class="x-h">{x_logo(org, logo)}'
+    f'<div class="x-or"><h3 class="org">{e(org)}</h3><span class="role">{e(role)}</span></div>'
+    f'<div class="x-wl"><span class="when">{e(when)}</span>{f"<span class=\"loc\">{e(loc)}</span>" if loc else ""}</div></div>'
+    f'{f"<p>{e(txt)}</p>" if txt else ""}'
+    f'{f"<a class=\"x-more\" href=\"{link}\">Read more <span>&rarr;</span></a>" if link else ""}</div></li>'
     for when, org, role, txt, logo, link, loc in EXP)
 LEAD = [
     ("Aug 2025 – present", "Berkeley Formula Racing", "Lead Mechanical Engineer, Electrical Subteam",
@@ -310,10 +309,7 @@ body = (f'''<section class="x-hero"><div class="wrap">
   <div><h1>Experiences</h1><p>Here are some of the places I’ve had the pleasure of pursuing my passion for engineering.</p></div>
   <figure class="snap tilt-r">{img("experience/02.jpg", "Engineering lab benches", zoom=False, lazy=False)}</figure>
 </div></section>''' +
-        x_sec("Work", f'<div class="x-list">{items}</div>') +
-        x_sec("Leadership", lead_html) +
-        x_sec("Recognition", '<ul class="x-honors">' + "".join(
-            f"<li><span class=\"what\">{e(b)}</span><span class=\"who\">{e(a)}</span></li>" for a, b in HONORS) + "</ul>", last=True))
+        x_sec("Work", f'<ol class="x-tl">{items}</ol>', last=True))
 page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
      "Rhyan Shah's engineering experience: AEVEX Aerospace, Phillips Connect, MSI, and robotics coaching.")
 

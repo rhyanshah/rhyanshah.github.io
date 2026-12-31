@@ -683,3 +683,32 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .x-chev{grid-column:3;grid-row:1 / span 2}
   .x-body{padding:0 12px 20px}
 }
+
+/* Experiences: clean timeline + compact cards (hybrid) */
+.x-tl{list-style:none;margin:0;padding:0 0 0 44px;position:relative}
+.x-tl::before{content:"";position:absolute;left:8px;top:50px;bottom:50px;width:2px;border-radius:2px;background:var(--sand-2)}
+.x-tl li{position:relative}
+.x-tl li+li{margin-top:clamp(16px,2vw,22px)}
+.x-tl li::before{content:"";position:absolute;left:-43px;top:43px;width:14px;height:14px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 6px var(--cream);z-index:1}
+.x-c{background:var(--card);border-radius:22px;box-shadow:var(--lift);padding:22px clamp(20px,2.6vw,30px) 24px}
+.x-h{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:18px}
+.x-c .x-logo{margin:0;width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 1px var(--h-line)}
+.x-c .x-logo.full{box-shadow:none}
+.x-c .x-or{display:flex;flex-direction:column;gap:3px;min-width:0}
+.x-c .x-or .org{font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.15;margin:0}
+.x-c .x-or .role{font-size:1rem;color:var(--h-body)}
+.x-c .x-wl{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;white-space:nowrap}
+.x-c .x-wl .when{display:inline-block;font-weight:600;font-size:.92rem;color:var(--sea);background:rgba(47,111,144,.08);padding:6px 12px;border-radius:999px}
+.x-c .x-wl .loc{font-size:.9rem;color:var(--h-soft);padding-right:4px}
+.x-c>p{margin:14px 0 0 calc(52px + 18px);font-size:1rem;line-height:1.65;color:var(--h-soft);max-width:62ch}
+.x-c>.x-more{margin:12px 0 0 calc(52px + 18px)}
+@media (max-width:720px){
+  .x-tl{padding-left:26px}
+  .x-tl::before{left:5px;top:40px;bottom:40px}
+  .x-tl li::before{left:-27px;top:36px;width:12px;height:12px;box-shadow:0 0 0 5px var(--cream)}
+  .x-c{padding:18px 18px 20px}
+  .x-h{grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+  .x-c .x-logo{width:44px;height:44px;border-radius:11px}
+  .x-c .x-wl{grid-column:1 / -1;flex-direction:row;align-items:center;gap:10px;margin-top:10px}
+  .x-c>p,.x-c>.x-more{margin-left:0}
+}
