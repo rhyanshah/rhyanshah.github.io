@@ -452,6 +452,8 @@ div.tile .img img{filter:saturate(.85)}
 /* friendly welcome above the name */
 .h-intro p.h-hello{font:400 italic clamp(1.05rem,1.35vw,1.22rem)/1.4 var(--h-serif);font-variation-settings:"SOFT" 100;color:var(--h-soft);max-width:none;margin:0 0 clamp(14px,1.6vw,20px)}
 .h-intro p.h-role{margin-bottom:12px}
+/* welcome line under the name */
+.h-intro p.h-welcome{font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.45;color:var(--h-body);max-width:22em;margin-bottom:36px}
 /* calm divider between the intro and About me */
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(48px,6vw,80px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
