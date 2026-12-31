@@ -652,3 +652,34 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .x-when{padding-top:0;margin-bottom:6px}
 }
 .x-time .x-card{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+
+/* Experiences: expandable list (scan at a glance, open for details) */
+.x-list{background:var(--card);border-radius:24px;box-shadow:var(--lift);padding:8px}
+.x-row+.x-row{border-top:1px solid var(--h-line)}
+.x-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;align-items:center;gap:20px;padding:18px clamp(14px,2.2vw,26px);border-radius:16px;transition:background .2s}
+.x-row summary::-webkit-details-marker{display:none}
+.x-row summary:hover{background:var(--sand)}
+.x-row summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.x-row .x-logo{margin:0;width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 1px var(--h-line)}
+.x-row .x-logo.full{box-shadow:none}
+.x-or{display:flex;flex-direction:column;gap:3px;min-width:0}
+.x-or .org{font:500 clamp(1.3rem,2vw,1.6rem)/1.15 var(--h-serif);font-variation-settings:"SOFT" 50;color:var(--h-ink);letter-spacing:-.015em}
+.x-or .role{font-size:1rem;color:var(--h-body)}
+.x-wl{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;white-space:nowrap}
+.x-wl .when{font-weight:600;font-size:.98rem;color:var(--h-ink)}
+.x-wl .loc{font-size:.9rem;color:var(--h-soft)}
+.x-chev{width:28px;height:28px;border-radius:50%;background:var(--sand);position:relative;transition:transform .3s,background .2s}
+.x-chev::before{content:"";position:absolute;left:50%;top:45%;width:7px;height:7px;border-right:2px solid var(--h-ink);border-bottom:2px solid var(--h-ink);transform:translate(-50%,-50%) rotate(45deg)}
+.x-row[open] .x-chev{transform:rotate(180deg);background:var(--sand-2)}
+.x-body{padding:2px clamp(14px,2.2vw,26px) 24px calc(52px + 20px + clamp(14px,2.2vw,26px))}
+.x-body p{max-width:46em;font-size:1.05rem;margin-bottom:12px}
+.x-body p:last-child{margin-bottom:0}
+.x-row[open] summary{background:transparent}
+@media (max-width:720px){
+  .x-row summary{grid-template-columns:44px minmax(0,1fr) 28px;gap:4px 14px;padding:16px 12px}
+  .x-row .x-logo{width:44px;height:44px;border-radius:11px;grid-row:span 2}
+  .x-wl{grid-column:2;grid-row:2;flex-direction:row;gap:8px;align-items:baseline}
+  .x-wl .loc::before{content:"· ";color:var(--sand-2)}
+  .x-chev{grid-column:3;grid-row:1 / span 2}
+  .x-body{padding:0 12px 20px}
+}
