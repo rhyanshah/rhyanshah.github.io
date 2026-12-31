@@ -256,7 +256,7 @@ page("index.html", "Rhyan Shah", home, "Home",
 # ================================================================ EXPERIENCES
 EXP = [
     ("Summer 2026", "AEVEX Aerospace", "Aeromechanical Engineering Intern",
-     "I was one of two mechanical engineers working on a jet-powered autonomous aircraft, helping take it from early requirements to a design that could actually be built. I worked on the fuselage, the payload bays, and how the engine fits into the airframe.",
+     "I was one of two mechanical engineers working on a jet-powered autonomous aircraft, helping take it from early requirements to a design that could actually be built. I worked on the fuselage, the payload and avionics bays, and how the engine fits into the airframe.",
      "experience/aevex-icon.jpg", None, "Tampa, FL"),
     ("Summer 2025", "Phillips Connect", "Mechanical Engineering Intern",
      "I designed waterproof enclosures and gaskets for telematics devices used on commercial vehicles. I tested my ideas in simulation first, then put the prototypes underwater and under pressure to find leaks and make sure the seals held up.",
