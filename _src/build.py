@@ -127,6 +127,42 @@ def overview(role, paras):
     return section(st("Overview") + '<div class="overview">' +
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
+# Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
+HOMEY = {"index.html", "experience.html", "phillips-connect.html"}
+
+# ---- homey detail-page helpers
+def d_hero(title, sub, lead, chips, photo, back):
+    ch = "".join(f"<li>{e(c)}</li>" for c in chips)
+    return (f'<section class="d-hero"><div class="wrap"><div>'
+            f'<a class="d-back" href="{back[0]}"><span>&larr;</span> {e(back[1])}</a>'
+            f'<h1>{e(title)}</h1><p class="d-sub">{e(sub)}</p><p class="d-lead">{e(lead)}</p>'
+            f'{f"<ul class=\"d-chips\">{ch}</ul>" if chips else ""}</div>'
+            f'<figure class="snap tilt-r">{img(photo, title, zoom=False, lazy=False)}</figure></div></section>')
+
+def d_sec(title, inner, last=False):
+    return (f'<div class="wrap h-rule" aria-hidden="true"><span></span></div>'
+            f'<section class="h-sec{" h-last" if last else ""}"><div class="wrap">'
+            f'<div class="h-head"><h2>{e(title)}</h2></div>{inner}</div></section>')
+
+def d_split(items, files, alt, flip=False, pair=False):
+    text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
+    pics = "".join(media(f, alt) for f in files)
+    return (f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>'
+            f'<div class="d-media{" pair" if pair else ""}">{pics}</div></div>')
+
+def d_gallery(cols, alt):
+    """cols: list of columns, each a list of files. The last item in each column stretches so the bottoms line up."""
+    return '<div class="d-gallery">' + "".join(
+        '<div class="d-col">' + "".join(f'<figure>{media(f, alt)}</figure>' for f in col) + "</div>" for col in cols) + "</div>"
+
+def d_pager(prev=None, nxt=None):
+    def one(x, cls):
+        if not x:
+            return "<span></span>"
+        arrow_l, arrow_r = ("&larr; ", "") if cls == "prev" else ("", " &rarr;")
+        return f'<a class="d-pg {cls}" href="{x[0]}"><span class="k">{arrow_l}{e(x[1])}{arrow_r}</span><span class="t">{e(x[2])}</span></a>'
+    return f'<nav class="d-pager" aria-label="More">{one(prev, "prev")}{one(nxt, "next")}</nav>'
+
 NAV = [("index.html#about", "About Me"), ("experience.html", "Experiences"), ("projects.html", "Projects"), ("index.html#hobbies", "Hobbies")]
 
 def page(fname, title, body, section_key, desc):
@@ -148,7 +184,7 @@ def page(fname, title, body, section_key, desc):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v={VER}">
 </head>
-<body class="{'home' if section_key in ('Home', 'Experiences') else ''}{' xp-page' if section_key == 'Experiences' else ''}">
+<body class="{'home' if fname in HOMEY else ''}">
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html">Rhyan Shah</a>
   <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -316,33 +352,38 @@ page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
 BACK_EXP = ("experience.html", "All experiences")
 
 # ---------------------------------------------------------------- Phillips Connect
-focus = ('<div class="focus">'
-         '<div><h3>Mechanical Design</h3><p>Enclosure components, assemblies, detailed part design, and manufacturing drawings</p></div>'
-         '<div><h3>Structural Analysis</h3><p>NASTRAN-based stress and deformation evaluation in simulated conditions</p></div>'
-         '<div><h3>Environmental Validation</h3><p>IP67 water ingress and vacuum testing to ensure parts meet field requirements</p></div></div>')
-body = (banner("phillips/02.jpg", "Phillips Connect", back=BACK_EXP, kicker="Mechanical Engineering Intern · Summer 2025",
-               lead="Enclosures and seals for telematics hardware that rides on trucks and trailers.",
-               facts=[("Role", "Mechanical Engineering Intern"), ("When", "Summer 2025"), ("Tools", "Inventor, NASTRAN"), ("Standard", "IP67 sealing")]) +
-    overview("Mechanical Engineering Intern · Summer 2025", [
-        "I worked on the enclosures and seals for Phillips Connect’s telematics hardware, the units that ride on trucks and trailers: the Megatron, SolarNet, Cyclops, and door sensor.",
-        "My summer moved between three things: production CAD and drawings in Inventor, NASTRAN simulations from −20 °C to 60 °C, and IP67 leak testing. Each one fed the others."]) +
-    section(st("Key Focus Areas") + focus) +
-    section(st("Mechanical Design") + split(blocks([
+PH_FOCUS = [
+    ("Mechanical Design", "Enclosure components, assemblies, detailed part design, and manufacturing drawings"),
+    ("Structural Analysis", "NASTRAN-based stress and deformation evaluation in simulated conditions"),
+    ("Environmental Validation", "IP67 water ingress and vacuum testing to ensure parts meet field requirements"),
+]
+ph_over = ('<div class="d-over">'
+    "<p>I worked on the enclosures and seals for Phillips Connect’s telematics hardware, the units that ride on trucks and trailers: the Megatron, SolarNet, Cyclops, and door sensor.</p>"
+    "<p>My summer moved between three things: production CAD and drawings in Inventor, NASTRAN simulations from −20 °C to 60 °C, and IP67 leak testing. Each one fed the others.</p></div>"
+    '<ul class="d-focus">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in PH_FOCUS) + "</ul>")
+body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025 · Irvine, CA",
+               "Enclosures and seals for telematics hardware that rides on trucks and trailers.",
+               ["Autodesk Inventor", "NASTRAN", "IP67 sealing"], "phillips/02.jpg", BACK_EXP) +
+    d_sec("Overview", ph_over) +
+    d_sec("Mechanical Design", d_split([
         ("The CAD", "I built and maintained production CAD in Autodesk Inventor for several products, including the full Megatron assembly: part models, assemblies, and the manufacturing, assembly, and purchasing drawings. Fit issues and test results went back in as revisions, so the CAD matched the real hardware."),
         ("The Seal", "I designed the enclosure architecture, gasket geometry, and fastening features around IP67. I also worked with silicone directly, making gaskets in-house and testing them in real assemblies."),
-        ("The Builds", "I machined test fixtures, retrofitted PCBs to compare spacing and wiring, and assembled units end to end. That led to changes in component spacing, wire routing, and ease of installation. I also made the rendered visuals and installation documents, and built the setups used to test camera accuracy across different units and distances.")]),
-        mosaic(["phillips/14.jpg", "phillips/15.jpg"], "Phillips Connect CAD and drawings"))) +
-    section(st("Structural Analysis") + split(blocks([
+        ("The Builds", "I machined test fixtures, retrofitted PCBs to compare spacing and wiring, and assembled units end to end. That led to changes in component spacing, wire routing, and ease of installation. I also made the rendered visuals and installation documents, and built the setups used to test camera accuracy across different units and distances.")],
+        ["phillips/14.jpg", "phillips/15.jpg"], "Phillips Connect CAD and drawings")) +
+    d_sec("Structural Analysis", d_split([
         ("The Setup", "I used Autodesk NASTRAN to check enclosure stiffness, fastener loading, and deformation in the housings and gasket interfaces, under fastener preload and thermal expansion from −20 °C to 60 °C."),
         ("What I Looked For", "Stress concentrations around the screws, and spots where the housing deformed enough to compress the gasket unevenly. An uneven gasket is where a leak starts."),
-        ("What Changed", "The results drove adjustments to wall thickness, fillet geometry, and the features near the fasteners. I then checked the regions flagged in simulation against physical assemblies and environmental tests, to see if they lined up with the fit and sealing issues we were seeing.")]),
-        mosaic(["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results"), flip=True)) +
-    section(st("Environmental Validation") + split(blocks([
+        ("What Changed", "The results drove adjustments to wall thickness, fillet geometry, and the features near the fasteners. I then checked the regions flagged in simulation against physical assemblies and environmental tests, to see if they lined up with the fit and sealing issues we were seeing.")],
+        ["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results", flip=True)) +
+    d_sec("Environmental Validation", d_split([
         ("The Tests", "I ran 2-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed."),
-        ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")]),
-        mosaic(["phillips/12.jpg", "phillips/18.jpg"], "Validation testing"))) +
-    section(st("Media Gallery") + gallery(["phillips/03.jpg", "phillips/09.jpg", "phillips/16.jpg", "phillips/04.jpg",
-        "phillips/10.jpg", "phillips/17.jpg", "phillips/05.jpg", "phillips/08.jpg", "phillips/11.jpg", "phillips/19.mp4"], "Phillips Connect")) + pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")))
+        ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")],
+        ["phillips/12.jpg", "phillips/18.jpg"], "Validation testing", pair=True)) +
+    d_sec("Media Gallery", d_gallery([
+        ["phillips/19.mp4", "phillips/10.jpg", "phillips/09.jpg", "phillips/03.jpg"],
+        ["phillips/04.jpg", "phillips/05.jpg", "phillips/17.jpg"],
+        ["phillips/16.jpg", "phillips/08.jpg", "phillips/11.jpg"]], "Phillips Connect") +
+        d_pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")), last=True))
 page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
 
