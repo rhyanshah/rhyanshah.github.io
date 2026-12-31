@@ -219,10 +219,10 @@ home = f"""
     <figure class="snap tilt-l">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
     <div class="h-about-text">
       <h2>About me</h2>
-      <p class="h-lead">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
+      <p class="h-lead">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things:</p>
+      <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
       <p>I love turning ideas into things I can build, test, and make better, especially alongside people who are just as excited to make a difference.</p>
       <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
-      <ul class="h-three"><li>Innovation</li><li>Community</li><li>Impact</li></ul>
     </div>
   </div>
 </div></section>
