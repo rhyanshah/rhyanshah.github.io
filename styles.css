@@ -458,7 +458,7 @@ div.tile .img img{filter:saturate(.85)}
 .h-rule{display:flex;align-items:center;gap:36px;margin-top:clamp(32px,4vw,56px);max-width:760px}
 .h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:var(--sand-2)}
 .h-rule span{flex:none;width:6px;height:6px;border-radius:50%;background:var(--sea);opacity:.7;box-shadow:-16px 0 0 0 var(--sand-2),16px 0 0 0 var(--sand-2)}
-.h-rule+.h-sec{padding-top:clamp(56px,7vw,96px)}
+.h-rule+.h-sec{padding-top:clamp(32px,4vw,56px)}
 @media (max-width:1000px){
   .h-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .h-cards>:last-child{grid-column:1/-1}
