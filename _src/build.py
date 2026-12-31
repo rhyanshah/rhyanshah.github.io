@@ -241,6 +241,8 @@ home = f"""
   <ul class="h-xp">{"".join(xp_row(*x) for x in XP_HOME)}</ul>
 </div></section>
 
+<div class="wrap h-rule" aria-hidden="true"><span></span></div>
+
 <section class="h-sec h-last" id="work"><div class="wrap">
   <div class="h-head"><h2>Things I’ve worked on</h2><a href="projects.html">See everything <span>&rarr;</span></a></div>
   <div class="h-cards">
