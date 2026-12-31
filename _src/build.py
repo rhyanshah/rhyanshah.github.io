@@ -128,7 +128,7 @@ def overview(role, paras):
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
-HOMEY = {"index.html", "experience.html", "phillips-connect.html"}
+HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -144,11 +144,17 @@ def d_sec(title, inner, last=False):
             f'<section class="h-sec{" h-last" if last else ""}"><div class="wrap">'
             f'<div class="h-head"><h2>{e(title)}</h2></div>{inner}</div></section>')
 
-def d_split(items, files, alt, flip=False, pair=False):
+def d_split(items, files, alt, flip=False, pair=False, solo=False):
     text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
     pics = "".join(media(f, alt) for f in files)
+    cls = " pair" if pair else (" solo" if solo else "")
     return (f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>'
-            f'<div class="d-media{" pair" if pair else ""}">{pics}</div></div>')
+            f'<div class="d-media{cls}">{pics}</div></div>')
+
+def d_overview(paras, focus):
+    ps = "".join(f"<p>{e(p)}</p>" for p in paras)
+    return (f'<div class="d-over{" one" if len(paras) == 1 else ""}">{ps}</div>'
+            '<ul class="d-focus">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>")
 
 def d_gallery(cols, alt):
     """cols: list of columns, each a list of files. The last item in each column stretches so the bottoms line up."""
@@ -388,25 +394,29 @@ page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experien
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
 
 # ---------------------------------------------------------------- MSI
-body = (banner("msi/02.jpg", "MSI", back=BACK_EXP, kicker="Business Innovation Intern · Summer 2024",
-               lead="Software and hardware: a sample-sorting robot arm, a voice-driven product finder, and a slab delivery cart.",
-               facts=[("Role", "Business Innovation Intern"), ("When", "Summer 2024"), ("Robot", "6-axis arm"), ("Projects", "3")]) +
-    overview("Business Innovation Intern · Summer 2024", [
-        "At MSI, I split my time between software and hardware: programming a robot arm to sort samples, building a voice-driven tool for product demos, and designing a cart to move stone slabs."]) +
-    section(st("Sample Sorting Robot") + split(blocks([
+body = (d_hero("MSI", "Business Innovation Intern · Summer 2024 · Orange, CA",
+               "Software and hardware: a sample-sorting robot arm, a voice-driven product finder, and a slab delivery cart.",
+               ["Robot arm programming", "Voice search tool", "Cart design"], "msi/02.jpg", BACK_EXP) +
+    d_sec("Overview", d_overview([
+        "At MSI, I split my time between software and hardware: programming a robot arm to sort samples, building a voice-driven tool for product demos, and designing a cart to move stone slabs."], [
+        ("Sample Sorting Robot", "Programming a 6-axis arm to move material samples into bins"),
+        ("Product Visualizer", "A voice-driven tool that helps sales reps find products during demos"),
+        ("Slab Delivery Cart", "Early design and controls for a cart that moves stone slabs")])) +
+    d_sec("Sample Sorting Robot", d_split([
         ("The Job", "I programmed a 6-axis robotic arm to pick up material samples from one position and place them into designated bins, replacing manual sample handling."),
-        ("The Program", "I defined the work coordinates, set joint paths that kept the arm clear of everything around it, and tuned the motion sequences. Then I tested it over repeated cycles and different sample positions, adjusting the program to improve repeatability and cut out unnecessary motion.")]),
-        mosaic(["msi/10.jpg", "msi/07.mp4"], "Sample sorting robot"))) +
-    section(st("Product Visualizer") + split(blocks([
+        ("The Program", "I defined the work coordinates, set joint paths that kept the arm clear of everything around it, and tuned the motion sequences. Then I tested it over repeated cycles and different sample positions, adjusting the program to improve repeatability and cut out unnecessary motion.")],
+        ["msi/10.jpg", "msi/07.mp4"], "Sample sorting robot", pair=True)) +
+    d_sec("Product Visualizer", d_split([
         ("Voice Search", "At trade shows and in-person demos, sales reps needed to get from a conversation to a product quickly. I built a lightweight program that takes a customer’s spoken request, like a color, finish, or application, and returns a short list of matching stone products instead of sending them through menus."),
-        ("QR Codes", "I also explored linking individual products to MSI’s existing web visualizer through QR codes. Scanning a sample would pull that product up in a room scene right away, with no manual search on the website.")]),
-        mosaic(["msi/04.mp4"], "Product visualizer demo"), flip=True)) +
-    section(st("Slab Delivery Cart") + split(blocks([
+        ("QR Codes", "I also explored linking individual products to MSI’s existing web visualizer through QR codes. Scanning a sample would pull that product up in a room scene right away, with no manual search on the website.")],
+        ["msi/04.mp4"], "Product visualizer demo", flip=True, solo=True)) +
+    d_sec("Slab Delivery Cart", d_split([
         ("The Design", "I laid out a cart for moving stone slabs through showrooms and work areas, then sourced and compared the components it would need."),
         ("The Controls", "I drew the system schematics for motion control and emergency stop, built around stability, predictable motion, and stopping safely in tight spaces."),
-        ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")]),
-        mosaic(["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components"))) +
-    section(st("Media Gallery") + gallery(["msi/03.jpg", "msi/05.jpg", "msi/06.jpg", "msi/09.mp4", "msi/12.mp4"], "MSI")) + pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")))
+        ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")],
+        ["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components", pair=True)) +
+    d_sec("Media Gallery", d_gallery([["msi/09.mp4"], ["msi/03.jpg", "msi/05.jpg"], ["msi/12.mp4"]], "MSI") +
+        d_pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")), last=True))
 page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
 

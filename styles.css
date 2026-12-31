@@ -783,3 +783,12 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .d-gallery figure{margin-bottom:10px}
   .d-col figure:last-child img{height:auto}
 }
+
+/* detail pages: media variants */
+.d-over.one{grid-template-columns:minmax(0,1fr)}
+.d-over.one p{max-width:46em}
+.d-media.pair img,.d-media.pair video{aspect-ratio:3/4;object-fit:cover;height:100%}
+.d-media.solo{justify-items:center}
+.d-media.solo img,.d-media.solo video{max-width:340px}
+.d-col figure:last-child video{flex:1 1 auto;min-height:0;height:100%;object-fit:cover}
+@media (max-width:720px){.d-col figure:last-child video{height:auto}}
