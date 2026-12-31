@@ -20,7 +20,7 @@
 
   // gentle fade-up as sections enter (added by script, so content shows without it)
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll(".st, .card, .tile, .era, .timeline li, .split, .focus > div, .steps > div, .xp, .cta, .facts, .overview, .gallery");
+    const els = document.querySelectorAll(".st, .hd, .feature, .about, .tile, .era, .timeline li, .split, .focus, .steps, .xp, .facts, .overview, .gallery, .life-words, .life-photos, dl.skills, .lcard, .honors, .pager");
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });

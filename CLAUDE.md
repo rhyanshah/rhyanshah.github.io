@@ -13,17 +13,18 @@ Live at https://rhyanshah.github.io. GitHub Pages serves the root of the `main` 
   - gh is at `C:\Program Files\GitHub CLI\gh.exe`.
 
 ## Design rules (the user cares a lot about aesthetics)
-- Keep the identity from the original Canva site:
-  - white page and black ink
-  - Literata serif held at low optical size (`font-optical-sizing:none`, `opsz` 14–24)
-  - Inter for UI text
-  - a short light-blue rule (`#6fb3e0`) above section titles
-  - black-framed portrait photos
-- Clean and editorial. No loud accent colours, offset shadows, or gimmicks: the user rejected an early version built that way as "really ugly".
-- Facts and copy must come from the user's own text. Don't invent achievements.
+- Direction, set 2026-12-30: quiet, editorial, engineered, with a level of sophistication. It should not copy the old Canva site; the user called that "me without any direction".
+  - Warm paper `#f6f4ef`, near-black ink `#161513`, hairline rules, and one deep-blue accent `#2c5c88` used sparingly.
+  - Fonts: Instrument Serif for display (italic for personal touches such as "Rhyan *Shah*"), Hanken Grotesk for body, IBM Plex Mono only for dates, meta and figure notes.
+  - Every section opens with a 1px ink hairline and a serif title (`.hd` / `.st`).
+  - Photos are frameless with a 2px radius. Projects on the home page are large alternating features.
+- The user is humble and quiet. Never add boastful banners, stat counters, "incoming at" lines, logo walls or big CTA buttons. Resume and LinkedIn are understated text links, and Resume stays out of the header.
+- Avoid generic AI-template ("claudesque") touches: grey kicker labels with dash lines, glass blur, numbered tiles, ↗ arrows, Inter, emoji, filler copy.
+- Facts and copy must come from the user's own text, including their resume. Never invent captions or achievements.
+- The site should show their personality: hobbies live in "Off the clock". Photos placed at `assets/life/<slug>.jpg` appear there automatically.
 - Every change must work on phone, tablet and desktop.
 
 ## Open items
-- The BFR page still shows the user's `[FILL IN: ...]` prompts as dashed notes.
-- These projects have no page yet and show "Page coming soon": WatchH2O, CubeSat, StudyBot, Attendance, Wind Turbine, BFR Engine.
+- BFR page: the user's `[FILL IN: ...]` prompts are hidden on the public site. Set `SHOW_DRAFTS = True` to see them.
+- These projects have no page yet and show "Write-up in progress": WatchH2O, CubeSat, StudyBot, Attendance, Wind Turbine, BFR Engine.
 - The original Canva site (rhyanshah.my.canva.site) is still published.

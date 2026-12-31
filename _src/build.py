@@ -127,7 +127,7 @@ def overview(role, paras):
     return section(st("Overview") + '<div class="overview">' +
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
-NAV = [("index.html", "Home"), ("index.html#about", "About Me"), ("experience.html", "Experiences"), ("projects.html", "Projects"), ("index.html#hobbies", "Hobbies")]
+NAV = [("index.html#about", "About"), ("experience.html", "Experience"), ("projects.html", "Projects"), ("index.html#hobbies", "Life")]
 
 def page(fname, title, body, section_key, desc):
     links = "".join(
@@ -141,11 +141,11 @@ def page(fname, title, body, section_key, desc):
 <meta name="description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f4ef'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23161513' text-anchor='middle'%3ERS%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..600&family=Open+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css?v={VER}">
 </head>
 <body>
@@ -159,8 +159,8 @@ def page(fname, title, body, section_key, desc):
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-top">
-    <div><p class="brand">Rhyan Shah</p><p class="soft">Mechanical Engineering · UC Berkeley</p></div>
-    <nav><a href="index.html">Home</a><a href="index.html#about">About Me</a><a href="experience.html">Experiences</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Hobbies</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <div><p class="sign">Rhyan <em>Shah</em></p><p class="soft">Thanks for stopping by.</p></div>
+    <nav><a href="index.html#about">About</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="index.html#hobbies">Life</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
   </div>
   <div class="foot-bot"><span>&copy; 2026 Rhyan Shah</span><a href="#" onclick="scrollTo({{top:0,behavior:'smooth'}});return false">Back to top &uarr;</a></div>
 </div></footer>
@@ -191,53 +191,57 @@ life_photos = "".join(life_tile(*x) for x in LIFE)
 life_words = "".join(f"<li>{e(n)}</li>" for _, n, _ in LIFE)
 
 home = f"""
-<div class="wrap">
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Rhyan<br>Shah</h1>
-      <p class="lede">Welcome to my website and engineering portfolio!</p>
-      <p class="pill-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-    <figure class="frame hero-photo">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
-  </section>
-  <div class="dash" role="presentation"></div>
-  <section class="about" id="about">
-    <figure class="frame">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Rhyan <em>Shah</em></h1>
+    <p class="lede">Welcome to my website and engineering portfolio! I love turning ideas into things I can build, test, and make better.</p>
+    <p class="text-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+  <figure class="hero-photo">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap">
+  <div class="hd"><h2>About</h2></div>
+  <div class="about">
+    <figure class="about-photo">{img("home/01.jpg", "Rhyan smiling with arms crossed on a Berkeley rooftop", zoom=False)}</figure>
     <div class="about-text">
-      <h2>About Me</h2>
-      <p>Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact. I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
+      <p class="say">Hi! I’m Rhyan, a mechanical engineering student at UC Berkeley driven by three things: innovation, community, and impact.</p>
+      <p>I love turning ideas into things I can build, test, and make better—especially alongside people who are just as excited to make a difference.</p>
       <p>Outside of engineering, you’ll find me surfing, playing basketball, hiking, learning something new on guitar, or finding another excuse to try a new food spot!</p>
     </div>
-  </section>
-</div>
-
-<section class="sec"><div class="wrap">
-  <div class="hd"><h2>Projects</h2><a class="more" href="projects.html">See all projects</a></div>
-  <div class="cards">
-    <a class="card" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div><h3>Berkeley Formula Racing</h3><p>The dashboard, driver protection and electronics enclosures on our race car.</p></a>
-    <a class="card" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div><h3>Phillips Connect</h3><p>Enclosures and gaskets, refined in simulation and proven in leak testing.</p></a>
-    <a class="card" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div><h3>VEX Robotics</h3><p>Nine seasons of building, breaking and rebuilding competition robots.</p></a>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="hd"><h2>Experiences</h2><a class="more" href="experience.html">See all experiences</a></div>
+  <div class="hd"><h2>Selected work</h2><a class="more" href="projects.html">All projects</a></div>
+  <div class="features">
+    <a class="feature" href="bfr.html"><div class="img">{img("projects/11.jpg", "Formula SAE dashboard", zoom=False)}</div>
+      <div class="ftext"><p class="meta">Berkeley Formula Racing · 2025–present</p><h3>Electromechanical design</h3><p>The dashboard, driver protection and electronics enclosures on our combustion Formula SAE car.</p><span class="more">Read more</span></div></a>
+    <a class="feature" href="phillips-connect.html"><div class="img">{img("phillips/05.jpg", "Sealed enclosure prototypes", zoom=False)}</div>
+      <div class="ftext"><p class="meta">Phillips Connect · Summer 2025</p><h3>Sealed enclosures</h3><p>Enclosures and gaskets for telematics hardware, refined in simulation and proven in leak testing.</p><span class="more">Read more</span></div></a>
+    <a class="feature" href="vex.html"><div class="img">{img("projects/04.jpg", "VEX competition robot", zoom=False)}</div>
+      <div class="ftext"><p class="meta">VEX Robotics · 2016–2025</p><h3>Competition robots</h3><p>Nine seasons of building, breaking and rebuilding robots, from elementary school to high school captain.</p><span class="more">Read more</span></div></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="hd"><h2>Experience</h2><a class="more" href="experience.html">Full timeline</a></div>
   <ol class="xp">
-    <li><span class="when">Summer 2026</span><span class="org">AEVEX Aerospace</span><span class="role">Aeromechanical Engineering Intern</span><span class="go"></span></li>
-    <li><a href="phillips-connect.html"><span class="when">Summer 2025</span><span class="org">Phillips Connect</span><span class="role">Mechanical Engineering Intern</span><span class="go">&rarr;</span></a></li>
-    <li><a href="msi.html"><span class="when">Summer 2024</span><span class="org">MSI</span><span class="role">Business Innovation Intern</span><span class="go">&rarr;</span></a></li>
-    <li><a href="tusd-robotics.html"><span class="when">2022–2025</span><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="go">&rarr;</span></a></li>
-    <li><a href="tpsf-academy.html"><span class="when">Summers 2021–2024</span><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="go">&rarr;</span></a></li>
+    <li><span class="when">2026</span><span class="org">AEVEX Aerospace</span><span class="role">Aeromechanical Engineering Intern</span><span class="go"></span></li>
+    <li><a href="phillips-connect.html"><span class="when">2025</span><span class="org">Phillips Connect</span><span class="role">Mechanical Engineering Intern</span><span class="go">&rarr;</span></a></li>
+    <li><a href="msi.html"><span class="when">2024</span><span class="org">MSI</span><span class="role">Business Innovation Intern</span><span class="go">&rarr;</span></a></li>
+    <li><a href="tusd-robotics.html"><span class="when">2022–25</span><span class="org">Tustin Unified School District</span><span class="role">Robotics Coach</span><span class="go">&rarr;</span></a></li>
+    <li><a href="tpsf-academy.html"><span class="when">2021–24</span><span class="org">Tustin Public Schools Foundation</span><span class="role">Lead Robotics Intern</span><span class="go">&rarr;</span></a></li>
   </ol>
 </div></section>
 
 <section class="sec" id="hobbies"><div class="wrap">
-  <div class="hd"><h2>Hobbies</h2></div>
+  <div class="hd"><h2>Off the clock</h2></div>
   {f'<div class="life-photos">{life_photos}</div>' if life_photos else f'<ul class="life-words">{life_words}</ul>'}
 </div></section>
 
 <section class="sec last"><div class="wrap">
-  <div class="hd"><h2>Skills</h2></div>
+  <div class="hd"><h2>Toolkit</h2></div>
   <dl class="skills">
     <div><dt>Design &amp; analysis</dt><dd>{", ".join(["SolidWorks", "Fusion 360", "Autodesk Inventor", "ANSYS Mechanical", "Autodesk NASTRAN", "GD&amp;T", "DFMA"])}</dd></div>
     <div><dt>Making &amp; testing</dt><dd>{", ".join(["3D printing", "composite fabrication", "rapid prototyping", "IP67 validation", "sheet metal", "CNC machining"])}</dd></div>
@@ -283,7 +287,7 @@ LEAD = [
 lead_html = '<div class="lead-grid">' + "".join(
     f'<a class="lcard" href="{h}"><p class="when">{e(w)}</p><h3>{e(o)}</h3><p class="role">{e(r)}</p><p>{e(t)}</p><span class="more">{e(cta)} &rarr;</span></a>'
     for w, o, r, t, h, cta in LEAD) + "</div>"
-body = (banner("experience/02.jpg", "Experiences",
+body = (banner("experience/02.jpg", "Experience",
                lead="Here are some of the places I’ve had the pleasure of pursuing my passion for engineering.") +
         section(st("Work") + f'<ol class="timeline">{items}</ol>') +
         section(st("Leadership") + lead_html) +
@@ -294,7 +298,7 @@ body = (banner("experience/02.jpg", "Experiences",
             ("VEX Robotics World Championship", "Four-time qualifier"),
             ("Google", "Community Award for Robotics"),
             ("Dr. Joseph Watson Award", "STEM Leadership")]) + "</ul>"))
-page("experience.html", "Experiences — Rhyan Shah", body, "Experiences",
+page("experience.html", "Experiences — Rhyan Shah", body, "Experience",
      "Rhyan Shah's engineering experience: AEVEX Aerospace, Phillips Connect, MSI, and robotics coaching.")
 
 BACK_EXP = ("experience.html", "All experiences")
@@ -327,7 +331,7 @@ body = (banner("phillips/02.jpg", "Phillips Connect", back=BACK_EXP, kicker="Mec
         mosaic(["phillips/12.jpg", "phillips/18.jpg"], "Validation testing"))) +
     section(st("Media Gallery") + gallery(["phillips/03.jpg", "phillips/09.jpg", "phillips/16.jpg", "phillips/04.jpg",
         "phillips/10.jpg", "phillips/17.jpg", "phillips/05.jpg", "phillips/08.jpg", "phillips/11.jpg", "phillips/19.mp4"], "Phillips Connect")) + pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")))
-page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
+page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experience",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
 
 # ---------------------------------------------------------------- MSI
@@ -350,7 +354,7 @@ body = (banner("msi/02.jpg", "MSI", back=BACK_EXP, kicker="Business Innovation I
         ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")]),
         mosaic(["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components"))) +
     section(st("Media Gallery") + gallery(["msi/03.jpg", "msi/05.jpg", "msi/06.jpg", "msi/09.mp4", "msi/12.mp4"], "MSI")) + pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")))
-page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
+page("msi.html", "MSI — Rhyan Shah", body, "Experience",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
 
 # ---------------------------------------------------------------- TUSD
@@ -373,7 +377,7 @@ body = (banner("tusd/02.jpg", "TUSD Robotics", back=BACK_EXP, kicker="Robotics C
         ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")]),
         mosaic(["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments"), flip=True)) +
     section(st("Media Gallery") + gallery(["tusd/04.jpg", "tusd/05.jpg", "tusd/07.jpg", "tusd/08.jpg", "tusd/11.jpg", "tusd/12.jpg"], "TUSD Robotics")) + pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")))
-page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
+page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experience",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
 # ---------------------------------------------------------------- TPSF
@@ -396,12 +400,12 @@ body = (banner("tpsf/02.jpg", "TPSF Academy", back=BACK_EXP, kicker="Lead Roboti
         mosaic(["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy"), flip=True)) +
     section(st("Media Gallery") + gallery(["tpsf/06.jpg", "tpsf/05.jpg", "tpsf/07.jpg", "tpsf/10.mp4", "tpsf/08.jpg", "tpsf/09.jpg",
                                            "tpsf/11.jpg", "tpsf/12.mp4", "tpsf/15.jpg"], "TPSF Summer Academy")) + pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")))
-page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
+page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experience",
      "Lead robotics intern at TPSF Summer Academy: teaching robotics and coordinating about 50 mentors.")
 
 # ================================================================ PROJECTS
 TILES = [
-    ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ to captaining a 48-member, six-team program and a Worlds Build Award.", "projects/04.jpg", "vex.html"),
+    ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ in elementary school to leading my high school program.", "projects/04.jpg", "vex.html"),
     ("BFR Electromechanical", "Formula SAE · 2025–present", "Dashboard, driver impact defense system and sealed electronics enclosures for our combustion race car.", "projects/11.jpg", "bfr.html"),
     ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", None),
     ("WatchH2O", "Founder · 2024–2025", "A clip-on sink device that gives real-time water-use feedback, with ESP32 firmware written in C++.", "projects/07.jpg", None),
