@@ -205,9 +205,9 @@ def xp_row(org, role, when, logo, link):
 home = f"""
 <section class="h-hero"><div class="wrap">
   <div class="h-intro">
-    <p class="h-hello">Welcome to my website and engineering portfolio!</p>
     <h1>Rhyan Shah</h1>
     <p class="h-role">Mechanical engineering student at UC&nbsp;Berkeley</p>
+    <p class="h-welcome">Welcome to my website and engineering portfolio!</p>
     <p class="h-links"><a href="{RESUME}" target="_blank" rel="noopener">Resume</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <figure class="snap tilt-r">{img("home/02.jpg", "Rhyan in a dark suit and red tie on a garden path", zoom=False, lazy=False)}</figure>
