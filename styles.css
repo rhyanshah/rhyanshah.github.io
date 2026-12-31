@@ -630,3 +630,25 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .x-when .when{white-space:nowrap}
 @media (max-width:720px){.x-time{--dc:0px}}
 @media (max-width:1000px) and (min-width:721px){.x-time{--dc:130px;--g:44px}.x-when .when{white-space:normal;font-size:1.05rem}}
+
+/* Experiences timeline v3: no bubbles, bigger dates, light separators */
+.x-time li+li{margin-top:0}
+.x-time li{padding-bottom:clamp(36px,4.5vw,56px)}
+.x-time li:last-child{padding-bottom:0}
+.x-time .x-card{background:none;box-shadow:none;border-radius:0;padding:0 0 clamp(36px,4.5vw,56px);border-bottom:1px solid var(--h-line);margin-bottom:calc(-1 * clamp(36px,4.5vw,56px))}
+.x-time li:last-child .x-card{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.x-when{padding-top:6px;gap:6px}
+.x-when .when{font-size:clamp(1.45rem,2.1vw,1.8rem);line-height:1.1}
+.x-when .loc{font-size:1rem}
+.x-time li::before{top:16px}
+.x-time::before{top:18px;bottom:auto;height:calc(100% - 18px)}
+.x-top{margin-bottom:14px}
+.x-time .x-card h3{font-size:clamp(1.55rem,2.3vw,1.95rem)}
+.x-time .x-card p{font-size:1.05rem}
+@media (max-width:1000px) and (min-width:721px){.x-when .when{font-size:1.25rem}}
+@media (max-width:720px){
+  .x-time li::before{top:6px}
+  .x-when .when{font-size:1.3rem}
+  .x-when{padding-top:0;margin-bottom:6px}
+}
+.x-time .x-card{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
