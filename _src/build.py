@@ -130,7 +130,8 @@ def overview(role, paras):
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
 HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html",
          "vex.html", "vex-iq.html", "vex-middle-school.html", "vex-high-school.html", "gallery-vex-iq.html", "gallery-middle-school.html",
-         "gallery-tipping-point.html", "gallery-spin-up.html", "gallery-over-under.html", "gallery-high-stakes.html"}
+         "gallery-tipping-point.html", "gallery-spin-up.html", "gallery-over-under.html", "gallery-high-stakes.html",
+         "bfr.html", "blinkr.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -501,11 +502,11 @@ page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
 # ================================================================ PROJECTS
 TILES = [
     # every card is the same size; listed in order of importance
-    ("BFR Electromechanical", "Formula SAE · 2025–present", "Dashboard, driver impact defense system and sealed electronics enclosures for our combustion race car.", "projects/11.jpg", "bfr.html"),
+    ("Berkeley Formula Racing", "Formula SAE · 2025–present", "Dashboard, driver impact defense system, sealed electronics enclosures, and shifting system work for our combustion race car.", "projects/11.jpg", "bfr.html"),
     ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ in elementary school to leading my high school program.", "projects/04.jpg", "vex.html"),
+    ("Blinkr", "Smart helmet · 2026", "A helmet and handlebar remote that give scooter, bike, and skateboard riders turn signals and a warning when something is close behind.", "blinkr/01.jpg", "blinkr.html"),
     ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", None),
     ("WatchH2O", "Founder · 2024–2025", "A clip-on sink device that gives real-time water-use feedback, with ESP32 firmware written in C++.", "projects/07.jpg", None),
-    ("BFR Engine Projects", "Formula SAE", "Shifting system work for our race car.", "projects/05.png", None),
     ("Irvine CubeSat", "Aerospace", "Hands-on work building a small satellite.", "projects/09.jpg", None),
     ("StudyBot", "Software", "A Discord bot that makes studying easier.", "projects/14.jpg", None),
     ("Online Attendance Tracker", "Software", "A simple way for students to check attendance.", "projects/15.jpg", None),
@@ -708,31 +709,29 @@ for fname, name, sub, back, secs in GALS:
     page(fname, f"{name} Gallery — Rhyan Shah", body, "Projects", f"{name} VEX robotics photos and videos.")
 
 # ---------------------------------------------------------------- BFR
-owns = ('<div class="focus">'
-        '<div><h3>Dashboard</h3><p>The driver’s controls, switches, lights and display, packaged around the steering wheel and the driver’s sightlines.</p></div>'
-        '<div><h3>Driver Impact Defense</h3><p>The driver impact defense system (DIDS), built to protect the driver in a crash.</p></div>'
-        '<div><h3>Electrical Enclosures</h3><p>Water-resistant housings for the BSPD, PDM and IMU, sealed with custom silicone gaskets.</p></div></div>')
-bfr_public = (
-    overview("", [
-        "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. I lead mechanical design and integration for the electrical subsystem, so I design the parts that hold, protect and connect the car’s electronics.",
-        "A bare circuit board won’t last long around water, heat and vibration, and it’s my job to make sure everything survives the track. That covers the dashboard, the driver impact defense system, the electrical enclosures, and the mounting, harness routing and sensor integration across the car."]) +
-    section(st("What I Own") + owns) +
-    section(st("Design & Review") + split(blocks([
-        ("In CAD", "I drive the subsystem CAD and design reviews in SolidWorks. Most of the work is in the interfaces: every part I design has to fit around the chassis, suspension and wiring."),
-        ("Across Teams", "I coordinate with the electrical, chassis and suspension teams to resolve structural, packaging, tolerance and serviceability constraints, so parts can still be reached once the car is built."),
-        ("Proving It", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")]),
-        mosaic(["projects/10.jpg"], "BFR dashboard"))) +
-    section(st("Electronics Enclosures") + split(blocks([
-        ("The Job", "The electrical team hands me a circuit board, and I design the box around it. It has to keep out water and dust, handle heat, and stop vibration from cracking the board."),
-        ("IMU (Motion Sensor)", "I designed this one to an IP67 target for water and dust."),
-        ("Making Them", "I 3D print the boxes and seal them with custom silicone gaskets, then carry each design from prototype through final vehicle assembly.")]),
-        mosaic(["bfr/02.jpg"], "Berkeley Formula Racing car on track"), flip=True)) +
-    section(st("Fabrication") + '<div class="overview"><p>I build what I design. Vehicle hardware goes through carbon-fiber layups, foam molding, CNC machining and 3D printing before it ever reaches the car.</p></div>') +
-    pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")))
-body = (banner("bfr/02.jpg", "BFR Electromechanical", kicker="Berkeley Formula Racing · Aug 2025 – present", back=BACK_PROJ,
-               lead="Mechanical design for the electrical subsystem of a combustion Formula SAE car.",
-               facts=[("Role", "Lead Mechanical Engineer"), ("Subteam", "Electrical"), ("Tools", "SolidWorks, ANSYS"), ("Team result", "10th overall, FSAE Michigan 2026")]) +
-        bfr_public)
+body = (d_hero("Berkeley Formula Racing", "Lead Mechanical Engineer, Electrical Subteam · Aug 2025 – present",
+               "Mechanical design for the electronics on a combustion Formula SAE race car, plus shifting system work on the engine side.",
+               ["SolidWorks", "ANSYS", "Composites & CNC", "10th overall, FSAE Michigan 2026"], "bfr/03.jpg", BACK_PROJ) +
+    d_sec("Overview", d_overview([
+        "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. I lead mechanical design and integration for the electrical subsystem, so I design the parts that hold, protect, and connect the car’s electronics.",
+        "A bare circuit board won’t last long around water, heat, and vibration, and it’s my job to make sure everything survives the track. My work also covers mounting, harness routing, and sensor integration across the car."], [
+        ("Dashboard", "The driver’s controls, switches, lights, and display, packaged around the steering wheel and the driver’s sightlines"),
+        ("Driver Impact Defense", "The driver impact defense system (DIDS), built to protect the driver in a crash"),
+        ("Electrical Enclosures", "Water-resistant housings for the BSPD, PDM, and IMU, sealed with custom silicone gaskets")])) +
+    d_sec("Electromechanical Design", d_split([
+        ("In CAD", "I drive the subsystem CAD and design reviews in SolidWorks. Most of the work is in the interfaces: every part I design has to fit around the chassis, suspension, and wiring."),
+        ("Across Teams", "I coordinate with the electrical, chassis, and suspension teams to resolve structural, packaging, tolerance, and serviceability constraints, so parts can still be reached once the car is built."),
+        ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")],
+        ["projects/10.jpg"], "BFR dashboard")) +
+    d_sec("Enclosures & Fabrication", d_overview([
+        "The electrical team hands me a circuit board, and I design the box around it. It has to keep out water and dust, handle heat, and stop vibration from cracking the board."], [
+        ("IMU Enclosure", "Housing for the car’s motion sensor, designed to an IP67 target for water and dust"),
+        ("Prototype to Car", "3D-printed boxes sealed with custom silicone gaskets, carried from first prototype through final vehicle assembly"),
+        ("Fabrication", "Carbon-fiber layups, foam molding, CNC machining, and 3D printing for hardware that goes on the car")])) +
+    d_sec("Engine Projects", d_split([
+        ("Shifting System", "On the engine side, I have worked on the shifting system for our race car. The image is a finite element analysis (FEA) from the BFR engine projects.")],
+        ["bfr/04.jpg"], "Finite element analysis from the BFR engine projects", flip=True, fit=False)) +
+    '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
 # The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
 bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
         "Berkeley Formula Racing designs and builds a Formula SAE race car. I’m the mechanical engineer on the electrical subteam, so I design the parts that hold, protect and connect the car’s electronics. A bare circuit board won’t last long around water, heat and vibration, and it’s my job to make sure everything survives the track."]) +
@@ -765,6 +764,34 @@ bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – 
 if SHOW_DRAFTS:
     body += bfr_drafts
 page("bfr.html", "Berkeley Formula Racing — Rhyan Shah", body, "Projects",
-     "Electromechanical design for Berkeley Formula Racing: driver impact protection, electronics enclosures and dashboard.")
+     "Mechanical design for Berkeley Formula Racing: dashboard, driver impact protection, electronics enclosures, and shifting system work.")
+
+# ---------------------------------------------------------------- Blinkr
+body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
+               "A smart helmet and handlebar remote that let riders signal turns and hear when something is close behind them.",
+               ["ESP32", "MicroPython", "ESP-NOW wireless", "3D printing", "KiCad"], "blinkr/01.jpg", BACK_PROJ) +
+    d_sec("Overview", d_overview([
+        "Most bikes, scooters, and skateboards have no turn signals or mirrors. Riders either take a hand off the handlebars to signal or don’t signal at all, and they have to turn around to see what’s behind them. Crashes involving our own friends are what pushed my project partner and me to work on this.",
+        "Every vehicle is different, and you can’t modify a rental. The one thing that stays the same is the rider, so we put the system on the helmet and made it portable."], [
+        ("Remote", "A 3D-printed, two-button controller that straps to the handlebar"),
+        ("Turn Signals", "An LED strip around the helmet that shows left, right, and a steady red rear light"),
+        ("Rear Alert", "An ultrasonic sensor and buzzer that warn the rider when something is close behind")])) +
+    d_sec("The Remote", d_split([
+        ("How It Works", "Press a side to start that turn signal, press it again to cancel, or press the other side to switch. Both hands stay on the handlebars the whole time."),
+        ("The Enclosure", "The housing is a two-part 3D print. The base holds the ESP32 microcontroller and a 3.7 V battery, and the lid holds the two switches under larger white caps that are easier to hit while riding. Velcro attaches it to the handlebar, so it can move between vehicles."),
+        ("The Wireless Link", "The ESP32 reads the buttons and sends the signal state to the helmet about ten times per second over ESP-NOW, a direct link between the two boards that doesn’t need a Wi-Fi network or a phone.")],
+        ["blinkr/03.jpg"], "Exploded CAD view of the Blinkr remote")) +
+    d_sec("The Helmet", d_split([
+        ("Signaling to Traffic", "A strip of 39 individually controlled LEDs wraps around the helmet so the signal can be seen from multiple directions. Each side flashes amber for a turn, and the five LEDs at the back stay red."),
+        ("Warning the Rider", "A rear-facing ultrasonic sensor measures distance ten times per second. When something gets too close behind the rider, a buzzer sounds.")],
+        ["blinkr/02.jpg"], "Blinkr helmet with turn signal and rear light on", flip=True)) +
+    d_sec("The Electronics", d_split([
+        ("Power", "A 9 V battery feeds a step-down converter that supplies 5 V to the helmet’s ESP32, LED strip, and buzzer."),
+        ("Control", "A second ESP32 receives the remote’s commands, drives the LEDs, and reads the distance sensor. The buzzer is switched through a logic-level MOSFET."),
+        ("Code", "Both boards run MicroPython. The helmet handles wireless messages, blinking, and distance readings in one loop, so a sensor reading doesn’t have to wait for a blink to finish.")],
+        ["blinkr/04.jpg"], "Blinkr helmet schematic", fit=False)) +
+    '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("vex.html", "Previous project", "VEX Robotics"), ("projects.html", "All projects", "Projects")) + "</div></section>")
+page("blinkr.html", "Blinkr — Rhyan Shah", body, "Projects",
+     "Blinkr: a smart helmet and handlebar remote with turn signals and rear proximity alerts for scooter, bike, and skateboard riders.")
 
 print("done")
