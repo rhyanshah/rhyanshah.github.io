@@ -822,3 +822,25 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 }
 /* MSI voice search video: trims the monitor edge at the top of the frame */
 .d-media.solo video{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
+
+/* ---------- VEX pages: seasons, eras, galleries ---------- */
+.s-meta{font-weight:600;color:var(--sea);margin:0 0 10px;font-size:1rem}
+.s-intro{font-size:clamp(1.15rem,1.5vw,1.28rem);line-height:1.55;color:var(--h-ink);margin:0 0 26px}
+.d-era p:not(.s-meta){font-size:1.08rem;margin:0 0 16px}
+.s-awards{list-style:none;margin:0;padding:0;font-size:1.02rem}
+.s-awards li{position:relative;padding:3px 0 3px 18px}
+.s-awards li::before{content:"";position:absolute;left:0;top:.85em;width:6px;height:6px;border-radius:50%;background:var(--sea);opacity:.8}
+.s-more{margin:26px 0 0}
+.d-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.d-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;font:600 .95rem/1 var(--h-sans);color:var(--h-ink);background:var(--card);box-shadow:0 0 0 1px var(--h-line);transition:box-shadow .25s,transform .25s}
+.d-link span{color:var(--sea);transition:transform .25s}
+.d-link:hover{box-shadow:var(--lift);transform:translateY(-1px)}
+.d-link:hover span{transform:translateX(3px)}
+.d-media.trio{grid-template-columns:1fr 1fr}
+.d-media.trio img,.d-media.trio video{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 20%}
+.d-media.trio>:first-child,.d-media.trio.stack>*{grid-column:1/-1;aspect-ratio:4/3}
+.d-media.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d-media.three img,.d-media.three video{aspect-ratio:3/4;height:auto;object-fit:cover}
+.d-hero.plain .wrap{grid-template-columns:minmax(0,1fr)}
+@media (max-width:720px){.d-hero.plain .wrap{text-align:center}}
+.h-sec.d-end{padding-top:0}

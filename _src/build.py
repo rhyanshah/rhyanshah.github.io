@@ -128,7 +128,9 @@ def overview(role, paras):
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
-HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html"}
+HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html",
+         "vex.html", "vex-iq.html", "vex-middle-school.html", "vex-high-school.html", "gallery-vex-iq.html", "gallery-middle-school.html",
+         "gallery-tipping-point.html", "gallery-spin-up.html", "gallery-over-under.html", "gallery-high-stakes.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -139,10 +141,10 @@ def d_hero(title, sub, lead, chips, photo, back):
             f'{f"<ul class=\"d-chips\">{ch}</ul>" if chips else ""}</div>'
             f'<figure class="snap tilt-r">{img(photo, title, zoom=False, lazy=False)}</figure></div></section>')
 
-def d_sec(title, inner, last=False):
+def d_sec(title, inner, last=False, id_="", cls=""):
     return (f'<div class="wrap h-rule" aria-hidden="true"><span></span></div>'
-            f'<section class="h-sec{" h-last" if last else ""}"><div class="wrap">'
-            f'<div class="h-head"><h2>{e(title)}</h2></div>{inner}</div></section>')
+            f'<section class="h-sec{" h-last" if last else ""}"{f" id=\"{id_}\"" if id_ else ""}><div class="wrap">'
+            f'<div class="h-head{cls}"><h2>{e(title)}</h2></div>{inner}</div></section>')
 
 def d_split(items, files, alt, flip=False, pair=False, solo=False):
     text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
@@ -491,122 +493,163 @@ page("projects.html", "Projects — Rhyan Shah", body, "Projects",
 BACK_PROJ = ("projects.html", "All projects")
 BACK_VEX = ("vex.html", "VEX Robotics")
 
+# ---------------------------------------------------------------- VEX helpers
+def slugify(n):
+    return re.sub(r"[^a-z]+", "-", n.lower()).strip("-")
+
+def trio(files, alt):
+    """First photo full width, the rest side by side below it. Two photos are stacked."""
+    cls = " stack" if len(files) == 2 else ""
+    return f'<div class="d-media trio{cls}">' + "".join(media(f, alt) for f in files) + "</div>"
+
+def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, tall=False):
+    text = f'<p class="s-meta">{e(meta)}</p><p class="s-intro">{e(intro_)}</p>'
+    text += "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
+    if awards:
+        text += '<div class="d-blk"><h3>Awards</h3><ul class="s-awards">' + "".join(f"<li>{e(a)}</li>" for a in awards) + "</ul></div>"
+    if gal:
+        text += f'<p class="s-more"><a class="d-link" href="{gal}">Photos &amp; videos <span>&rarr;</span></a></p>'
+    alt = name + " season"
+    pics = ('<div class="d-media three">' + "".join(media(f, alt) for f in files) + "</div>") if tall else trio(files, alt)
+    return d_sec(name, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>', id_=slugify(name))
+
+def d_era(title, meta, paras, file, link, seasons, flip=False):
+    ps = "".join(f"<p>{e(p)}</p>" for p in paras)
+    pills = "".join(f'<a class="d-link" href="{link}#{slugify(n)}">{e(n)} <span>&rarr;</span></a>' for n in seasons)
+    return d_sec(title, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text d-era"><p class="s-meta">{e(meta)}</p>{ps}'
+                 f'<div class="d-links">{pills}</div></div><div class="d-media">{img(file, title)}</div></div>')
+
+def ratio(f):
+    with Image.open(A / (f[:-4] + ".poster.jpg" if f.endswith(".mp4") else f)) as im:
+        return im.height / im.width
+
+def auto_cols(files, n=3):
+    """Spread files over n columns of near-equal height, keeping the original order inside each column."""
+    cols, h = [[] for _ in range(n)], [0.0] * n
+    for f in sorted(files, key=ratio, reverse=True):
+        k = h.index(min(h)); cols[k].append(f); h[k] += ratio(f) + .04
+    for c in cols:
+        c.sort(key=files.index)
+        pics = [f for f in c if not f.endswith(".mp4")]
+        if pics:   # the last item stretches, so end each column on a photo
+            c.append(c.pop(c.index(pics[-1])))
+    return cols
+
 # ---------------------------------------------------------------- VEX overview
-def era(file, title, meta, paras, link, seasons):
-    s = "".join(f'<a class="btn ghost sm" href="{link}#{re.sub(r"[^a-z]+", "-", n.lower()).strip("-")}">{e(n)}</a>' for n in seasons)
-    return (f'<div class="era"><div class="eimg">{img(file, title)}</div><div class="text">'
-            f'<p class="meta">{e(meta)}</p><h3>{e(title)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in paras) +
-            f'<h4>Explore seasons</h4><div class="seasons">{s}</div></div></div>')
-body = (banner("vex/02.jpg", "VEX Robotics", back=BACK_PROJ, kicker="Competitive robotics · 2016–2025",
-               lead="From simple builds in elementary school to leading design, development, and strategy as team captain.",
-               facts=[("Seasons", "9"), ("World Championships", "Qualified"), ("Captain of", "6 teams, 48 members"), ("Stack", "Fusion 360, C++, PROS")]) +
-    section(st("Overview") + '<div class="overview">'
-        "<p>I have been involved in competitive robotics since elementary school, progressing from simple builds to full competition robots in high school. Over time, my role grew from learning the fundamentals of building and programming to leading design, development, and strategy.</p>"
-        "<p>Each season built on the last. I moved from basic mechanisms to CAD, fabrication, and C++ programming, and later to custom PID control, odometry, and autonomous routines. The sections below follow that progression, with a closer look at each season.</p></div>") +
-    section(
-        era("vex/03.jpg", "VEX IQ", "2016–2019 · Fourth to sixth grade", [
-            "I was introduced to robotics through VEX IQ in elementary school. Early on, the focus was on building simple robots that worked and preparing for local competitions, more than on performance or the design process.",
-            "Qualifying for the VEX World Championship in my second year shifted my perspective. I moved from simply building a robot to thinking critically about design decisions, iteration, and strategy."],
-            "vex-iq.html", ["Crossover", "Ringmaster", "Next Level"]) +
-        era("vex/06.jpg", "Middle School", "2019–2021 · Seventh to eighth grade", [
-            "Moving into the VEX Robotics Competition brought a new level of complexity to both robot design and strategy. Robots were larger, faster, and more mechanically demanding than in VEX IQ, and they required closer coordination between design, programming, and driving.",
-            "I became more involved in the full development process, including drivetrain design, mechanism iteration, fabrication, and early programming. Testing and match results began to drive our designs, with more attention to reliability, cycle efficiency, and consistency. This was when I shifted from learning the basics to actively refining systems."],
-            "vex-middle-school.html", ["Tower Takeover", "Change Up"]) +
-        era("vex/04.jpg", "High School", "2021–2025 · Ninth to twelfth grade", [
-            "By high school, the focus had shifted from individual mechanisms and match play to developing a full robot over an entire season. Performance, reliability, and strategy shaped our designs, and we spent much more time refining each system through testing and iteration.",
-            "I worked across the full design-build-test cycle, including CAD in Fusion 360, fabrication, assembly, and programming in C++. My programming expanded into custom PID control, real-time odometry, and autonomous routines, with a focus on consistent, repeatable motion. We kept improving the mechanical systems using driver feedback, testing data, and match results.",
-            "In my final two years, my role grew beyond my own robot. As team captain, I helped coordinate design reviews and build timelines, supported technical development across our teams, and helped guide competition strategy throughout the season."],
-            "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"])) + pager(("projects.html", "All projects", "Projects"), ("vex-iq.html", "Start with", "VEX IQ")))
+body = (d_hero("VEX Robotics", "Competitive robotics · 2016–2025",
+               "Nine seasons of competition robots, from simple builds in elementary school to leading design, development, and strategy as team captain.",
+               ["Fusion 360", "C++ & PROS", "PID & odometry", "Team captain"], "vex/05.jpg", BACK_PROJ) +
+    d_sec("Overview", d_overview([
+        "I have been involved in competitive robotics since elementary school. Over nine seasons, my role grew from learning the fundamentals of building and programming to leading design, development, and strategy.",
+        "Each season built on the last. I moved from basic mechanisms to CAD, fabrication, and C++ programming, and later to custom PID control, odometry, and autonomous routines."], [])) +
+    d_era("VEX IQ", "2016–2019 · Fourth to sixth grade", [
+        "I was introduced to robotics through VEX IQ in elementary school. Early on, the focus was on building simple robots that worked and preparing for local competitions.",
+        "Qualifying for the VEX World Championship in my second year shifted my perspective. I went from simply building a robot to thinking critically about design decisions, iteration, and strategy."],
+        "g-iq/15.jpg", "vex-iq.html", ["Crossover", "Ringmaster", "Next Level"]) +
+    d_era("Middle School", "2019–2021 · Seventh to eighth grade", [
+        "The VEX Robotics Competition brought larger, faster, and more mechanically demanding robots, and closer coordination between design, programming, and driving.",
+        "I became involved in the full development process: drivetrain design, mechanism iteration, fabrication, and early programming. Testing and match results began to drive our designs, with more attention to reliability, cycle efficiency, and consistency."],
+        "vex/06.jpg", "vex-middle-school.html", ["Tower Takeover", "Change Up"], flip=True) +
+    d_era("High School", "2021–2025 · Ninth to twelfth grade", [
+        "By high school, the focus had shifted to developing a full robot over an entire season. I worked across the full design-build-test cycle, including CAD in Fusion 360, fabrication, assembly, and programming in C++.",
+        "My programming expanded into custom PID control, real-time odometry, and autonomous routines, while driver feedback, testing data, and match results kept improving the mechanical systems.",
+        "In my final two years, I served as team captain, coordinating design reviews and timelines, supporting technical development across our teams, and guiding competition strategy."],
+        "vex/04.jpg", "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"]))
+body += '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex-iq.html", "Start with", "VEX IQ")) + "</div></section>"
 page("vex.html", "VEX Robotics — Rhyan Shah", body, "Projects",
      "Nine seasons of competitive VEX robotics, from VEX IQ to high school team captain.")
 
-def season(name, meta, intro_, items, files, gal, flip):
-    sid = re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
-    link = f'<p class="center"><a class="btn ghost sm" href="{gal}">View all photos &amp; videos</a></p>' if gal else ""
-    text = f'<p class="meta">{e(meta)}</p>' + para(intro_) + blocks(items)
-    return section(st(name, id_=sid) + split(text, mosaic(files, name + " season"), flip=not flip, extra=link))
+def d_end(prev, nxt):
+    return '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(prev, nxt) + "</div></section>"
 
 # ---------------------------------------------------------------- VEX IQ
-body = (banner("vex-iq/04.jpg", "VEX IQ", back=BACK_VEX, kicker="2016–2019 · Fourth to sixth grade",
-               facts=[("Seasons", "Crossover, Ringmaster, Next Level"), ("Highlight", "Qualified for Worlds")]) +
-    section(st("Overview") + '<div class="overview"><p>VEX IQ was my first real taste of engineering. I started in elementary school, building simple robots with my teammates and figuring things out as we went. It’s where I first learned the design process: come up with an idea, build it, watch it fail, and try again. I’ve been building things ever since.</p>'
-            '<p class="center"><a class="btn ghost sm" href="gallery-vex-iq.html">View all photos &amp; videos</a></p></div>') +
-    season("Crossover", "2016–2017 · Hicks Canyon Robotics Team",
-        "I was in fourth grade, and this was my introduction to robotics. It was our first year, so the focus was on learning how the VEX program worked.",
+body = (d_hero("VEX IQ", "2016–2019 · Fourth to sixth grade",
+               "Three seasons of learning to design, build, drive, and program competition robots.",
+               ["Crossover", "Ringmaster", "Next Level", "World Championship qualifier"], "vex-iq/04.jpg", BACK_VEX) +
+    d_sec("Overview", d_overview([
+        "VEX IQ was my first real taste of engineering. I started in elementary school, building simple robots with my teammates and figuring things out as we went. It’s where I first learned the design process: come up with an idea, build it, watch it fail, and try again. I’ve been building things ever since."], [])) +
+    d_season("Crossover", "2016–2017 · Hicks Canyon Robotics Team",
+        "My introduction to robotics, in fourth grade. As a first-year team, we focused on learning how the VEX program worked.",
         [("The Game", "Robots moved hexballs across the field, placed them in low and raised goals, and balanced on a bridge at the end of the match."),
          ("The Robot", "A simple clawbot with a four-motor chassis, a claw, and a lift. We ran the same robot the whole season."),
-         ("My Role", "I was the builder and driver, learning how parts come together in the VEX program and what it takes to pilot a robot during competition.")],
-        ["vex-iq/05.jpg", "vex-iq/06.jpg", "vex-iq/07.jpg"], "gallery-vex-iq.html", True) +
-    season("Ringmaster", "2017–2018 · Second season",
-        "This was the year we started realizing there was more to the competition and to engineering. We qualified for Worlds, which was an insanely eye-opening experience. It was inspiring to see people from all over the world contributing to something so similar, and it further fueled my passion.",
+         ("My Role", "Builder and driver. I learned how the parts go together and what it takes to pilot a robot in competition.")], None,
+        ["vex-iq/05.jpg", "vex-iq/07.jpg", "g-iq/07.jpg"], "gallery-vex-iq.html") +
+    d_season("Ringmaster", "2017–2018 · Second season",
+        "The year we qualified for Worlds. Seeing teams from all over the world solve the same problem was eye-opening, and it fueled my passion for engineering even more.",
         [("The Game", "Robots scored colored rings on the floor and on posts."),
-         ("The Robot", "We ran the meta intake system at the time. It took in rings, placed them on a stick, and then outtaked them onto the posts to score."),
-         ("My Role", "I built the robot and programmed it. This was our first year trying programming, and we started with VEX block coding. It was also the first year we iterated on our robot, which taught me about the design process: how to analyze the challenges of our project and work on making notable improvements."),
-         ("Awards", ["Excellence Award, TUSD Regionals", "Build Award, State Championship"])],
-        ["vex-iq/11.jpg", "vex-iq/12.jpg", "vex-iq/13.jpg"], "gallery-vex-iq.html", False) +
-    season("Next Level", "2018–2019 · Private team",
-        "Our school didn’t offer VEX IQ in sixth grade, so we made our own private team. We had too much love for the game to stop. It was our last VEX IQ year, so we wanted to go out with a bang.",
+         ("The Robot", "An intake robot, the go-to design that season. It collected rings onto a stick, then reversed to place them on the posts."),
+         ("My Role", "Builder and programmer. It was our first year programming, starting with VEX block code, and our first year iterating on a robot: finding what limited it, then designing around that."),],
+        ["Excellence Award, TUSD Regionals", "Build Award, State Championship"],
+        ["vex-iq/11.jpg", "vex-iq/12.jpg", "vex-iq/13.jpg"], "gallery-vex-iq.html", flip=True) +
+    d_season("Next Level", "2018–2019 · Private team",
+        "Our school didn’t offer VEX IQ in sixth grade, so we formed our own private team. We had too much love for the game to stop.",
         [("The Game", "Robots moved hubs into building zones, stacked them, and hung from a bar at the end of the match."),
-         ("The Robot", "This was an insanely meta bot. It pushed four hubs at a time with a fifth in the two-bar lift, stacked them efficiently, and then hung from the bar."),
-         ("My Role", "I was the primary builder and programmer for this robot. We were taking robotics super seriously by now, so I spent a lot of the season iterating on the build to get it to the full meta. For programming, we set up multiple programs to run sequentially, fully targeting autonomous skills."),
-         ("Awards", ["2x Excellence Award, Regionals", "Tournament Champions, Regionals", "Robot Skills Champions, State Championship"])],
-        ["vex-iq/08.jpg", "vex-iq/09.jpg", "vex-iq/10.jpg"], "gallery-vex-iq.html", True) + pager(("vex.html", "Overview", "VEX Robotics"), ("vex-middle-school.html", "Next era", "Middle School")))
+         ("The Robot", "It pushed four hubs at a time with a fifth in its two-bar lift, stacked them efficiently, and then hung from the bar."),
+         ("My Role", "Primary builder and programmer. I spent much of the season iterating on the build, and we set up multiple programs to run in sequence for autonomous skills.")],
+        ["2x Excellence Award, Regionals", "Tournament Champions, Regionals", "Robot Skills Champions, State Championship"],
+        ["vex-iq/10.jpg", "vex-iq/08.jpg", "vex-iq/09.jpg"], "gallery-vex-iq.html") +
+    d_end(("vex.html", "Overview", "VEX Robotics"), ("vex-middle-school.html", "Next era", "Middle School")))
 page("vex-iq.html", "VEX IQ — Rhyan Shah", body, "Projects", "Three seasons of VEX IQ robotics: Crossover, Ringmaster and Next Level.")
 
 # ---------------------------------------------------------------- Middle school
-steps = ('<div class="steps"><div><h3>Build it.</h3><p>Start with a pile of parts and an idea</p></div>'
-         '<div><h3>Break it.</h3><p>Usually by accident, mid-match</p></div>'
-         '<div><h3>Fix it.</h3><p>Figure out why, then make it better</p></div></div>')
-body = (banner("vex-ms/04.jpg", "Middle School", back=BACK_VEX, kicker="2019–2021 · Seventh to eighth grade",
-               facts=[("Seasons", "Tower Takeover, Change Up"), ("Competition", "VEX Robotics Competition")]) +
-    section(st("Overview") + '<div class="overview"><p>In seventh and eighth grade, we moved up from VEX IQ to the VEX Robotics Competition. This is where I learned iterative engineering: making mistakes, learning from them, and building on them to improve the robot throughout the entire season.</p></div>' +
-            '<div style="margin-top:40px">' + steps + "</div>") +
-    season("Tower Takeover", "2019–2020 · Seventh grade",
-        "This was my first year in VRC, and my first time switching from plastic to metal pieces. I learned a ton about manufacturing, since we could actually edit and customize our parts.",
+body = (d_hero("Middle School", "2019–2021 · Seventh to eighth grade",
+               "Moving from plastic to metal: two seasons in the VEX Robotics Competition.",
+               ["Tower Takeover", "Change Up", "Fabrication", "CAD"], "vex-ms/04.jpg", BACK_VEX) +
+    d_sec("Overview", d_overview([
+        "In seventh and eighth grade, we moved up from VEX IQ to the VEX Robotics Competition (VRC). This is where I learned iterative engineering: making mistakes, learning from them, and building on them to improve the robot throughout the entire season."], [])) +
+    d_season("Tower Takeover", "2019–2020 · Seventh grade",
+        "My first year in VRC, and my first time working with metal instead of plastic. I learned a lot about manufacturing, since we could now cut and customize our own parts.",
         [("The Game", "Robots scored cubes in goal zones and placed them in towers to raise the value of each color."),
-         ("The Robot", "We ran the standard tray bot. It took in cubes, then tilted its tray vertical to score them. A two-bar lift arm scored in the towers."),
-         ("My Role", "I was mainly on the building and strategy side. Since it was my first year, I wanted to take the chance to learn from those around me: how to design, how to build, and how to play the 2v2 game at the middle school level."),
-         ("Awards", ["Tournament Champions, TUSD Regionals", "Tournament Finalists, San Diego Regionals", "Think Award, San Diego Regionals", "Amaze Award, Damien Regionals"])],
-        ["vex-ms/05.jpg", "vex-ms/06.jpg", "vex-ms/07.jpg"], "gallery-middle-school.html", True) +
-    season("Change Up", "2020–2021 · Eighth grade",
-        "This was the COVID year, so sadly we didn’t compete. That didn’t stop us from continuing to design and develop our own systems and robots.",
+         ("The Robot", "A tray bot. It took in cubes, then tilted its tray vertical to set down the stack. A two-bar lift arm scored in the towers."),
+         ("My Role", "Mainly building and strategy. I used the year to learn from the people around me: how to design, how to build, and how to play a 2v2 game.")],
+        ["Tournament Champions, TUSD Regionals", "Tournament Finalists, San Diego Regionals", "Think Award, San Diego Regionals", "Amaze Award, Damien Regionals"],
+        ["vex-ms/05.jpg", "vex-ms/06.jpg", "vex-ms/07.jpg"], "gallery-middle-school.html") +
+    d_season("Change Up", "2020–2021 · Eighth grade",
+        "We didn’t compete this year because of COVID, but we kept designing and developing our own robots.",
         [("The Game", "Robots scored balls into nine goals and connected rows of them."),
-         ("My Role", "My role became a lot more CAD heavy. Only a few of us could be there in person to build, so CAD was the only way we could keep up communication and keep designing together.")],
-        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, False) + pager(("vex-iq.html", "Previous era", "VEX IQ"), ("vex-high-school.html", "Next era", "High School")))
+         ("My Role", "Mostly CAD. Only a few of us could be there in person to build, so CAD was how the team kept communicating and designing together.")], None,
+        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, flip=True, tall=True) +
+    d_end(("vex-iq.html", "Previous era", "VEX IQ"), ("vex-high-school.html", "Next era", "High School")))
 page("vex-middle-school.html", "Middle School Robotics — Rhyan Shah", body, "Projects", "Middle school VEX Robotics Competition seasons: Tower Takeover and Change Up.")
 
 # ---------------------------------------------------------------- High school
-body = (banner("vex-hs/02.jpg", "High School", back=BACK_VEX, kicker="2021–2025 · Ninth to twelfth grade",
-               facts=[("Seasons", "4"), ("Role", "Team captain"), ("Led", "48 members, 6 teams"), ("Stack", "Fusion 360, C++, PROS")]) +
-    section(st("Overview") + '<div class="overview"><p>In high school, robotics shifted from individual mechanisms to developing a full robot over an entire season. I worked through the design, build, and test cycle, from CAD in Fusion 360 to programming in C++, and served as team captain, helping lead 48 members across six teams.</p></div>') +
-    season("Tipping Point", "2021–2022 · Ninth grade · 2496J",
-        "This was our first year back from COVID, and also my introduction to high school VRC and the level of competition we would face.",
+body = (d_hero("High School", "2021–2025 · Ninth to twelfth grade",
+               "Four seasons of full robot development, and two years as team captain.",
+               ["Fusion 360", "C++ & PROS", "PID control", "48 members, six teams"], "g-hs/15.jpg", BACK_VEX) +
+    d_sec("Overview", d_overview([
+        "In high school, robotics shifted from individual mechanisms to developing a full robot over an entire season. I worked through the whole design, build, and test cycle, and later helped lead the program as captain."], [
+        ("Mechanical Design", "Chassis, intakes, flywheels, lifts, and pneumatics, designed in Fusion 360 within strict size limits"),
+        ("Programming", "C++ in PROS: custom PID control, real-time odometry, and autonomous routines"),
+        ("Leadership", "Captain of 48 members across six teams: design reviews, strategy, and mentorship")])) +
+    d_season("Tipping Point", "2021–2022 · Ninth grade · Team 2496J",
+        "Our first year back after COVID, and my introduction to high school VRC and its level of competition.",
         [("The Game", "Robots moved mobile goals, scored rings on them, and elevated on platforms at the end of the match."),
-         ("The Robot", "The robot started as a DR4B, then turned into a meta bot with a dual-sided intake that held up to three mobile goals at a time."),
-         ("My Role", "My role was building for the team. At the same time, I was getting introduced to PROS programming for the first time, and to the level of customization that it provided."),
-         ("Awards", ["Build Award, World Championship", "Tournament Semifinalists, World Championship", "Build Award, State Championship", "Excellence Award, Regionals", "2x Design Award, Regionals"])],
-        ["vex-hs/08.jpg", "vex-hs/09.jpg", "vex-hs/10.mp4"], "gallery-tipping-point.html", True) +
-    season("Spin Up", "2022–2023 · Tenth grade",
-        "This is where I really started to take on the programming side, while also just trying to improve overall.",
+         ("The Robot", "It started with a double reverse four-bar lift (DR4B), then became a dual-sided intake robot that held up to three mobile goals at a time."),
+         ("My Role", "Building. It was also my introduction to programming in PROS and how much control it gives you over the robot.")],
+        ["Build Award, World Championship", "Tournament Semifinalists, World Championship", "Build Award, State Championship", "Excellence Award, Regionals", "2x Design Award, Regionals"],
+        ["vex-hs/07.jpg", "vex-hs/06.jpg"], "gallery-tipping-point.html") +
+    d_season("Spin Up", "2022–2023 · Tenth grade",
+        "The season I took on the programming side.",
         [("The Game", "Robots shot discs into high goals, spun rollers to their color, and covered field tiles at the end of the match."),
-         ("The Robot", "We started with a standard flywheel, then experimented with punchers and a bunch of other ideas throughout the season."),
-         ("My Role", "I took on more of the programming by learning PROS and tuning PID. I also experimented with new build styles for shooter games, like flywheels and catapults."),
-         ("Awards", ["Create Award, World Championship", "2x Tournament Champions, Regionals"])],
-        ["vex-hs/03.jpg", "vex-hs/04.jpg", "vex-hs/05.jpg"], "gallery-spin-up.html", False) +
-    season("Over Under", "2023–2024 · Eleventh grade",
-        "This is when I became captain and took on more leadership, turning years of work into something tangible.",
+         ("The Robot", "We started with a standard flywheel, then experimented with punchers and other ideas throughout the season."),
+         ("My Role", "I took on more of the programming, learning PROS and tuning PID. I also tested new shooter designs, including flywheels and catapults.")],
+        ["Create Award, World Championship", "2x Tournament Champions, Regionals"],
+        ["vex-hs/08.jpg", "vex-hs/09.jpg", "vex-hs/10.mp4"], "gallery-spin-up.html", flip=True) +
+    d_season("Over Under", "2023–2024 · Eleventh grade",
+        "My first year as captain.",
         [("The Game", "Robots scored triballs in goals and offensive zones, then elevated at the end of the match."),
-         ("The Robot", "Our bot focused on match loading and was one of the top performing ones in California. We kept iterating on it throughout the season."),
-         ("My Role", "As captain, I helped lead six teams through design reviews, competition strategy, and mentorship. On our own robot, I designed mechanisms in Fusion 360, helped build and rebuild them, and programmed six different autonomous routes using various PID controls."),
-         ("Awards", ["Amaze Award, State Championship", "2x Design Award, Regionals"])],
-        ["vex-hs/12.jpg", "vex-hs/11.jpg", "vex-hs/13.jpg"], "gallery-over-under.html", True) +
-    season("High Stakes", "2024–2025 · Twelfth grade",
-        "This was my last year in VEX, so I focused on mentoring our newer members and setting the program up for future years.",
+         ("The Robot", "Built around match loading, it was one of the top-performing robots in California. We kept iterating on it throughout the season."),
+         ("My Role", "As captain, I helped lead six teams through design reviews, competition strategy, and mentorship. On our own robot, I designed mechanisms in Fusion 360, helped build and rebuild them, and programmed six autonomous routes with PID control.")],
+        ["Amaze Award, State Championship", "2x Design Award, Regionals"],
+        ["vex-hs/03.jpg", "vex-hs/04.jpg", "vex-hs/05.jpg"], "gallery-over-under.html") +
+    d_season("High Stakes", "2024–2025 · Twelfth grade",
+        "My last year in VEX, so I focused on mentoring newer members and setting the program up for future years.",
         [("The Game", "Robots scored rings on stakes, placed mobile goals, and climbed a ladder at the end of the match."),
-         ("The Robot", "We built a meta bot that scored rings on high stakes and mobile goals, with strong goal possession. Our philosophy was speed: everything had to be the fastest and most accurate."),
-         ("My Role", "As captain, I helped lead 48 members across six teams and was a source of guidance for younger members. On our robot, we developed 6+ autonomous routes in PROS, with control loops on our two-bar lifts and chassis and PID tuned to under a degree of error. We also really locked in our skills runs."),
-         ("Awards", ["Excellence Award, Regionals", "Judges Award, Regionals", "Innovate Award, Regionals"])],
-        ["vex-hs/07.jpg", "vex-hs/06.jpg"], "gallery-high-stakes.html", False) + pager(("vex-middle-school.html", "Previous era", "Middle School"), ("projects.html", "Up next", "All projects")))
+         ("The Robot", "Designed for speed and accuracy, it scored rings on high stakes and mobile goals, with strong goal possession."),
+         ("My Role", "As captain, I helped lead 48 members across six teams. On our robot, we developed more than six autonomous routes in PROS, with control loops on the two-bar lifts and chassis, and PID tuned to under a degree of error.")],
+        ["Excellence Award, Regionals", "Judges Award, Regionals", "Innovate Award, Regionals"],
+        ["vex-hs/11.jpg", "vex-hs/12.jpg", "vex-hs/13.jpg"], "gallery-high-stakes.html", flip=True) +
+    d_end(("vex-middle-school.html", "Previous era", "Middle School"), ("projects.html", "Up next", "All projects")))
 page("vex-high-school.html", "High School Robotics — Rhyan Shah", body, "Projects", "High school VEX seasons: Tipping Point, Spin Up, Over Under and High Stakes.")
 
 # ---------------------------------------------------------------- galleries
@@ -630,8 +673,15 @@ GALS = [
     ("gallery-high-stakes.html", "g-hs", "High Stakes", "Robots and team moments from twelfth grade.", ("vex-high-school.html#high-stakes", "High School")),
 ]
 for fname, slug, name, sub, back in GALS:
-    body = (banner(None, name + " gallery", kicker="Photos & videos", back=back, lead=sub) +
-            section(gallery(amap_files(slug), name)))
+    files = [f for f in amap_files(slug) if (A / f).exists()]
+    if slug == "g-hs":   # the two night shots go last
+        files.sort(key=lambda f: f in ("g-hs/07.mp4", "g-hs/08.jpg"))
+    if slug == "g-iq":
+        files.insert(0, "vex-iq/06.jpg")
+    body = (f'<section class="d-hero plain"><div class="wrap"><div><a class="d-back" href="{back[0]}"><span>&larr;</span> {e(back[1])}</a>'
+            f'<h1>{e(name)}</h1><p class="d-lead">{e(sub)}</p></div></div></section>{RULE}'
+            f'<section class="h-sec h-last"><div class="wrap">{d_gallery(auto_cols(files), name)}'
+            + d_pager((back[0], "Back to", back[1]), ("vex.html", "Overview", "VEX Robotics")) + "</div></section>")
     page(fname, f"{name} Gallery — Rhyan Shah", body, "Projects", f"{name} VEX robotics photos and videos.")
 
 # ---------------------------------------------------------------- BFR
