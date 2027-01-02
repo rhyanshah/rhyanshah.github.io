@@ -730,6 +730,10 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "bfr/shift-torque.jpg": "Measuring shift torque by hand",
+    "bfr/shield-engine.jpg": "Shield concept over the air tank",
+    "bfr/shield-proto.jpg": "Early prototype for checking fit",
+    "bfr/shield-mount.jpg": "Mounting tab concept",
     "bfr/shift-cad.jpg": "The shifting package for our 2027 car (B27)",
     "bfr/tab-change.jpg": "The tab for last year’s car (B26) and the new one (B27)",
     "bfr/tab-car.jpg": "Where it sits, at the back of the car",
@@ -874,15 +878,21 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Why It Matters for Shifting", "Every shift pushes or pulls on this tab. If it flexes, some of the piston’s travel goes into bending the mount instead of moving the shifter.")],
         ["bfr/tab-change.jpg", ["bfr/tab-car.jpg", "bfr/tab-new.jpg"]], "Shifting mount tab redesign", flip=True, fit=False) +
       d_split([
-        ("Load Case", "At 90 psi, the 1.5-inch piston pushes with about 160 lbf. We applied that force at the bolt holes, in line with the cylinder, and fixed the curved edges where the tabs are welded to the chassis."),
-        ("Both Directions", "An upshift puts the mount in tension and a downshift puts it in compression, so we ran both. The force acts about 25.8° from horizontal, matching the angle of the cylinder."),
+        ("Load Case", "At 90 psi, the 1.5-inch piston pushes with about 160 lbf. I applied that force at the bolt holes, in line with the cylinder, and fixed the curved edges where the tabs are welded to the chassis."),
+        ("Both Directions", "An upshift puts the mount in tension and a downshift puts it in compression, so I ran both. The force acts about 25.8° from horizontal, matching the angle of the cylinder."),
         ("Stress", "Peak stress was about 13.2 ksi in both cases, along the lower arm. The tabs are 4130 steel with a yield strength of 63 ksi, which gives a safety factor of about 4.8."),
         ("Deformation", "The most the tab moved was 0.00159 inches, or about 0.04 mm, at the bolt hole. That keeps the cylinder’s mounting point close to rigid during a shift.")],
         ["bfr/tab-setup.jpg", ["bfr/tab-stress.jpg", "bfr/tab-deform.jpg"]], "FEA of the shifting mount", fit=False) +
       d_strip([
         ("Learning from the Current Hardware", "We started from the shifting system already on the car, looking at how the cylinder, tabs, and rod end fit together before changing the mount."),
-        ("Shifting Shield (In Progress)", "I’m now designing a shield to cover the pressurized system. If something were to fail, the shield would sit between those parts and everything around them.")],
-        ["bfr/shift-rear.jpg", "bfr/shift-tabs.jpg", "bfr/shift-tank.jpg"]), cls=" sub") +
+        ("Measuring Shift Torque", "We also measured how much torque it takes to shift up and down using a digital torque wrench. In the pull shown here, the reading climbed to about 6.5 ft-lb before the shift went through.")],
+        ["bfr/shift-rear.jpg", "bfr/shift-tabs.jpg", "bfr/shift-tank.jpg", "bfr/shift-torque.jpg"]) +
+      d_split([
+        ("Shifting Shield (In Progress)", "I’m now designing a shield for the pressurized parts of the system: the tank, burst discs, and regulators. It’s still a concept, and nothing here is final."),
+        ("What It Has to Do", "Following feedback from the competition judges, the shield needs to block the line of sight between the pressurized system and the driver. That means it can cover one side and doesn’t have to enclose everything."),
+        ("Current Concept", "The plan is a curved sheet of 1 mm 6061 aluminum that follows the shape of the tank. It would mount to three tabs on the chassis tubes, with holes along the edge for captive nuts."),
+        ("Checking the Fit", "Before cutting any aluminum, we made an early prototype to check the shape and how it lines up for mounting.")],
+        ["bfr/shield-engine.jpg", ["bfr/shield-proto.jpg", "bfr/shield-mount.jpg"]], "Shifting shield concept", flip=True, fit=False), cls=" sub") +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
 # The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
 bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
