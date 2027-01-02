@@ -128,7 +128,7 @@ def overview(role, paras):
                    "".join(f"<p>{e(p)}</p>" for p in paras) + "</div>")
 
 # Pages already redesigned in the homey style (cream, Fraunces + Figtree). The rest still use the older look.
-HOMEY = {"index.html", "experience.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html"}
+HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -478,13 +478,16 @@ TILES = [
     ("Online Attendance Tracker", "Software", "A simple way for students to check attendance.", "projects/15.jpg", None),
 ]
 def tile(t, tag, s, f, link):
-    fit = " fit" if f in ("projects/14.jpg", "projects/15.jpg") else ""
-    foot = '<span class="more">View project &rarr;</span>' if link else '<span class="wip">Write-up in progress</span>'
-    inner = f'<div class="img{fit}">{img(f, t, zoom=False)}</div><p class="tag">{e(tag)}</p><h3>{e(t)}</h3><p>{e(s)}</p>{foot}'
-    return f'<a class="tile" href="{link}">{inner}</a>' if link else f'<div class="tile">{inner}</div>'
-body = (banner("projects/02.jpg", "Projects", kicker="Work",
-               lead="Here are some of the engineering projects that I have worked on and developed. Click each tile to explore each project in depth.") +
-        section('<div class="tiles">' + "".join(tile(*t) for t in TILES) + "</div>"))
+    shot = " shot" if f in ("projects/14.jpg", "projects/15.jpg") else ""   # screenshots: show whole, don't crop
+    foot = '<span class="x-more">Read more <span>&rarr;</span></span>' if link else '<span class="p-wip">Write-up in progress</span>'
+    inner = (f'<div class="img{shot}">{img(f, t, zoom=False)}</div><div class="body"><p class="note">{e(tag)}</p>'
+             f'<h2>{e(t)}</h2><p class="txt">{e(s)}</p>{foot}</div>')
+    return f'<a class="h-card" href="{link}">{inner}</a>' if link else f'<div class="h-card still">{inner}</div>'
+body = (f'''<section class="x-hero"><div class="wrap">
+  <div><h1>Projects</h1><p>Here are some of the engineering projects that I have worked on and developed.</p></div>
+  <figure class="snap tilt-r">{img("projects/02.jpg", "Berkeley Formula Racing car on track", zoom=False, lazy=False)}</figure>
+</div></section>''' +
+        f'{RULE}<section class="h-sec h-last"><div class="wrap"><div class="p-cards">' + "".join(tile(*t) for t in TILES) + "</div></div></section>")
 page("projects.html", "Projects — Rhyan Shah", body, "Projects",
      "Engineering projects by Rhyan Shah: VEX Robotics, Berkeley Formula Racing, wind turbine, CubeSat and more.")
 

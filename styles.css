@@ -798,3 +798,25 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-focus.two p{font-size:1.02rem;color:var(--h-body)}
 @media (max-width:720px){.d-focus.two{grid-template-columns:minmax(0,1fr)}}
 .d-over.solo{margin-bottom:0}
+
+/* ---------- Projects page (homey style): two large cards, then rows of three ---------- */
+.p-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.p-cards .h-card{grid-column:span 2}
+.p-cards .h-card:nth-child(-n+2){grid-column:span 3}
+.p-cards .body{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.p-cards h2{font-size:clamp(1.45rem,2vw,1.75rem);line-height:1.14;margin-bottom:10px}
+.p-cards .h-card:nth-child(-n+2) h2{font-size:clamp(1.7rem,2.8vw,2.3rem)}
+.p-cards .txt{color:var(--h-soft);font-size:1rem;line-height:1.6;margin-bottom:18px}
+.p-cards .x-more,.p-cards .p-wip{margin-top:auto}
+.p-cards .h-card:hover .x-more span{transform:translateX(4px)}
+.p-wip{font-size:.9rem;color:var(--h-soft)}
+.p-cards .shot{background:#1a191e}
+.p-cards .shot:has(img[src*="/15."]){background:#101116}
+.p-cards .shot img{object-fit:contain}
+.p-cards .still:hover{transform:none;box-shadow:var(--lift)}
+.p-cards .still:hover img{transform:none}
+@media (max-width:1000px){.p-cards .h-card,.p-cards .h-card:nth-child(-n+2){grid-column:span 3}}
+@media (max-width:600px){
+  .p-cards{grid-template-columns:minmax(0,1fr)}
+  .p-cards .h-card,.p-cards .h-card:nth-child(-n+2){grid-column:auto}
+}
