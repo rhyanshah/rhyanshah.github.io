@@ -386,9 +386,7 @@ body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025
         ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")],
         ["phillips/12.jpg", "phillips/18.jpg"], "Validation testing", pair=True)) +
     d_sec("Media Gallery", d_gallery([
-        ["phillips/19.mp4", "phillips/10.jpg", "phillips/09.jpg", "phillips/03.jpg"],
-        ["phillips/04.jpg", "phillips/05.jpg", "phillips/17.jpg"],
-        ["phillips/16.jpg", "phillips/08.jpg", "phillips/11.jpg"]], "Phillips Connect") +
+        ["phillips/19.mp4", "phillips/10.jpg", "phillips/09.jpg"], ["phillips/08.jpg", "phillips/11.jpg", "phillips/03.jpg"], ["phillips/05.jpg", "phillips/04.jpg", "phillips/17.jpg", "phillips/16.jpg"]], "Phillips Connect") +
         d_pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")), last=True))
 page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")

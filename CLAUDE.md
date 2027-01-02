@@ -28,3 +28,6 @@ Live at https://rhyanshah.github.io. GitHub Pages serves the root of the `main` 
 - BFR page: the user's `[FILL IN: ...]` prompts are hidden on the public site. Set `SHOW_DRAFTS = True` to see them.
 - These projects have no page yet and show "Write-up in progress": WatchH2O, CubeSat, StudyBot, Attendance, Wind Turbine, BFR Engine.
 - The original Canva site (rhyanshah.my.canva.site) is still published.
+## Photo crops
+- Photos on the experience, projects and VEX overview pages are cropped to match the user's Canva framing, or tighter. Uncropped originals are in `C:\Users\rhyan\portfolio-removed\originals`, outside the repo. Don't restore full frames: some show title blocks or software UI.
+- In Canva's page data, `A` is top and `B` is left.

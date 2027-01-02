@@ -401,7 +401,7 @@ div.tile .img img{filter:saturate(.85)}
 .h-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
 .h-card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--lift);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 .h-card:hover{transform:translateY(-6px);box-shadow:var(--lift-hi)}
-.h-card .img{aspect-ratio:4/3;overflow:hidden;margin:10px 10px 0;border-radius:15px}
+.h-card .img{aspect-ratio:3/2;overflow:hidden;margin:10px 10px 0;border-radius:15px}
 .h-card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .h-card:hover img{transform:scale(1.04)}
 .h-card .body{padding:22px 24px 28px}
@@ -812,7 +812,7 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .p-wip{font-size:.9rem;color:var(--h-soft)}
 .p-cards .shot{background:#1a191e}
 .p-cards .shot:has(img[src*="/15."]){background:#101116}
-.p-cards .shot img{object-fit:contain}
+.p-cards .shot img{object-fit:cover}
 .p-cards .still:hover{transform:none;box-shadow:var(--lift)}
 .p-cards .still:hover img{transform:none}
 @media (max-width:1000px){.p-cards .h-card,.p-cards .h-card:nth-child(-n+2){grid-column:span 3}}
