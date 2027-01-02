@@ -820,6 +820,5 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .p-cards{grid-template-columns:minmax(0,1fr)}
   .p-cards .h-card,.p-cards .h-card:nth-child(-n+2){grid-column:auto}
 }
-
-/* equation line under a detail-page paragraph */
-.home .d-eq{display:inline-block;max-width:100%;margin:12px 0 0;padding:10px 16px;border-radius:12px;background:var(--sand);color:var(--h-ink);font:500 1.05rem/1.5 var(--h-serif);font-variation-settings:"SOFT" 50;white-space:pre-wrap}
+/* MSI voice search video: trims the monitor edge at the top of the frame */
+.d-media.solo video{aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}

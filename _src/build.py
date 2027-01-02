@@ -145,7 +145,7 @@ def d_sec(title, inner, last=False):
             f'<div class="h-head"><h2>{e(title)}</h2></div>{inner}</div></section>')
 
 def d_split(items, files, alt, flip=False, pair=False, solo=False):
-    text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p>{"".join(f"<p class=\"d-eq\">{e(q)}</p>" for q in eq)}</div>' for t, p, *eq in items)
+    text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
     pics = "".join(media(f, alt) for f in files)
     cls = " pair" if pair else (" solo" if solo else "")
     return (f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>'
@@ -298,19 +298,19 @@ page("index.html", "Rhyan Shah", home, "Home",
 # ================================================================ EXPERIENCES
 EXP = [
     ("Summer 2026", "AEVEX Aerospace", "Aeromechanical Engineering Intern",
-     "I was one of two mechanical engineers on a jet-powered autonomous aircraft, taking it from system requirements and an early outer mold line to a manufacturable configuration. I owned the fuselage, payload and avionics bays, control surfaces, and propulsion interfaces. Every packaging decision traded against fuel volume, mass targets, and component access, so I worked from tolerance stack-ups, first-principles checks, and structural and aerodynamic analysis results.",
+     "I was one of two mechanical engineers on a jet-powered autonomous aircraft, taking it from early requirements and an outer shape to a design that could actually be manufactured. I owned the fuselage, payload and avionics bays, control surfaces, and engine interfaces. Most of the challenge was packaging: fitting everything in while protecting fuel volume, hitting mass targets, and keeping parts reachable.",
      "experience/aevex-icon.jpg", None, "Tampa, FL"),
     ("Summer 2025", "Phillips Connect", "Mechanical Engineering Intern",
-     "I designed IP67 enclosures and silicone gaskets for telematics units on trucks and trailers. I ran structural and thermal FEA in NASTRAN across an 80 °C swing (−20 °C to 60 °C) to see how fastener preload and thermal expansion deform the housing and unload the gasket. Then I used immersion, vacuum, and pressure-decay tests to localize the microleaks.",
+     "I designed IP67 waterproof enclosures and silicone gaskets for telematics units that ride on trucks and trailers. I used NASTRAN simulations from −20 °C to 60 °C to see where the housings deformed, then ran immersion, vacuum, and pressure-decay tests to track down leaks and fix the design.",
      "experience/04.jpg", "phillips-connect.html", "Irvine, CA"),
     ("Summer 2024", "MSI", "Business Innovation Intern",
-     "I programmed a 6-axis robotic arm for pick-and-place, defining work coordinates and collision-free joint paths. I drew the motion-control and emergency-stop schematics for a stone slab cart, with six distance sensors feeding a variable-frequency drive. I also built a voice-driven search tool that turns a spoken request into a short list of matching stone.",
+     "I programmed a 6-axis robotic arm to sort material samples, and designed the layout and emergency-stop system for a cart that moves stone slabs, with six distance sensors watching the front and back. I also built a voice-driven search tool that helps sales reps find products during demos.",
      "experience/05.jpg", "msi.html", "Orange, CA"),
     ("2022–2025", "Tustin Unified School District", "Robotics Coach",
      "I coached VEX teams on C++, PID control, autonomous routines, and CAD, from Title I schools building their first robot to World Championship qualifiers. I also helped run about 14 tournaments with 35+ teams each, as head referee, referee, head judge, and judge.",
      "experience/07.jpg", "tusd-robotics.html", "Tustin, CA"),
     ("Summers 2021–2024", "Tustin Public Schools Foundation", "Lead Robotics Intern",
-     "Four summers teaching drivetrains, mechanisms, and the engineering design cycle across three class levels, from VEX IQ up to competition-ready VRC robots. As lead, I ran the daily technical planning meeting and coordinated about 50 mentors and instructors.",
+     "I spent four summers teaching hands-on robotics across three class levels, from VEX IQ up to competition-ready VRC robots. As lead, I planned lessons, ran the daily mentor meetings, and coordinated about 50 mentors and instructors.",
      "experience/06.jpg", "tpsf-academy.html", "Tustin, CA"),
 ]
 def x_logo(org, logo):
@@ -360,12 +360,12 @@ BACK_EXP = ("experience.html", "All experiences")
 # ---------------------------------------------------------------- Phillips Connect
 PH_FOCUS = [
     ("Mechanical Design", "Enclosure components, assemblies, detailed part design, and manufacturing drawings"),
-    ("Structural Analysis", "NASTRAN stress and deformation under fastener preload and an 80 °C thermal swing"),
+    ("Structural Analysis", "NASTRAN stress and deformation under fastener load, from −20 °C to 60 °C"),
     ("Environmental Validation", "Immersion, vacuum, and pressure-decay testing to find and localize microleaks"),
 ]
 ph_over = ('<div class="d-over">'
     "<p>I worked on the enclosures and seals for Phillips Connect’s telematics hardware, the units that ride on trucks and trailers: the Megatron, SolarNet, Cyclops, and door sensor.</p>"
-    "<p>My summer moved between three things: production CAD and drawings in Inventor, NASTRAN simulations across an 80 °C swing (−20 °C to 60 °C), and IP67 leak testing. They’re really one problem: a seal only works while the gasket stays compressed, and temperature, bolt load, and housing stiffness all try to change that compression.</p></div>"
+    "<p>My summer moved between three things: production CAD and drawings in Inventor, NASTRAN simulations from −20 °C to 60 °C, and IP67 leak testing. Each one fed the others.</p></div>"
     '<ul class="d-focus">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in PH_FOCUS) + "</ul>")
 body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025 · Irvine, CA",
                "Enclosures and seals for telematics hardware that rides on trucks and trailers.",
@@ -373,20 +373,20 @@ body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025
     d_sec("Overview", ph_over) +
     d_sec("Mechanical Design", d_split([
         ("The CAD", "I built and maintained production CAD in Autodesk Inventor for several products, including the full Megatron assembly: part models, assemblies, and the manufacturing, assembly, and purchasing drawings. Fit issues and test results went back in as revisions, so the CAD matched the real hardware."),
-        ("The Seal", "I designed the enclosure architecture, gasket geometry, and fastening features around IP67. A gasket seals when its contact pressure stays above the fluid pressure all the way around the loop, so the number that matters is the minimum, not the average. Squeeze is the compressed fraction of the gasket’s free thickness: too little leaks, too much gives the silicone a permanent set. I also made gaskets in-house and tested them in real assemblies.", "squeeze = (t₀ − t) / t₀"),
+        ("The Seal", "I designed the enclosure architecture, gasket geometry, and fastening features around IP67. The goal was even compression all the way around, since a seal is only as good as its weakest spot. I also worked with silicone directly, making gaskets in-house and testing them in real assemblies."),
         ("The Builds", "I machined test fixtures, retrofitted PCBs to compare spacing and wiring, and assembled units end to end. That led to changes in component spacing, wire routing, and ease of installation. I also made the rendered visuals and installation documents, and built the setups used to test camera accuracy across different units and distances.")],
         ["phillips/14.jpg"], "Phillips Connect CAD and drawings")) +
     d_sec("Structural Analysis", d_split([
-        ("The Setup", "I used Autodesk NASTRAN to check enclosure stiffness, fastener loading, and deformation in the housings and gasket interfaces, under fastener preload and thermal expansion from −20 °C to 60 °C. For scale, a generic 300 mm plastic part (α ≈ 70 × 10⁻⁶ /°C) grows about 1.7 mm over that swing, while aluminum grows about 0.6 mm. Bolt dissimilar materials together and that mismatch turns into stress and warping.", "ΔL = α · L · ΔT,  ΔT = 80 °C"),
-        ("What I Looked For", "Stress concentrations around the screws, and the housing bowing between them. Screws clamp at points but a gasket needs a continuous line load, so the span between two fasteners is where compression drops and a leak starts. Flange bending stiffness scales with thickness cubed, which is why small wall changes matter so much.", "F = T / (K · d),  I = b · h³ / 12"),
+        ("The Setup", "I used Autodesk NASTRAN to check enclosure stiffness, fastener loading, and deformation in the housings and gasket interfaces, under fastener preload and thermal expansion from −20 °C to 60 °C. Those units live outside on trailers, so the seal has to hold in freezing cold and summer heat."),
+        ("What I Looked For", "Stress concentrations around the screws, and spots where the housing deformed enough to compress the gasket unevenly. An uneven gasket is where a leak starts."),
         ("What Changed", "The results drove adjustments to wall thickness, fillet geometry, and the features near the fasteners. I then checked the regions flagged in simulation against physical assemblies and environmental tests, to see if they lined up with the fit and sealing issues we were seeing.")],
         ["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results", flip=True)) +
     d_sec("Environmental Validation", d_split([
-        ("The Tests", "I ran 2-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed. That makes sense on paper: IP67 immersion is 1 m of water, which is only about 9.8 kPa (1.4 psi), and surface tension can hold water out of a gap that air slips straight through. Pressure decay turns the leak into a rate you can compare between builds.", "P = ρ · g · h ≈ 9.8 kPa,  Q = V · ΔP / Δt"),
+        ("The Tests", "I ran 2-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed."),
         ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")],
         ["phillips/12.jpg", "phillips/18.jpg"], "Validation testing", pair=True)) +
     d_sec("Media Gallery", d_gallery([
-        ["phillips/19.mp4", "phillips/10.jpg", "phillips/09.jpg"], ["phillips/08.jpg", "phillips/11.jpg", "phillips/03.jpg"], ["phillips/05.jpg", "phillips/04.jpg", "phillips/17.jpg", "phillips/16.jpg"]], "Phillips Connect") +
+        ["phillips/19.mp4", "phillips/09.jpg", "phillips/03.jpg"], ["phillips/08.jpg", "phillips/05.jpg", "phillips/16.jpg"], ["phillips/04.jpg", "phillips/11.jpg", "phillips/10.jpg", "phillips/17.jpg"]], "Phillips Connect") +
         d_pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")), last=True))
 page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
@@ -396,13 +396,13 @@ body = (d_hero("MSI", "Business Innovation Intern · Summer 2024 · Orange, CA",
                "Software and hardware: a sample-sorting robot arm, a voice-driven product finder, and a slab delivery cart.",
                ["Robot arm programming", "Voice search tool", "Cart design"], "msi/02.jpg", BACK_EXP) +
     d_sec("Overview", d_overview([
-        "At MSI, I split my time between software and hardware: path planning on a 6-axis robot arm, a speech-to-product search tool, and the layout and control schematics for a cart that moves stone slabs."], [
+        "At MSI, I split my time between software and hardware: programming a 6-axis robot arm to sort samples, building a voice-driven tool for product demos, and designing a cart to move stone slabs."], [
         ("Sample Sorting Robot", "Programming a 6-axis arm to move material samples into bins"),
         ("Product Visualizer", "A voice-driven tool that helps sales reps find products during demos"),
         ("Slab Delivery Cart", "Layout, drive selection, and a six-sensor emergency stop for a cart that moves stone slabs")])) +
     d_sec("Sample Sorting Robot", d_split([
-        ("The Job", "I programmed a 6-axis robotic arm to pick up material samples from one position and place them into designated bins, replacing manual sample handling. Six axes is the minimum for this to be fully general: a rigid body has six degrees of freedom, so six joints let the gripper reach any position in its workspace at any orientation, limits and singularities aside.", "(θ₁ … θ₆) → (x, y, z, roll, pitch, yaw)"),
-        ("The Program", "I defined the work coordinates so every pick and place was relative to the station instead of the robot base, set joint paths that kept the arm clear of everything around it, and tuned the motion sequences. Then I tested it over repeated cycles and different sample positions, adjusting the program to improve repeatability and cut out unnecessary motion.")],
+        ("The Job", "I programmed a 6-axis robotic arm to pick up material samples from one position and place them into designated bins, replacing manual sample handling."),
+        ("The Program", "I defined the work coordinates, set joint paths that kept the arm clear of everything around it, and tuned the motion sequences. Then I tested it over repeated cycles and different sample positions, adjusting the program to improve repeatability and cut out unnecessary motion.")],
         ["msi/10.jpg", "msi/07.mp4"], "Sample sorting robot", pair=True)) +
     d_sec("Product Visualizer", d_split([
         ("Voice Search", "At trade shows and in-person demos, sales reps needed to get from a conversation to a product quickly. I built a lightweight program that takes a customer’s spoken request, like a color, finish, or application, and returns a short list of matching stone products instead of sending them through menus."),
@@ -410,11 +410,10 @@ body = (d_hero("MSI", "Business Innovation Intern · Summer 2024 · Orange, CA",
         ["msi/04.mp4"], "Product visualizer demo", flip=True, solo=True)) +
     d_sec("Slab Delivery Cart", d_split([
         ("The Design", "I laid out a cart for moving stone slabs through showrooms and work areas, then sourced and compared the components it would need."),
-        ("The Controls", "I drew the system schematics for motion control and emergency stop, built around stability, predictable motion, and stopping safely in tight spaces. The E-stop uses six distance sensors, three in front and three in back, powered from the 24 V supply on the variable-frequency drive (VFD). Their signals share one line into the drive’s FWD/STOP input, so any single sensor can trigger a stop."),
-        ("The Physics", "Stone is heavy and a slab stands tall, so braking is a tradeoff. Brake too gently and the stopping distance, which grows with speed squared, outruns the sensors. Brake too hard and the load tips: the limit is set by b, the horizontal distance from the center of mass to the front wheels, over h, its height.", "d = v · t + v² / 2a,  a < g · b / h"),
+        ("The Controls", "I drew the system schematics for motion control and emergency stop, built around stability, predictable motion, and stopping safely in tight spaces. The emergency stop uses six distance sensors, three in front and three in back, wired into the motor drive so that any one of them can stop the cart."),
         ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")],
-        ["msi/08.jpg", "msi/11.jpg"], "Slab cart schematics and components", pair=True)) +
-    d_sec("Media Gallery", d_gallery([["msi/09.mp4"], ["msi/03.jpg", "msi/05.jpg"], ["msi/12.mp4"]], "MSI") +
+        ["msi/08.jpg"], "Slab cart emergency-stop schematic")) +
+    d_sec("Media Gallery", d_gallery([["msi/09.mp4"], ["msi/03.jpg", "msi/11.jpg"], ["msi/12.mp4"]], "MSI") +
         d_pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")), last=True))
 page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
@@ -429,7 +428,7 @@ body = (d_hero("TUSD Robotics", "Robotics Coach · 2022–2025 · Tustin Unified
         ("Experienced Teams", "Others were already competing at the World Championship level. With them, the work shifted to refining mechanical designs, debugging code, and preparing for high-level matches.")])) +
     d_sec("Technical Mentorship", d_split([
         ("Building", "I took students from defining a problem through prototyping, building, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as they needed it."),
-        ("Programming", "I coached C++, PID control, and autonomous routines, working with teams to debug their code and refine their control logic until it was reliable enough for matches. PID is a great first taste of control theory: P pushes toward the target, D damps the overshoot, and I cleans up the steady-state error that friction leaves behind.", "u(t) = Kp·e + Ki·∫e dt + Kd·de/dt"),
+        ("Programming", "I coached C++, PID control, and autonomous routines, working with teams to debug their code and refine their control logic until it was reliable enough for matches."),
         ("Notebooks & Judging", "I taught students to keep an engineering notebook, record why they made each design decision, and present their work in interviews."),
         ("How I Coached", "I tried not to hand out answers. I helped students break a problem into smaller steps, weigh the tradeoffs, and test their ideas for themselves.")],
         ["tusd/10.jpg"], "Coaching robotics students")) +
