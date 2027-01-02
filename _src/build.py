@@ -1097,7 +1097,11 @@ body = (d_hero("Wind Turbine", "ENGIN 26 team project · Spring 2026 · UC Berke
         ("Smoother Blades", "The printed layers leave small ridges that disturb the air. Sanding or a thin epoxy coat would help the blades spin faster."),
         ("Automatic Load Control", "We found the peak by turning a knob. A small controller could adjust the load on its own as the wind changes."),
         ("A Lighter Tower", "The safety factor shows there is material to spare. A printed lattice could cut weight while keeping the stiffness.")], [])) +
+    d_sec("Project Report", '<div class="d-split rep"><div class="d-text"><div class="d-blk"><h3>What’s Inside</h3><p>The full report goes deeper into the aerodynamics and structural theory, the design decisions, the engineering drawings, and the complete test results.</p></div></div>'
+          '<a class="rep-card" href="assets/wind/wind-turbine-report.pdf" target="_blank" rel="noopener"><span class="rep-stack">' + img("wind/report-page.jpg", "", "under", zoom=False) + img("wind/report-cover.jpg", "Title page of the wind turbine project report", "cover", zoom=False) +
+          '</span><span class="rep-cap">Open the full report (PDF) <span>&rarr;</span></span></a></div>') +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("blinkr.html", "Previous project", "Blinkr"), ("projects.html", "All projects", "Projects")) + "</div></section>")
+body = body.replace('</div><figure class="snap tilt-r"', REPORT.replace("blinkr/blinkr-report", "wind/wind-turbine-report") + '</div><figure class="snap tilt-r"', 1)
 page("wind-turbine.html", "Wind Turbine — Rhyan Shah", body, "Projects",
      "A 3D-printed horizontal-axis wind turbine designed in SolidWorks, simulated, and tested: 2.216 W at 4,200 RPM with a 290 g tower.")
 
