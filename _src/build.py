@@ -151,6 +151,8 @@ def ratio(f):
     with Image.open(A / (f[:-4] + ".poster.jpg" if f.endswith(".mp4") else f)) as im:
         return im.height / im.width
 
+CAPS = {}   # optional photo captions, by file
+
 def d_rows(rows, alt, fit=True):
     """Photos in rows at their own proportions. fit: on desktop the block also matches the height of the
     text beside it, so pick photos whose natural height is already close (within about 10%)."""
@@ -159,13 +161,26 @@ def d_rows(rows, alt, fit=True):
         r = [r] if isinstance(r, str) else r
         tot = sum(1 / ratio(f) for f in r)
         out += f'<div class="m-row" style="--h:{10 / tot:.3f}">' + "".join(
-            f'<figure style="flex:{1 / ratio(f):.4f} 1 0;--a:{1 / ratio(f):.4f}">{media(f, alt)}</figure>' for f in r) + "</div>"
+            (f'<figure class="capd" style="flex:{1 / ratio(f):.4f} 1 0;--a:{1 / ratio(f):.4f}"><div class="cph">{media(f, CAPS[f])}</div><figcaption>{e(CAPS[f])}</figcaption></figure>' if f in CAPS else
+             f'<figure style="flex:{1 / ratio(f):.4f} 1 0;--a:{1 / ratio(f):.4f}">{media(f, alt)}</figure>') for f in r) + "</div>"
     return f'<div class="d-media m-rows{" fit" if fit else ""}">{out}</div>'
 
 def d_split(items, rows, alt, flip=False, fit=True, solo=False):
     text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
     pics = f'<div class="d-media solo">{media(rows[0], alt)}</div>' if solo else d_rows(rows, alt, fit)
     return f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>'
+
+def d_pins(title, intro, pins, f, flip=False):
+    """A photo with numbered markers and a matching key. pins: (x%, y%, name, text)."""
+    dots = "".join(f'<span class="pin" style="left:{x}%;top:{y}%" aria-hidden="true">{n}</span>' for n, (x, y, _, _) in enumerate(pins, 1))
+    key = "".join(f"<li><strong>{e(a)}</strong> {e(b)}</li>" for _, _, a, b in pins)
+    return (f'<div class="d-split pinned{" flip" if flip else ""}"><div class="d-text"><div class="d-blk"><h3>{e(title)}</h3><p>{e(intro)}</p></div><ol class="pin-key">{key}</ol></div>'
+            f'<div class="d-media"><figure class="pin-fig"><div class="cph">{media(f, CAPS.get(f, title))}{dots}</div><figcaption>{e(CAPS.get(f, ""))}</figcaption></figure></div></div>')
+
+def d_strip(items, files):
+    """Short text blocks side by side with one full-width row of photos under them."""
+    text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in items)
+    return f'<div class="d-strip"><div class="cols">{text}</div>{d_rows([files], "", False)}</div>'
 
 def rows_gallery(files, alt, width=1032, target=300, gap=14):
     """Justified rows: every photo and video shows whole, and each row fills the width exactly."""
@@ -714,6 +729,30 @@ def d_part(name, role, text):
     return (f'<section class="h-sec d-part"><div class="wrap"><div class="band"><div><h2>{e(name)}</h2><p class="role">{e(role)}</p></div>'
             f'<p>{e(text)}</p></div></div></section>')
 
+CAPS.update({
+    "bfr/pdm-board.jpg": "The PDM circuit board from the electrical team",
+    "bfr/pdm-cad.jpg": "PDM enclosure in CAD, power connector in red",
+    "bfr/pdm-cad-2.jpg": "Another lid design, with a larger window",
+    "bfr/imu-cad.jpg": "IMU enclosure with the lid off, board components shown in outline",
+    "bfr/imu-cad-2.jpg": "IMU enclosure closed up, with the DTM connector on the right",
+    "bfr/imu-print.jpg": "Printed IMU enclosure, gasket groove around the rim",
+    "bfr/imu-saddle.jpg": "Curved saddles that sit on a chassis tube",
+    "bfr/pdm-prints.jpg": "Two printed versions of the PDM enclosure",
+    "bfr/inserts.jpg": "PDM enclosure open, with brass inserts in the corner posts",
+    "bfr/box.jpg": "A smaller enclosure with openings for three connectors",
+    "bfr/inserts-2.jpg": "Brass heat-set inserts in different sizes",
+    "bfr/05.jpg": "Full-car CAD, with the electronics along the floor",
+    "bfr/06.jpg": "Early sketch of the DIDS profile over the enclosures",
+    "bfr/08.jpg": "Total deformation in ANSYS, first version",
+    "bfr/07.jpg": "The foam mold during sanding",
+    "bfr/dash-cad.jpg": "Dashboard CAD with the controls in place",
+    "bfr/10.jpg": "Back of the panel, showing the screen pocket",
+    "bfr/11.jpg": "Carbon-fiber pieces before bonding",
+    "bfr/12.jpg": "The bonded panel from the front",
+    "bfr/dash-fit.jpg": "Mounted in the chassis, before the screen went in",
+    "bfr/dash-car.jpg": "In the finished car, with the screen running",
+    "projects/10.jpg": "The view from the driver’s seat",
+})
 body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subteam Member · Aug 2025 – present",
                "I work on two subteams of our combustion Formula SAE car. I lead mechanical design for the electrical subteam, and I’m a member of the engine subteam.",
                ["SolidWorks", "ANSYS", "Composites & CNC", "10th overall, FSAE Michigan 2026"], "bfr/03.jpg", BACK_PROJ) +
@@ -724,10 +763,40 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
     d_part("Electrical Subteam", "Electromechanical Lead",
            "A bare circuit board won’t last long around water, heat, and vibration. I design the parts that hold, protect, and connect the car’s electronics so that everything survives the track.") +
     d_sec("Electrical Enclosures", d_overview([
-        "The electrical team hands me a circuit board, and I design the box around it. It has to keep out water and dust, handle heat, and stop vibration from cracking the board."], [
-        ("BSPD, PDM & IMU", "Water-resistant housings for three of the car’s electronics units, sealed with custom silicone gaskets"),
-        ("IP67 Target", "The housing for the IMU, the car’s motion sensor, is designed to an IP67 target for water and dust"),
-        ("Prototype to Car", "3D-printed boxes carried from first prototype through final vehicle assembly")]), cls=" sub") +
+        "The electrical team designs the circuit boards (PCBs), and I design the enclosures around them. Each one has to hold its board securely, leave room for every connector, and keep out water, dust, and debris.",
+        "No two boards are alike, so every enclosure is its own design problem. The board sets the inside, and where it goes on the car sets the outside."], [
+        ("PDM", "The power distribution module, which feeds battery power to the rest of the car’s electronics"),
+        ("IMU", "The inertial measurement unit, which measures how the car accelerates and rotates. Its housing is designed to an IP67 target"),
+        ("BSPD", "The brake system plausibility device, a safety circuit that shuts the engine down if the brakes and throttle are on together")]) +
+      d_split([
+        ("Starting from the Board", "We bring the PCB’s geometry into SolidWorks and build the enclosure around it, so the mounting holes, connectors, and tallest components are all in the model before we draw a wall."),
+        ("Following the Connectors", "On the PDM, the main connector stands much taller than the rest of the board. Instead of making the whole box that tall, the lid steps up over the connector and stays low everywhere else."),
+        ("Getting Power In", "The hole in the middle of the board is where power comes in. The lid has a recessed pocket right above it, with four screws holding the power connector in line with the board."),
+        ("Keeping Access", "The openings in the lid line up with parts of the board we still need to reach once it’s closed, so the board can stay in its enclosure. The name on the lid makes each box easy to identify in the car.")],
+        ["bfr/pdm-board.jpg", ["bfr/pdm-cad.jpg", "bfr/pdm-cad-2.jpg"]], "PDM board and enclosure", fit=False) +
+      d_pins("Inside the IMU Enclosure", "The IMU is a small board with connectors on all four sides, so nearly every wall has a job.", [
+        (88, 19, "DTM connector.", "A sealed automotive connector that links the IMU to the car’s wiring harness."),
+        (57.5, 79, "USB-C ports.", "One on each long side, with slots cut to match."),
+        (19, 77, "SMA connector.", "A round port for the board’s threaded coaxial connector."),
+        (33, 26, "Gasket groove.", "A channel around the whole rim that holds a silicone gasket."),
+        (21, 50, "Standoffs.", "Four corner posts that hold the board up off the floor of the box."),
+        (48, 5.5, "Lid screws.", "One in each corner, outside the gasket, so the screw holes don’t open a path into the box.")],
+        "bfr/imu-cad.jpg", flip=True) +
+      d_split([
+        ("Making Our Own Gaskets", "Off-the-shelf gaskets don’t come in the shape of our enclosures, so we make our own. We mix a two-part liquid silicone and form it into gaskets that match each enclosure’s geometry."),
+        ("Sealing the Lid", "The gasket sits in the groove, and tightening the lid squeezes it against the rim. The groove keeps it from sliding out of place as the screws go in."),
+        ("Mounting to a Tube", "The IMU enclosure has two curved saddles printed into the bottom that match the round chassis tubes. Zip ties run through the slots and hold it tight against the tube, with no drilling or welding on the frame."),
+        ("Mounting to the Floor", "Enclosures on the floorboard use Dual Lock, a reclosable fastener that snaps together. They stay put while driving and pull out quickly when we need to work on them.")],
+        [["bfr/imu-print.jpg", "bfr/imu-saddle.jpg"], "bfr/imu-cad-2.jpg"], "IMU enclosure", fit=False) +
+      d_split([
+        ("3D Printing", "We 3D print every enclosure, which lets us put the standoffs, grooves, connector cutouts, and mounts into one part. It also means we can go from a CAD change to a new part without any tooling."),
+        ("Checking the Fit", "A printed version shows things CAD can miss, like whether a connector plugs in all the way or a screwdriver can reach. We print, test the fit with the real hardware, and adjust the model.")],
+        ["bfr/pdm-prints.jpg"], "PDM prints", flip=True, fit=False) +
+      d_split([
+        ("Heat-Set Inserts", "Screws driven straight into printed plastic wear out the hole after a few uses. We melt threaded brass inserts into the plastic with a soldering iron instead, so each enclosure can be opened and closed again and again."),
+        ("No Loose Hardware", "With the threads built into the enclosure, there are no nuts to hold in place or drop into the car."),
+        ("Lining Up the Lid", "On this smaller enclosure, four posts on the lid line up with four inserts in the base. A raised lip around the edge helps the two halves seat together, and the three connector openings share one thicker wall.")],
+        ["bfr/inserts.jpg", ["bfr/box.jpg", "bfr/inserts-2.jpg"]], "Heat-set inserts", fit=False), cls=" sub") +
     d_sec("Driver Impact Defense System (DIDS)", d_overview([
         "The DIDS is a removable carbon-fiber cover that sits between the driver’s legs and the electrical enclosures on the floor of the car. The driver can rest their legs on it, and it keeps them off the hardware underneath.",
         "We designed it because contact between the driver and the enclosures came up as a potential danger during testing and at previous competitions."], [
@@ -738,7 +807,7 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Finding the Space", "The enclosures sit on the floorboard just ahead of the seat, directly under the driver’s legs. The cover has to clear the tallest enclosure while taking up as little legroom as possible, all inside the chassis tubes."),
         ("Setting the Profile", "The red line is an early sketch of the shape, drawn over the full-car CAD. It starts flat on the floorboard, rises in front of the enclosures, curves over the top of them, and comes back down to the floor on the other side."),
         ("Modeling It", "We modeled the part in SolidWorks from that outline. The flat flanges on both ends give it a surface to mount to, and the raised middle section spans the electronics.")],
-        ["bfr/05.jpg", "bfr/06.jpg"], "CAD of the car and an early sketch of the DIDS profile") +
+        ["bfr/05.jpg", "bfr/06.jpg"], "CAD of the car and an early sketch of the DIDS profile", fit=False) +
       d_split([
         ("Load Case", "The main load on the DIDS is the driver’s legs. We ran a static structural analysis in ANSYS Mechanical, with the load applied as a pressure and the part held by two fixed supports."),
         ("Result", "The first version had a maximum total deformation of 5.70 mm and an average of 1.11 mm. Red marks the most movement, in the middle of the span, and dark blue marks almost none, down at the supports."),
@@ -759,16 +828,16 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Designing in the Chassis", "We placed the dashboard inside the full chassis model in SolidWorks and designed it in position. That let us check the panel against the frame tubes, the steering wheel, and the driver’s view before cutting anything."),
         ("Laying Out the Controls", "The screen goes in the center, in line with the steering wheel, and the controls are split between the two sides. The emergency stop sits out in the open on the right, away from the smaller switches."),
         ("Recessing the Screen", "The CANARY sits in a pocket instead of flat on the panel. Two triangular side walls set its angle, so the screen can tilt separately from the rest of the dashboard.")],
-        ["bfr/09.jpg", "bfr/10.jpg"], "Dashboard CAD and the back of the bonded carbon-fiber panel", fit=False) +
+        ["bfr/dash-cad.jpg", "bfr/10.jpg"], "Dashboard CAD and the back of the bonded carbon-fiber panel", fit=False) +
       d_split([
         ("Cutting the Pieces", "Every piece of the dashboard is flat, so the whole thing could be cut from carbon-fiber sheet straight from the CAD. The main panel already has its cutouts for the buttons, switches, and mounting hardware."),
         ("Bonding the Panel", "We joined the pieces with structural adhesive. The side walls and base form the pocket, and the screen’s faceplate closes it off at the back."),
         ("Why Flat Pieces", "Building a 3D shape out of flat parts meant we didn’t need a mold like we did for the DIDS, and the cutouts could come straight from the model.")],
-        ["bfr/11.jpg", "bfr/12.jpg"], "Cut carbon-fiber dashboard pieces and the assembled panel", flip=True) +
-      d_split([
-        ("In the Car", "The finished panel mounts to the chassis with screws and nuts, so it can be unbolted to get to the wiring behind it."),
-        ("What the Driver Sees", "The screen sits above the top of the steering wheel, so the driver can read it without looking far from the track. The switches, buttons, and emergency stop stay visible on either side of the wheel.")],
-        ["projects/10.jpg"], "The finished dashboard installed in the car", fit=False), cls=" sub") +
+        ["bfr/11.jpg", "bfr/12.jpg"], "Cut carbon-fiber dashboard pieces and the assembled panel", flip=True, fit=False) +
+      d_strip([
+        ("Mounted in the Chassis", "The panel sits between the frame tubes and is held at its corners with screws and nuts, so it can be unbolted to reach the wiring behind it. The switches, buttons, and emergency stop went in first, followed by the screen."),
+        ("What the Driver Sees", "The screen sits above the top of the steering wheel, so the driver can read it without looking far from the track. The controls stay visible on both sides of the wheel.")],
+        ["bfr/dash-fit.jpg", "bfr/dash-car.jpg", "projects/10.jpg"]), cls=" sub") +
     d_sec("Integration & Testing", d_overview([
         "The enclosures, DIDS, and dashboard all share the car with other subteams’ parts, so much of my work is in how everything fits together."], [
         ("Across Teams", "I run design reviews and work with the electrical, chassis, and suspension teams on structure, packaging, tolerances, and serviceability"),
