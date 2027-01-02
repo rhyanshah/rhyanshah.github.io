@@ -730,7 +730,7 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
-    "wind/team.jpg": "With the finished turbine on test day, May 7, 2026",
+    "wind/team.jpg": "Our team with the finished turbine on test day",
     "wind/rotor.jpg": "The printed rotor on the generator",
     "wind/rotor-cad.jpg": "Rotor model in SolidWorks",
     "wind/tower-cad.jpg": "Full turbine model",
@@ -1090,7 +1090,8 @@ body = (d_hero("Wind Turbine", "ENGIN 26 team project · Spring 2026 · UC Berke
       d_split([
         ("Power", "A blower pushed 24.9 mph wind at the rotor while an adjustable load drew power from the generator. A laser tachometer tracked the speed using a strip of reflective tape on one blade."),
         ("Finding the Peak", "We adjusted the load in steps and recorded voltage, current, power, and speed at 12 points. The best was 2.30 V at 965.5 mA, which is 2.216 W.")],
-        [["wind/spin.webp", "wind/meter.jpg"]], "Power test", fit=False)) +
+        [["wind/spin.webp", "wind/meter.jpg"]], "Power test", fit=False) +
+      '<div class="d-strip">' + d_rows(["wind/team.jpg"], "", False) + "</div>") +
     d_sec("Results", d_strip([
         ("Power", "Power climbed with speed up to 4,200 RPM, then dropped as the rotor spun faster with less load on it. At the peak, the turbine turned 14.4% of the wind’s energy into electricity, or 24.3% of the most any turbine could capture."),
         ("Stiffness", "The tower moved almost perfectly in step with the load, which means it was flexing evenly and nothing was slipping or giving way. It came out to 92.4 N/mm of stiffness per kilogram.")], []) + W_RESULTS) +
@@ -1098,9 +1099,6 @@ body = (d_hero("Wind Turbine", "ENGIN 26 team project · Spring 2026 · UC Berke
         ("Smoother Blades", "The printed layers leave small ridges that disturb the air. Sanding or a thin epoxy coat would help the blades spin faster."),
         ("Automatic Load Control", "We found the peak by turning a knob. A small controller could adjust the load on its own as the wind changes."),
         ("A Lighter Tower", "The safety factor shows there is material to spare. A printed lattice could cut weight while keeping the stiffness.")], [])) +
-    d_sec("The Team", d_strip([
-        ("Group 8", "I worked on this with Samuel Pasternak, Joseph Li, Aiden Reyes, and Alan Wang."),
-        ("The Class", "We built it for ENGIN 26 at UC Berkeley, taught by Professor Ken Youssefi.")], ["wind/team.jpg"])) +
     d_sec("Project Report", '<div class="d-split rep"><div class="d-text"><div class="d-blk"><h3>What’s Inside</h3><p>The full report goes deeper into the aerodynamics and structural theory, the design decisions, the engineering drawings, and the complete test results.</p></div></div>'
           '<a class="rep-card" href="assets/wind/wind-turbine-report.pdf" target="_blank" rel="noopener"><span class="rep-stack">' + img("wind/report-page.jpg", "", "under", zoom=False) + img("wind/report-cover.jpg", "Title page of the wind turbine project report", "cover", zoom=False) +
           '</span><span class="rep-cap">Open the full report (PDF) <span>&rarr;</span></span></a></div>') +
