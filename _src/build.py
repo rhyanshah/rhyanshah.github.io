@@ -420,44 +420,44 @@ page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
 
 # ---------------------------------------------------------------- TUSD
 body = (d_hero("TUSD Robotics", "Robotics Coach · 2022–2025 · Tustin Unified School District",
-               "Coaching elementary and middle school VEX teams across the district, and helping run their tournaments.",
-               ["VEX Robotics", "About 14 tournaments", "35+ teams per event"], "tusd/02.jpg", BACK_EXP) +
+               "Coaching elementary and middle school VEX teams in design, programming, and competition strategy, and helping run the district’s tournaments.",
+               ["VEX Robotics", "C++ & PID control", "About 14 tournaments", "35+ teams per event"], "tusd/02.jpg", BACK_EXP) +
     d_sec("Overview", d_overview([
-        "I coached elementary and middle school robotics teams at Heideman Elementary, Hicks Canyon Elementary, Utt Middle School, Orchard Hills Middle School, and others across the district. I also helped run the VEX tournaments they competed in."], [
-        ("New Programs", "Some teams were at Title I schools starting robotics for the first time. With them, I focused on basic engineering concepts, a clear design process, and beginner programming."),
-        ("Experienced Teams", "Others were already competing at the World Championship level. With them, the work shifted to refining mechanical designs, debugging code, and preparing for high-level matches.")])) +
+        "For three years, I coached VEX robotics teams across the Tustin Unified School District, including Heideman Elementary, Hicks Canyon Elementary, Utt Middle School, and Orchard Hills Middle School. I worked with students on mechanical design, CAD, and programming, and helped organize and officiate the tournaments they competed in."], [
+        ("New Programs", "At Title I schools launching robotics for the first time, I taught the fundamentals: basic engineering concepts, a clear design process, and beginner programming."),
+        ("Experienced Teams", "With teams already competing at the World Championship level, I focused on refining mechanisms, debugging code, and preparing for high-level matches.")])) +
     d_sec("Technical Mentorship", d_split([
-        ("Building", "I took students from defining a problem through prototyping, building, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as they needed it."),
-        ("Programming", "I coached C++, PID control, and autonomous routines, working with teams to debug their code and refine their control logic until it was reliable enough for matches."),
-        ("Notebooks & Judging", "I taught students to keep an engineering notebook, record why they made each design decision, and present their work in interviews."),
-        ("How I Coached", "I tried not to hand out answers. I helped students break a problem into smaller steps, weigh the tradeoffs, and test their ideas for themselves.")],
+        ("Mechanical Design", "I guided teams through the full build cycle, from defining the problem to prototyping, assembly, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as their designs called for it."),
+        ("Programming & Controls", "I coached teams in C++, PID control, and autonomous routines. We debugged code together and tuned the control logic until the robot performed reliably enough for matches."),
+        ("Documentation & Judging", "I taught students to keep an engineering notebook, record the reasoning behind each design decision, and present their work clearly in judged interviews."),
+        ("Coaching Approach", "I tried not to hand out answers. Instead, I helped students break a problem into smaller steps, weigh the tradeoffs, and test their own ideas.")],
         ["tusd/10.jpg"], "Coaching robotics students")) +
     d_sec("Program & Event Leadership", d_split([
-        ("Running Tournaments", "I helped organize about 14 VEX tournaments with over 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and worked through rule disputes."),
-        ("Teaching", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adjusting them for each grade and experience level.")],
+        ("Running Tournaments", "I helped organize about 14 VEX tournaments with more than 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and resolved rule disputes."),
+        ("Curriculum", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adapting each one to the students’ grade and experience level.")],
         ["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments", flip=True, pair=True)) +
-    d_sec("Media Gallery", d_gallery([["tusd/08.jpg", "tusd/04.jpg"], ["tusd/07.jpg", "tusd/05.jpg", "tusd/11.jpg"], ["tusd/12.jpg", "tusd/09.jpg"]], "TUSD Robotics") +
+    d_sec("Media Gallery", d_gallery([["tusd/08.jpg", "tusd/07.jpg", "tusd/11.jpg"], ["tusd/12.jpg", "tusd/09.jpg"], ["tusd/04.jpg", "tusd/05.jpg"]], "TUSD Robotics") +
         d_pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")), last=True))
 page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
 
 # ---------------------------------------------------------------- TPSF
 body = (d_hero("TPSF Academy", "Lead Robotics Intern · Summers 2021–2024 · Tustin Public Schools Foundation",
-               "Four summers teaching robotics to elementary and middle school students, and coordinating the program.",
+               "Four summers teaching robotics to elementary and middle school students, and helping coordinate about 50 mentors and instructors.",
                ["VEX IQ & VRC", "About 50 mentors", "Three class levels"], "tpsf/15.jpg", BACK_EXP) +
     d_sec("Overview", d_overview([
-        "I spent four summers teaching robotics to elementary and middle school students at TPSF Summer Academy, an enrichment program run by a nonprofit that supports the district’s schools. For many of them, it was their first time doing robotics or engineering. By my last summer, I was helping coordinate the whole robotics program."], [])) +
+        "TPSF Summer Academy is an enrichment program run by the nonprofit that supports Tustin’s public schools. I taught robotics there for four summers, and for many students it was their first experience with engineering. I started out teaching classes, and by my final summer I was helping coordinate the entire robotics program."], [])) +
     d_sec("Program and Instruction", d_split([
-        ("Robotics 1", "The youngest students used VEX IQ to design and build robots that could play a past competition game. We focused on basic mechanical systems, teamwork, and improving the robot as they went."),
-        ("Robotics 1.5", "This class introduced VEX Robotics Competition (VRC) through challenges like cone stacking and robot soccer. Students learned drivetrain control, mechanisms, and match strategy."),
-        ("Robotics 2.0", "Middle schoolers went through the full engineering design cycle to build a competition-ready VRC robot, then put it to the test in a scrimmage before the new season."),
-        ("My Role", "I worked across all three classes over the four summers, adjusting how I taught to each group’s skill level and project.")],
+        ("Robotics 1", "The youngest students designed and built VEX IQ robots to play a past competition game, learning basic mechanical systems, teamwork, and how to improve a design between runs."),
+        ("Robotics 1.5", "This class introduced the larger VEX Robotics Competition (VRC) platform through challenges like cone stacking and robot soccer. Students learned drivetrain control, mechanisms, and match strategy."),
+        ("Robotics 2.0", "Middle schoolers went through the full engineering design cycle to build a competition-ready VRC robot, then tested it in a scrimmage before the new season."),
+        ("My Role", "I taught across all three levels, adapting my instruction to each group’s experience and project.")],
         ["tpsf/13.mp4", "tpsf/14.mp4", "tpsf/12.mp4"], "Robotics classes")) +
     d_sec("Mentor Coordination & Leadership", d_split([
-        ("Lead Mentor", "In my final summer, and part of the one before it, I was the lead robotics student mentor. I helped coordinate the classes and kept about 50 mentors and instructors on the same page."),
-        ("Before Class", "Each morning I led a planning session with the mentors to go over goals, lesson plans, and anything that went wrong the day before. I also helped plan the curriculum for the four-week and two-week programs."),
-        ("During Class", "I floated between classrooms, checking in with instructors, helping with robot builds, troubleshooting code, and tracking down spare parts and tools."),
-        ("Main Contact", "I was the go-to person for administrators, teachers, mentors, and students, and gave tours to guests and district representatives.")],
+        ("Lead Mentor", "I served as lead robotics student mentor in my final summer and part of the one before, coordinating classes and keeping about 50 mentors and instructors aligned."),
+        ("Daily Planning", "Each morning I led a planning session to review goals, lesson plans, and any issues from the day before. I also helped plan the curriculum for the four-week and two-week programs."),
+        ("In the Classroom", "During class I moved between rooms, checking in with instructors, helping with robot builds, troubleshooting code, and tracking down parts and tools."),
+        ("Point of Contact", "I was the main contact for administrators, teachers, mentors, and students, and led tours for guests and district representatives.")],
         ["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy", flip=True)) +
     d_sec("Media Gallery", d_gallery([["tpsf/05.jpg", "tpsf/10.mp4", "tpsf/06.jpg"], ["tpsf/07.jpg", "tpsf/09.jpg"], ["tpsf/08.jpg", "tpsf/11.jpg"]], "TPSF Summer Academy") +
         d_pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")), last=True))
