@@ -725,7 +725,7 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .d-chips li{font-size:.92rem;font-weight:500;color:var(--h-ink);background:var(--sand);padding:8px 14px;border-radius:999px}
 .d-hero .snap{justify-self:center;width:min(100%,440px)}
-.d-hero .snap img{aspect-ratio:4/3}
+.d-hero .snap img{aspect-ratio:var(--a,4/3)}
 
 .d-over{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-bottom:clamp(28px,3.5vw,44px)}
 .d-over p{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.65;margin:0}
@@ -741,7 +741,6 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-blk h3{font-size:clamp(1.3rem,1.8vw,1.5rem);line-height:1.2;margin-bottom:8px}
 .d-blk p{margin:0;font-size:1.04rem}
 .d-media{display:grid;gap:14px}
-.d-media.pair{grid-template-columns:1fr 1fr}
 .d-media img,.d-media video{width:100%;border-radius:18px;box-shadow:var(--lift);display:block}
 
 .d-gallery{columns:3 260px;column-gap:16px}
@@ -787,7 +786,6 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 /* detail pages: media variants */
 .d-over.one{grid-template-columns:minmax(0,1fr)}
 .d-over.one p{max-width:46em}
-.d-media.pair img,.d-media.pair video{aspect-ratio:3/4;object-fit:cover;height:100%}
 .d-media.solo{justify-items:center}
 .d-media.solo img,.d-media.solo video{max-width:340px}
 .d-col figure:last-child video{flex:1 1 auto;min-height:0;height:100%;object-fit:cover}
@@ -836,9 +834,6 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-link span{color:var(--sea);transition:transform .25s}
 .d-link:hover{box-shadow:var(--lift);transform:translateY(-1px)}
 .d-link:hover span{transform:translateX(3px)}
-.d-media.trio{grid-template-columns:1fr 1fr}
-.d-media.trio img,.d-media.trio video{aspect-ratio:1/1;height:auto;object-fit:cover;object-position:50% 20%}
-.d-media.trio>:first-child,.d-media.trio.stack>*{grid-column:1/-1;aspect-ratio:4/3}
 .d-hero.plain .wrap{grid-template-columns:minmax(0,1fr)}
 @media (max-width:720px){.d-hero.plain .wrap{text-align:center}}
 .h-sec.d-end{padding-top:0}
@@ -858,14 +853,20 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .g-row figure{display:block;margin:0 0 10px;break-inside:avoid;border-radius:14px}
 }
 
-/* season photos sized to the text beside them */
-@media (min-width:901px){
+/* photo rows: every photo keeps its own proportions; .fit also matches the text height on desktop */
+.m-rows{display:flex;flex-direction:column;gap:14px}
+.m-row{display:flex;gap:14px}
+.m-row figure{margin:0;min-width:0;aspect-ratio:var(--a)}
+.m-row img,.m-row video{height:100%;object-fit:cover}
+@media (min-width:1180px){
+  .d-split:has(.m-rows:not(.fit)){align-items:center}
   .d-split:has(.fit){align-items:stretch}
-  .d-media.trio.fit{grid-template-rows:minmax(0,1.4fr) minmax(0,1fr)}
-  .d-media.trio.fit>*{aspect-ratio:auto!important;height:100%!important;min-height:0}
-  .d-media.trio.fit>:not(:first-child){object-position:50% 60%}
+  .m-rows.fit{height:0;min-height:100%}
+  .m-rows.fit .m-row{flex:var(--h) 1 0;min-height:0}
+  .m-rows.fit figure{aspect-ratio:auto;height:100%}
 }
 .d-media.duo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:1fr 1fr}
 .d-media.duo>:first-child{grid-row:1/3;aspect-ratio:758/930;height:auto;object-fit:cover}
 .d-media.duo video{height:0;min-height:100%;object-fit:cover;object-position:50% 45%;position:relative}
 .d-media.duo video:nth-child(2){object-position:50% 75%}
+.m-row img[src*="phillips/14"]{object-position:0 50%} /* keep the drawing labels in frame */

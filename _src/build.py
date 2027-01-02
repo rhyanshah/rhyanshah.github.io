@@ -139,29 +139,63 @@ def d_hero(title, sub, lead, chips, photo, back):
             f'<a class="d-back" href="{back[0]}"><span>&larr;</span> {e(back[1])}</a>'
             f'<h1>{e(title)}</h1><p class="d-sub">{e(sub)}</p><p class="d-lead">{e(lead)}</p>'
             f'{f"<ul class=\"d-chips\">{ch}</ul>" if chips else ""}</div>'
-            f'<figure class="snap tilt-r">{img(photo, title, zoom=False, lazy=False)}</figure></div></section>')
+            f'<figure class="snap tilt-r" style="--a:{min(1.7, max(1.25, 1 / ratio(photo))):.3f}">{img(photo, title, zoom=False, lazy=False)}</figure></div></section>')
 
 def d_sec(title, inner, last=False, id_="", cls=""):
     return (f'<div class="wrap h-rule" aria-hidden="true"><span></span></div>'
             f'<section class="h-sec{" h-last" if last else ""}"{f" id=\"{id_}\"" if id_ else ""}><div class="wrap">'
             f'<div class="h-head{cls}"><h2>{e(title)}</h2></div>{inner}</div></section>')
 
-def d_split(items, files, alt, flip=False, pair=False, solo=False):
+def ratio(f):
+    with Image.open(A / (f[:-4] + ".poster.jpg" if f.endswith(".mp4") else f)) as im:
+        return im.height / im.width
+
+def d_rows(rows, alt, fit=True):
+    """Photos in rows at their own proportions. fit: on desktop the block also matches the height of the
+    text beside it, so pick photos whose natural height is already close (within about 10%)."""
+    out = ""
+    for r in rows:
+        r = [r] if isinstance(r, str) else r
+        tot = sum(1 / ratio(f) for f in r)
+        out += f'<div class="m-row" style="--h:{10 / tot:.3f}">' + "".join(
+            f'<figure style="flex:{1 / ratio(f):.4f} 1 0;--a:{1 / ratio(f):.4f}">{media(f, alt)}</figure>' for f in r) + "</div>"
+    return f'<div class="d-media m-rows{" fit" if fit else ""}">{out}</div>'
+
+def d_split(items, rows, alt, flip=False, fit=True, solo=False):
     text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
-    pics = "".join(media(f, alt) for f in files)
-    cls = " pair" if pair else (" solo" if solo else "")
-    return (f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>'
-            f'<div class="d-media{cls}">{pics}</div></div>')
+    pics = f'<div class="d-media solo">{media(rows[0], alt)}</div>' if solo else d_rows(rows, alt, fit)
+    return f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>'
+
+def rows_gallery(files, alt, width=1032, target=300, gap=14):
+    """Justified rows: every photo and video shows whole, and each row fills the width exactly."""
+    import random
+    asp = {f: 1 / ratio(f) for f in files}
+    rng, best = random.Random(7), (1e18, None)
+    for t in range(1500):
+        o = list(files)
+        if t:
+            rng.shuffle(o)
+        cost, cut = [0.0] + [1e18] * len(o), [0] * (len(o) + 1)
+        for b in range(1, len(o) + 1):
+            for a in range(max(0, b - 4), b - 1):
+                h = (width - gap * (b - a - 1)) / sum(asp[f] for f in o[a:b])
+                c = cost[a] + (h - target) ** 2
+                if c < cost[b]:
+                    cost[b], cut[b] = c, a
+        moved = sum(abs(k - files.index(f)) for k, f in enumerate(o)) * 60   # stay close to the original order
+        first = 0 if not o[0].endswith(".mp4") else 4000                     # open on a photo
+        if cost[-1] + moved + first < best[0]:
+            rows, b = [], len(o)
+            while b:
+                rows.insert(0, o[cut[b]:b]); b = cut[b]
+            best = (cost[-1] + moved + first, rows)
+    return '<div class="g-rows">' + "".join('<div class="g-row">' + "".join(
+        f'<figure style="flex:{asp[f]:.4f} 1 0;aspect-ratio:{asp[f]:.4f}">{media(f, alt)}</figure>' for f in r) + "</div>" for r in best[1]) + "</div>"
 
 def d_overview(paras, focus):
     ps = "".join(f"<p>{e(p)}</p>" for p in paras)
     cards = (f'<ul class="d-focus{" two" if len(focus) == 2 else ""}">' + "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in focus) + "</ul>") if focus else ""
     return f'<div class="d-over{" one" if len(paras) == 1 else ""}{" solo" if not focus else ""}">{ps}</div>' + cards
-
-def d_gallery(cols, alt):
-    """cols: list of columns, each a list of files. The last item in each column stretches so the bottoms line up."""
-    return '<div class="d-gallery">' + "".join(
-        '<div class="d-col">' + "".join(f'<figure>{media(f, alt)}</figure>' for f in col) + "</div>" for col in cols) + "</div>"
 
 def d_pager(prev=None, nxt=None):
     def one(x, cls):
@@ -377,18 +411,17 @@ body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025
         ("The CAD", "I built and maintained production CAD in Autodesk Inventor for several products, including the full Megatron assembly: part models, assemblies, and the manufacturing, assembly, and purchasing drawings. Fit issues and test results went back in as revisions, so the CAD matched the real hardware."),
         ("The Seal", "I designed the enclosure architecture, gasket geometry, and fastening features around IP67. The goal was even compression all the way around, since a seal is only as good as its weakest spot. I also worked with silicone directly, making gaskets in-house and testing them in real assemblies."),
         ("The Builds", "I machined test fixtures, retrofitted PCBs to compare spacing and wiring, and assembled units end to end. That led to changes in component spacing, wire routing, and ease of installation. I also made the rendered visuals and installation documents, and built the setups used to test camera accuracy across different units and distances.")],
-        ["phillips/14.jpg"], "Phillips Connect CAD and drawings")) +
+        ["phillips/14.jpg", ["phillips/16.jpg", "phillips/04.jpg"]], "Phillips Connect CAD and drawings")) +
     d_sec("Structural Analysis", d_split([
         ("The Setup", "I used Autodesk NASTRAN to check enclosure stiffness, fastener loading, and deformation in the housings and gasket interfaces, under fastener preload and thermal expansion from −20 °C to 60 °C. Those units live outside on trailers, so the seal has to hold in freezing cold and summer heat."),
         ("What I Looked For", "Stress concentrations around the screws, and spots where the housing deformed enough to compress the gasket unevenly. An uneven gasket is where a leak starts."),
         ("What Changed", "The results drove adjustments to wall thickness, fillet geometry, and the features near the fasteners. I then checked the regions flagged in simulation against physical assemblies and environmental tests, to see if they lined up with the fit and sealing issues we were seeing.")],
-        ["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results", flip=True)) +
+        ["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results", flip=True, fit=False)) +
     d_sec("Environmental Validation", d_split([
         ("The Tests", "I ran 30-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed."),
         ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")],
-        ["phillips/12.jpg", "phillips/18.jpg"], "Validation testing", pair=True)) +
-    d_sec("Media Gallery", d_gallery([
-        ["phillips/19.mp4", "phillips/09.jpg", "phillips/03.jpg"], ["phillips/08.jpg", "phillips/05.jpg", "phillips/16.jpg"], ["phillips/04.jpg", "phillips/11.jpg", "phillips/10.jpg", "phillips/17.jpg"]], "Phillips Connect") +
+        [["phillips/18.jpg", "phillips/19.mp4"]], "Validation testing")) +
+    d_sec("Media Gallery", rows_gallery(["phillips/09.jpg", "phillips/12.jpg", "phillips/03.jpg", "phillips/08.jpg", "phillips/05.jpg", "phillips/11.jpg", "phillips/10.jpg", "phillips/17.jpg"], "Phillips Connect") +
         d_pager(("experience.html", "All experiences", "Experiences"), ("msi.html", "Next experience", "MSI")), last=True))
 page("phillips-connect.html", "Phillips Connect — Rhyan Shah", body, "Experiences",
      "Mechanical engineering internship at Phillips Connect: IP67 enclosures, NASTRAN analysis and leak testing.")
@@ -405,7 +438,7 @@ body = (d_hero("MSI", "Business Innovation Intern · Summer 2024 · Orange, CA",
     d_sec("Sample Sorting Robot", d_split([
         ("The Job", "I programmed a 6-axis robotic arm to pick up material samples from one position and place them into designated bins, replacing manual sample handling."),
         ("The Program", "I defined the work coordinates, set joint paths that kept the arm clear of everything around it, and tuned the motion sequences. Then I tested it over repeated cycles and different sample positions, adjusting the program to improve repeatability and cut out unnecessary motion.")],
-        ["msi/10.jpg", "msi/07.mp4"], "Sample sorting robot", pair=True)) +
+        [["msi/10.jpg", "msi/07.mp4"]], "Sample sorting robot", fit=False)) +
     d_sec("Product Visualizer", d_split([
         ("Voice Search", "At trade shows and in-person demos, sales reps needed to get from a conversation to a product quickly. I built a lightweight program that takes a customer’s spoken request, like a color, finish, or application, and returns a short list of matching stone products instead of sending them through menus."),
         ("QR Codes", "I also explored linking individual products to MSI’s existing web visualizer through QR codes. Scanning a sample would pull that product up in a room scene right away, with no manual search on the website.")],
@@ -414,8 +447,8 @@ body = (d_hero("MSI", "Business Innovation Intern · Summer 2024 · Orange, CA",
         ("The Design", "I laid out a cart for moving stone slabs through showrooms and work areas, then sourced and compared the components it would need."),
         ("The Controls", "I drew the system schematics for motion control and emergency stop, built around stability, predictable motion, and stopping safely in tight spaces. The emergency stop uses six distance sensors, three in front and three in back, wired into the motor drive so that any one of them can stop the cart."),
         ("Where It Landed", "It never became a production prototype, but it gave the project a clear design direction and surfaced the real limits on components, packaging, and safety before fabrication.")],
-        ["msi/08.jpg"], "Slab cart emergency-stop schematic")) +
-    d_sec("Media Gallery", d_gallery([["msi/09.mp4"], ["msi/03.jpg", "msi/11.jpg"], ["msi/12.mp4"]], "MSI") +
+        ["msi/08.jpg"], "Slab cart emergency-stop schematic", fit=False)) +
+    d_sec("Media Gallery", rows_gallery(["msi/03.jpg", "msi/09.mp4", "msi/11.jpg", "msi/12.mp4"], "MSI") +
         d_pager(("phillips-connect.html", "Previous", "Phillips Connect"), ("tusd-robotics.html", "Next experience", "TUSD Robotics")), last=True))
 page("msi.html", "MSI — Rhyan Shah", body, "Experiences",
      "Business innovation internship at MSI: robotic sample sorting, a voice product finder, and a slab delivery cart.")
@@ -432,12 +465,12 @@ body = (d_hero("TUSD Robotics", "Robotics Coach · 2022–2025 · Tustin Unified
         ("Mechanical Design", "I guided teams through the full build cycle, from defining the problem to prototyping, assembly, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as their designs called for it."),
         ("Programming & Controls", "I coached teams in C++, PID control, and autonomous routines. We debugged code together and tuned the control logic until the robot performed reliably enough for matches."),
         ("Documentation & Judging", "I taught students to keep an engineering notebook, record the reasoning behind each design decision, and present their work clearly in judged interviews.")],
-        ["tusd/10.jpg"], "Coaching robotics students")) +
+        ["tusd/10.jpg"], "Coaching robotics students", fit=False)) +
     d_sec("Program & Event Leadership", d_split([
         ("Running Tournaments", "I helped organize about 14 VEX tournaments with more than 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and resolved rule disputes."),
         ("Curriculum", "I wrote and taught lessons on STEM fundamentals, the engineering design process, and teamwork, adapting each one to the students’ grade and experience level.")],
-        ["tusd/06.jpg", "tusd/03.jpg"], "VEX tournaments", flip=True, pair=True)) +
-    d_sec("Media Gallery", d_gallery([["tusd/08.jpg", "tusd/07.jpg", "tusd/11.jpg"], ["tusd/12.jpg", "tusd/09.jpg"], ["tusd/04.jpg", "tusd/05.jpg"]], "TUSD Robotics") +
+        ["tusd/06.jpg"], "VEX tournaments", flip=True)) +
+    d_sec("Media Gallery", rows_gallery(["tusd/08.jpg", "tusd/07.jpg", "tusd/11.jpg", "tusd/12.jpg", "tusd/09.jpg", "tusd/04.jpg", "tusd/05.jpg", "tusd/03.jpg"], "TUSD Robotics") +
         d_pager(("msi.html", "Previous", "MSI"), ("tpsf-academy.html", "Next experience", "TPSF Academy")), last=True))
 page("tusd-robotics.html", "TUSD Robotics — Rhyan Shah", body, "Experiences",
      "Robotics coach for Tustin Unified School District: mentoring VEX teams and running tournaments.")
@@ -453,14 +486,14 @@ body = (d_hero("TPSF Academy", "Lead Robotics Intern · Summers 2021–2024 · T
         ("Robotics 1.5", "This class introduced the larger VEX Robotics Competition (VRC) platform through challenges like cone stacking and robot soccer. Students learned drivetrain control, mechanisms, and match strategy."),
         ("Robotics 2.0", "Middle schoolers went through the full engineering design cycle to build a competition-ready VRC robot, then tested it in a scrimmage before the new season."),
         ("My Role", "I taught across all three levels, adapting my instruction to each group’s experience and project.")],
-        ["tpsf/13.mp4", "tpsf/14.mp4", "tpsf/12.mp4"], "Robotics classes")) +
+        ["tpsf/13.mp4", "tpsf/14.mp4"], "Robotics classes")) +
     d_sec("Mentor Coordination & Leadership", d_split([
         ("Lead Mentor", "I served as lead robotics student mentor in my final summer and part of the one before, coordinating classes and keeping about 50 mentors and instructors aligned."),
         ("Daily Planning", "Each morning I led a planning session to review goals, lesson plans, and any issues from the day before. I also helped plan the curriculum for the four-week and two-week programs."),
         ("In the Classroom", "During class I moved between rooms, checking in with instructors, helping with robot builds, troubleshooting code, and tracking down parts and tools."),
         ("Point of Contact", "I was the main contact for administrators, teachers, mentors, and students, and led tours for guests and district representatives.")],
-        ["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy", flip=True)) +
-    d_sec("Media Gallery", d_gallery([["tpsf/05.jpg", "tpsf/10.mp4", "tpsf/06.jpg"], ["tpsf/07.jpg", "tpsf/09.jpg"], ["tpsf/08.jpg", "tpsf/11.jpg"]], "TPSF Summer Academy") +
+        ["tpsf/03.jpg", "tpsf/04.jpg"], "TPSF Summer Academy", flip=True, fit=False)) +
+    d_sec("Media Gallery", rows_gallery(["tpsf/05.jpg", "tpsf/10.mp4", "tpsf/06.jpg", "tpsf/07.jpg", "tpsf/09.jpg", "tpsf/08.jpg", "tpsf/11.jpg", "tpsf/12.mp4"], "TPSF Summer Academy") +
         d_pager(("tusd-robotics.html", "Previous", "TUSD Robotics"), ("projects.html", "Up next", "Projects")), last=True))
 page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
      "Lead robotics intern at TPSF Summer Academy: teaching robotics and coordinating about 50 mentors.")
@@ -497,13 +530,8 @@ BACK_VEX = ("vex.html", "VEX Robotics")
 def slugify(n):
     return re.sub(r"[^a-z]+", "-", n.lower()).strip("-")
 
-def trio(files, alt):
-    """First photo full width, the rest side by side below it. Two photos are stacked."""
-    cls = " stack" if len(files) == 2 else ""
-    return f'<div class="d-media trio{cls}">' + "".join(media(f, alt) for f in files) + "</div>"
-
-def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, fit=False, lead=False):
-    """fit: photos stretch to the height of the text. lead: one tall photo with two clips stacked beside it."""
+def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, duo=False):
+    """files: photo rows for d_rows. duo: one tall photo with two clips stacked beside it."""
     text = f'<p class="s-meta">{e(meta)}</p><p class="s-intro">{e(intro_)}</p>'
     text += "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items)
     if awards:
@@ -511,48 +539,14 @@ def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, fit
     if gal:
         text += f'<p class="s-more"><a class="d-link" href="{gal}">Photos &amp; videos <span>&rarr;</span></a></p>'
     alt = name + " season"
-    pics = trio(files, alt)
-    if fit:
-        pics = pics.replace("d-media trio", "d-media trio fit", 1)
-    if lead:
-        pics = pics.replace("d-media trio", "d-media duo", 1)
+    pics = ('<div class="d-media duo">' + "".join(media(f, alt) for f in files) + "</div>") if duo else d_rows(files, alt)
     return d_sec(name, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>', id_=slugify(name))
 
-def d_era(title, meta, paras, file, link, seasons, flip=False):
+def d_era(title, meta, paras, rows, link, seasons, flip=False, fit=False):
     ps = "".join(f"<p>{e(p)}</p>" for p in paras)
     pills = "".join(f'<a class="d-link" href="{link}#{slugify(n)}">{e(n)} <span>&rarr;</span></a>' for n in seasons)
     return d_sec(title, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text d-era"><p class="s-meta">{e(meta)}</p>{ps}'
-                 f'<div class="d-links">{pills}</div></div><div class="d-media">{img(file, title)}</div></div>')
-
-def ratio(f):
-    with Image.open(A / (f[:-4] + ".poster.jpg" if f.endswith(".mp4") else f)) as im:
-        return im.height / im.width
-
-def rows_gallery(files, alt, width=1032, target=300, gap=14):
-    """Justified rows: every photo and video shows whole, and each row fills the width exactly."""
-    import random
-    asp = {f: 1 / ratio(f) for f in files}
-    rng, best = random.Random(7), (1e18, None)
-    for t in range(1500):
-        o = list(files)
-        if t:
-            rng.shuffle(o)
-        cost, cut = [0.0] + [1e18] * len(o), [0] * (len(o) + 1)
-        for b in range(1, len(o) + 1):
-            for a in range(max(0, b - 4), b - 1):
-                h = (width - gap * (b - a - 1)) / sum(asp[f] for f in o[a:b])
-                c = cost[a] + (h - target) ** 2
-                if c < cost[b]:
-                    cost[b], cut[b] = c, a
-        moved = sum(abs(k - files.index(f)) for k, f in enumerate(o)) * 60   # stay close to the original order
-        first = 0 if not o[0].endswith(".mp4") else 4000                     # open on a photo
-        if cost[-1] + moved + first < best[0]:
-            rows, b = [], len(o)
-            while b:
-                rows.insert(0, o[cut[b]:b]); b = cut[b]
-            best = (cost[-1] + moved + first, rows)
-    return '<div class="g-rows">' + "".join('<div class="g-row">' + "".join(
-        f'<figure style="flex:{asp[f]:.4f} 1 0;aspect-ratio:{asp[f]:.4f}">{media(f, alt)}</figure>' for f in r) + "</div>" for r in best[1]) + "</div>"
+                 f'<div class="d-links">{pills}</div></div>{d_rows(rows, title, fit)}</div>')
 
 # ---------------------------------------------------------------- VEX overview
 body = (d_hero("VEX Robotics", "Competitive robotics · 2016–2025",
@@ -564,16 +558,16 @@ body = (d_hero("VEX Robotics", "Competitive robotics · 2016–2025",
     d_era("VEX IQ", "2016–2019 · Fourth to sixth grade", [
         "I was introduced to robotics through VEX IQ in elementary school. Early on, the focus was on building simple robots that worked and preparing for local competitions.",
         "Qualifying for the VEX World Championship in my second year shifted my perspective. I went from simply building a robot to thinking critically about design decisions, iteration, and strategy."],
-        "g-iq/15.jpg", "vex-iq.html", ["Crossover", "Ringmaster", "Next Level"]) +
+        ["g-iq/15.jpg"], "vex-iq.html", ["Crossover", "Ringmaster", "Next Level"]) +
     d_era("Middle School", "2019–2021 · Seventh to eighth grade", [
         "The VEX Robotics Competition brought larger, faster, and more mechanically demanding robots, and closer coordination between design, programming, and driving.",
         "I became involved in the full development process: drivetrain design, mechanism iteration, fabrication, and early programming. Testing and match results began to drive our designs, with more attention to reliability, cycle efficiency, and consistency."],
-        "vex/06.jpg", "vex-middle-school.html", ["Tower Takeover", "Change Up"], flip=True) +
+        ["vex/06.jpg"], "vex-middle-school.html", ["Tower Takeover", "Change Up"], flip=True) +
     d_era("High School", "2021–2025 · Ninth to twelfth grade", [
         "By high school, the focus had shifted to developing a full robot over an entire season. I worked across the full design-build-test cycle, including CAD in Fusion 360, fabrication, assembly, and programming in C++.",
         "My programming expanded into custom PID control, real-time odometry, and autonomous routines, while driver feedback, testing data, and match results kept improving the mechanical systems.",
         "In my final two years, I served as team captain, coordinating design reviews and timelines, supporting technical development across our teams, and guiding competition strategy."],
-        "vex/04.jpg", "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"]))
+        ["vex/04.jpg", ["g-hs/10.jpg", "g-su/08.jpg"]], "vex-high-school.html", ["Tipping Point", "Spin Up", "Over Under", "High Stakes"], fit=True))
 body += '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex-iq.html", "Start with", "VEX IQ")) + "</div></section>"
 page("vex.html", "VEX Robotics — Rhyan Shah", body, "Projects",
      "Nine seasons of competitive VEX robotics, from VEX IQ to high school team captain.")
@@ -592,21 +586,21 @@ body = (d_hero("VEX IQ", "2016–2019 · Fourth to sixth grade",
         [("The Game", "Robots moved hexballs across the field, placed them in low and raised goals, and balanced on a bridge at the end of the match."),
          ("The Robot", "A simple clawbot with a four-motor chassis, a claw, and a lift. We ran the same robot the whole season."),
          ("My Role", "Builder and driver. I learned how the parts go together and what it takes to pilot a robot in competition.")], None,
-        ["vex-iq/05.jpg", "vex-iq/07.jpg", "g-iq/07.jpg"], "gallery-vex-iq.html") +
+        ["vex-iq/05.jpg", ["vex-iq/07.jpg", "g-iq/07.jpg"]], "gallery-vex-iq.html") +
     d_season("Ringmaster", "2017–2018 · Second season",
         "The year we qualified for Worlds. Seeing teams from all over the world solve the same problem was eye-opening, and it fueled my passion for engineering even more.",
         [("The Game", "Robots scored colored rings on the floor and on posts."),
          ("The Robot", "An intake robot, the go-to design that season. It collected rings onto a stick, then reversed to place them on the posts."),
          ("My Role", "Builder and programmer. It was our first year programming, starting with VEX block code, and our first year iterating on a robot: finding what limited it, then designing around that."),],
         ["Excellence Award, TUSD Regionals", "Build Award, State Championship"],
-        ["vex-iq/11.jpg", "vex-iq/12.jpg", "vex-iq/13.jpg"], "gallery-vex-iq.html", flip=True) +
+        ["vex-iq/12.jpg", ["vex-iq/11.jpg", "vex-iq/13.jpg"]], "gallery-vex-iq.html", flip=True) +
     d_season("Next Level", "2018–2019 · Private team",
         "Our school didn’t offer VEX IQ in sixth grade, so we formed our own private team. We had too much love for the game to stop.",
         [("The Game", "Robots moved hubs into building zones, stacked them, and hung from a bar at the end of the match."),
          ("The Robot", "It pushed four hubs at a time with a fifth in its two-bar lift, stacked them efficiently, and then hung from the bar."),
          ("My Role", "Primary builder and programmer. I spent much of the season iterating on the build, and we set up multiple programs to run in sequence for autonomous skills.")],
         ["2x Excellence Award, Regionals", "Tournament Champions, Regionals", "Robot Skills Champions, State Championship"],
-        ["vex-iq/10.jpg", "vex-iq/08.jpg", "vex-iq/09.jpg"], "gallery-vex-iq.html") +
+        ["vex-iq/10.jpg", "vex-iq/08.jpg"], "gallery-vex-iq.html") +
     d_end(("vex.html", "Overview", "VEX Robotics"), ("vex-middle-school.html", "Next era", "Middle School")))
 page("vex-iq.html", "VEX IQ — Rhyan Shah", body, "Projects", "Three seasons of VEX IQ robotics: Crossover, Ringmaster and Next Level.")
 
@@ -622,12 +616,12 @@ body = (d_hero("Middle School", "2019–2021 · Seventh to eighth grade",
          ("The Robot", "A tray bot. It took in cubes, then tilted its tray vertical to set down the stack. A two-bar lift arm scored in the towers."),
          ("My Role", "Mainly building and strategy. I used the year to learn from the people around me: how to design, how to build, and how to play a 2v2 game.")],
         ["Tournament Champions, TUSD Regionals", "Tournament Finalists, San Diego Regionals", "Think Award, San Diego Regionals", "Amaze Award, Damien Regionals"],
-        ["vex-ms/05.jpg", "vex-ms/07.jpg", "g-ms/14.jpg"], "gallery-middle-school.html", fit=True) +
+        ["vex-ms/05.jpg", ["vex-ms/07.jpg", "g-ms/14.jpg"]], "gallery-middle-school.html") +
     d_season("Change Up", "2020–2021 · Eighth grade",
         "We didn’t compete this year because of COVID, but we kept designing and developing our own robots.",
         [("The Game", "Robots scored balls into nine goals and connected rows of them."),
          ("My Role", "Mostly CAD. Only a few of us could be there in person to build, so CAD was how the team kept communicating and designing together.")], None,
-        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, flip=True, lead=True) +
+        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, flip=True, duo=True) +
     d_end(("vex-iq.html", "Previous era", "VEX IQ"), ("vex-high-school.html", "Next era", "High School")))
 page("vex-middle-school.html", "Middle School Robotics — Rhyan Shah", body, "Projects", "Middle school VEX Robotics Competition seasons: Tower Takeover and Change Up.")
 
@@ -653,21 +647,21 @@ body = (d_hero("High School", "2021–2025 · Ninth to twelfth grade",
          ("The Robot", "We started with a standard flywheel, then experimented with punchers and other ideas throughout the season."),
          ("My Role", "I took on more of the programming, learning PROS and tuning PID. I also tested new shooter designs, including flywheels and catapults.")],
         ["Create Award, World Championship", "2x Tournament Champions, Regionals"],
-        ["vex-hs/08.jpg", "vex-hs/09.jpg", "vex-hs/10.mp4"], "gallery-spin-up.html", flip=True) +
+        ["vex-hs/08.jpg", ["vex-hs/09.jpg", "vex-hs/10.mp4"]], "gallery-spin-up.html", flip=True) +
     d_season("Over Under", "2023–2024 · Eleventh grade",
         "My first year as captain.",
         [("The Game", "Robots scored triballs in goals and offensive zones, then elevated at the end of the match."),
          ("The Robot", "Built around match loading, it was one of the top-performing robots in California. We kept iterating on it throughout the season."),
          ("My Role", "As captain, I helped lead six teams through design reviews, competition strategy, and mentorship. On our own robot, I designed mechanisms in Fusion 360, helped build and rebuild them, and programmed six autonomous routes with PID control.")],
         ["Amaze Award, State Championship", "2x Design Award, Regionals"],
-        ["vex-hs/03.jpg", "vex-hs/04.jpg", "vex-hs/05.jpg"], "gallery-over-under.html") +
+        ["vex-hs/03.jpg", ["vex-hs/04.jpg", "vex-hs/05.jpg"]], "gallery-over-under.html") +
     d_season("High Stakes", "2024–2025 · Twelfth grade",
         "My last year in VEX, so I focused on mentoring newer members and setting the program up for future years.",
         [("The Game", "Robots scored rings on stakes, placed mobile goals, and climbed a ladder at the end of the match."),
          ("The Robot", "Designed for speed and accuracy, it scored rings on high stakes and mobile goals, with strong goal possession."),
          ("My Role", "As captain, I helped lead 48 members across six teams. On our robot, we developed more than six autonomous routes in PROS, with control loops on the two-bar lifts and chassis, and PID tuned to under a degree of error.")],
         ["Excellence Award, Regionals", "Judges Award, Regionals", "Innovate Award, Regionals"],
-        ["vex-hs/11.jpg", "vex-hs/12.jpg", "vex-hs/13.jpg"], "gallery-high-stakes.html", flip=True) +
+        ["vex-hs/11.jpg", ["vex-hs/12.jpg", "vex-hs/13.jpg"], "g-hs/17.jpg"], "gallery-high-stakes.html", flip=True) +
     d_end(("vex-middle-school.html", "Previous era", "Middle School"), ("projects.html", "Up next", "All projects")))
 page("vex-high-school.html", "High School Robotics — Rhyan Shah", body, "Projects", "High school VEX seasons: Tipping Point, Spin Up, Over Under and High Stakes.")
 
@@ -694,7 +688,7 @@ GALS = [
     ("gallery-vex-iq.html", "VEX IQ", "Robots, matches, and team moments from all three VEX IQ seasons.", ("vex-iq.html", "VEX IQ"), [
         ("Crossover", "2016–2017 · Fourth grade", ["vex-iq/06.jpg"] + g_range("g-iq", 5, 12)),
         ("Ringmaster", "2017–2018 · Fifth grade", g_range("g-iq", 13, 20)),
-        ("Next Level", "2018–2019 · Sixth grade", g_range("g-iq", 21, 28))]),
+        ("Next Level", "2018–2019 · Sixth grade", g_range("g-iq", 21, 28) + ["vex-iq/09.jpg"])]),
     ("gallery-middle-school.html", "Middle School", "Robots, matches, and team moments from seventh grade.", ("vex-middle-school.html", "Middle School"), [
         ("Tower Takeover", "2019–2020 · Seventh grade", g_range("g-ms", 7, 14) + ["vex-ms/06.jpg"])]),
     ("gallery-tipping-point.html", "Tipping Point", "Robots and team moments from ninth grade.", ("vex-high-school.html#tipping-point", "High School"), robot_team("g-tp")),
