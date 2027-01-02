@@ -844,3 +844,18 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .d-hero.plain .wrap{grid-template-columns:minmax(0,1fr)}
 @media (max-width:720px){.d-hero.plain .wrap{text-align:center}}
 .h-sec.d-end{padding-top:0}
+
+/* ---------- galleries: justified rows, nothing cropped ---------- */
+.g-rows{display:flex;flex-direction:column;gap:14px}
+.g-row{display:flex;gap:14px}
+.g-row figure{margin:0;min-width:0;border-radius:16px;overflow:hidden;box-shadow:var(--lift);background:var(--card)}
+.g-row img,.g-row video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.g-row img{cursor:zoom-in}
+.g-row figure:hover img{transform:scale(1.03)}
+.g-meta{margin:calc(-1 * clamp(18px,2.4vw,32px)) 0 clamp(22px,2.6vw,32px)}
+@media (max-width:720px){
+  .d-hero.plain .d-links{justify-content:center}
+  .g-rows{display:block;columns:2;column-gap:10px}
+  .g-row{display:contents}
+  .g-row figure{display:block;margin:0 0 10px;break-inside:avoid;border-radius:14px}
+}

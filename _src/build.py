@@ -523,17 +523,31 @@ def ratio(f):
     with Image.open(A / (f[:-4] + ".poster.jpg" if f.endswith(".mp4") else f)) as im:
         return im.height / im.width
 
-def auto_cols(files, n=3):
-    """Spread files over n columns of near-equal height, keeping the original order inside each column."""
-    cols, h = [[] for _ in range(n)], [0.0] * n
-    for f in sorted(files, key=ratio, reverse=True):
-        k = h.index(min(h)); cols[k].append(f); h[k] += ratio(f) + .04
-    for c in cols:
-        c.sort(key=files.index)
-        pics = [f for f in c if not f.endswith(".mp4")]
-        if pics:   # the last item stretches, so end each column on a photo
-            c.append(c.pop(c.index(pics[-1])))
-    return cols
+def rows_gallery(files, alt, width=1032, target=300, gap=14):
+    """Justified rows: every photo and video shows whole, and each row fills the width exactly."""
+    import random
+    asp = {f: 1 / ratio(f) for f in files}
+    rng, best = random.Random(7), (1e18, None)
+    for t in range(1500):
+        o = list(files)
+        if t:
+            rng.shuffle(o)
+        cost, cut = [0.0] + [1e18] * len(o), [0] * (len(o) + 1)
+        for b in range(1, len(o) + 1):
+            for a in range(max(0, b - 4), b - 1):
+                h = (width - gap * (b - a - 1)) / sum(asp[f] for f in o[a:b])
+                c = cost[a] + (h - target) ** 2
+                if c < cost[b]:
+                    cost[b], cut[b] = c, a
+        moved = sum(abs(k - files.index(f)) for k, f in enumerate(o)) * 60   # stay close to the original order
+        first = 0 if not o[0].endswith(".mp4") else 4000                     # open on a photo
+        if cost[-1] + moved + first < best[0]:
+            rows, b = [], len(o)
+            while b:
+                rows.insert(0, o[cut[b]:b]); b = cut[b]
+            best = (cost[-1] + moved + first, rows)
+    return '<div class="g-rows">' + "".join('<div class="g-row">' + "".join(
+        f'<figure style="flex:{asp[f]:.4f} 1 0;aspect-ratio:{asp[f]:.4f}">{media(f, alt)}</figure>' for f in r) + "</div>" for r in best[1]) + "</div>"
 
 # ---------------------------------------------------------------- VEX overview
 body = (d_hero("VEX Robotics", "Competitive robotics · 2016–2025",
@@ -664,24 +678,33 @@ def amap_files(slug):
         seen.add(it["src"]); out.append(it["f"])
     return out
 
+def g_range(slug, a, b):
+    return [next(f for f in (f"{slug}/{n:02d}.jpg", f"{slug}/{n:02d}.mp4") if (A / f).exists()) for n in range(a, b + 1)]
+
+def robot_team(slug):
+    return [("The Robot", "", g_range(slug, 3, 10)), ("The Team", "", g_range(slug, 11, 18))]
+
+# Sections follow the original Canva galleries: VEX IQ by season, each high school year by robot and team.
 GALS = [
-    ("gallery-vex-iq.html", "g-iq", "VEX IQ", "Robots, matches, and team moments from all three VEX IQ seasons.", ("vex-iq.html", "VEX IQ")),
-    ("gallery-middle-school.html", "g-ms", "Middle School", "Robots, matches, and team moments from seventh grade.", ("vex-middle-school.html", "Middle School")),
-    ("gallery-tipping-point.html", "g-tp", "Tipping Point", "Robots and team moments from ninth grade.", ("vex-high-school.html#tipping-point", "High School")),
-    ("gallery-spin-up.html", "g-su", "Spin Up", "Robots and team moments from tenth grade.", ("vex-high-school.html#spin-up", "High School")),
-    ("gallery-over-under.html", "g-ou", "Over Under", "Robots and team moments from eleventh grade.", ("vex-high-school.html#over-under", "High School")),
-    ("gallery-high-stakes.html", "g-hs", "High Stakes", "Robots and team moments from twelfth grade.", ("vex-high-school.html#high-stakes", "High School")),
+    ("gallery-vex-iq.html", "VEX IQ", "Robots, matches, and team moments from all three VEX IQ seasons.", ("vex-iq.html", "VEX IQ"), [
+        ("Crossover", "2016–2017 · Fourth grade", ["vex-iq/06.jpg"] + g_range("g-iq", 5, 12)),
+        ("Ringmaster", "2017–2018 · Fifth grade", g_range("g-iq", 13, 20)),
+        ("Next Level", "2018–2019 · Sixth grade", g_range("g-iq", 21, 28))]),
+    ("gallery-middle-school.html", "Middle School", "Robots, matches, and team moments from seventh grade.", ("vex-middle-school.html", "Middle School"), [
+        ("Tower Takeover", "2019–2020 · Seventh grade", g_range("g-ms", 7, 14))]),
+    ("gallery-tipping-point.html", "Tipping Point", "Robots and team moments from ninth grade.", ("vex-high-school.html#tipping-point", "High School"), robot_team("g-tp")),
+    ("gallery-spin-up.html", "Spin Up", "Robots and team moments from tenth grade.", ("vex-high-school.html#spin-up", "High School"), robot_team("g-su")),
+    ("gallery-over-under.html", "Over Under", "Robots and team moments from eleventh grade.", ("vex-high-school.html#over-under", "High School"), robot_team("g-ou")),
+    ("gallery-high-stakes.html", "High Stakes", "Robots and team moments from twelfth grade.", ("vex-high-school.html#high-stakes", "High School"), robot_team("g-hs")),
 ]
-for fname, slug, name, sub, back in GALS:
-    files = [f for f in amap_files(slug) if (A / f).exists()]
-    if slug == "g-hs":   # the two night shots go last
-        files.sort(key=lambda f: f in ("g-hs/07.mp4", "g-hs/08.jpg"))
-    if slug == "g-iq":
-        files.insert(0, "vex-iq/06.jpg")
+for fname, name, sub, back, secs in GALS:
+    jump = ('<div class="d-links">' + "".join(f'<a class="d-link" href="#{slugify(t)}">{e(t)} <span>&darr;</span></a>' for t, _, _ in secs) + "</div>") if len(secs) > 1 else ""
     body = (f'<section class="d-hero plain"><div class="wrap"><div><a class="d-back" href="{back[0]}"><span>&larr;</span> {e(back[1])}</a>'
-            f'<h1>{e(name)}</h1><p class="d-lead">{e(sub)}</p></div></div></section>{RULE}'
-            f'<section class="h-sec h-last"><div class="wrap">{d_gallery(auto_cols(files), name)}'
-            + d_pager((back[0], "Back to", back[1]), ("vex.html", "Overview", "VEX Robotics")) + "</div></section>")
+            f'<h1>{e(name)}</h1><p class="d-lead">{e(sub)}</p>{jump}</div></div></section>')
+    for t, meta, files in secs:
+        m_ = f'<p class="s-meta g-meta">{e(meta)}</p>' if meta else ""
+        body += d_sec(t, m_ + rows_gallery(files, f"{name}: {t}" if t != name else name), id_=slugify(t))
+    body += d_end((back[0], "Back to", back[1]), ("vex.html", "Overview", "VEX Robotics"))
     page(fname, f"{name} Gallery — Rhyan Shah", body, "Projects", f"{name} VEX robotics photos and videos.")
 
 # ---------------------------------------------------------------- BFR
