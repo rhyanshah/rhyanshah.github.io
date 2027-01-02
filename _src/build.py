@@ -730,6 +730,15 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "blinkr/remote-exploded.webp": "Exploded view of the remote",
+    "blinkr/helmet-real.jpg": "The finished helmet with its LED strip",
+    "blinkr/02.jpg": "Rendering of the turn signal and rear light",
+    "blinkr/breadboard.jpg": "Testing the buttons on a breadboard",
+    "blinkr/bench-test.jpg": "Controlling the helmet’s LEDs from the breadboard",
+    "blinkr/base-fit.jpg": "Fitting the electronics, with V1 to V3 behind",
+    "blinkr/lid-switch.jpg": "A switch mounted under the lid",
+    "blinkr/schematic-remote.jpg": "Remote schematic, drawn in KiCad",
+    "blinkr/schematic-helmet.jpg": "Helmet schematic, drawn in KiCad",
     "g-bfr/demo-turn.jpg": "The 2026 car on the road",
     "g-bfr/car-sunset.jpg": "The 2026 car outside the shop",
     "g-bfr/b25-skyline.jpg": "Testing across from San Francisco",
@@ -956,6 +965,7 @@ body = ('<section class="d-hero plain"><div class="wrap"><div><a class="d-back" 
 page("gallery-bfr.html", "BFR Gallery — Rhyan Shah", body, "Projects", "Photos and videos of the Berkeley Formula Racing car on track, in the shop, and on the dyno.")
 
 # ---------------------------------------------------------------- Blinkr
+REPORT = '<div class="d-links"><a class="d-link" href="assets/blinkr/blinkr-report.pdf" target="_blank" rel="noopener">Read the report (PDF) <span>&rarr;</span></a></div>'
 body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
                "A smart helmet and handlebar remote that let riders signal turns and hear when something is close behind them.",
                ["ESP32", "MicroPython", "ESP-NOW wireless", "3D printing", "KiCad"], "blinkr/01.jpg", BACK_PROJ) +
@@ -969,17 +979,29 @@ body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
         ("How It Works", "Press a side to start that turn signal, press it again to cancel, or press the other side to switch. Both hands stay on the handlebars the whole time."),
         ("The Enclosure", "The housing is a two-part 3D print. The base holds the ESP32 microcontroller and a 3.7 V battery, and the lid holds the two switches under larger white caps that are easier to hit while riding. Velcro attaches it to the handlebar, so it can move between vehicles."),
         ("The Wireless Link", "The ESP32 reads the buttons and sends the signal state to the helmet about ten times per second over ESP-NOW, a direct link between the two boards that doesn’t need a Wi-Fi network or a phone.")],
-        ["blinkr/03.jpg"], "Exploded CAD view of the Blinkr remote")) +
+        ["blinkr/remote-exploded.webp"], "Exploded view of the Blinkr remote", fit=False)) +
     d_sec("The Helmet", d_split([
         ("Signaling to Traffic", "A strip of 39 individually controlled LEDs wraps around the helmet so the signal can be seen from multiple directions. Each side flashes amber for a turn, and the five LEDs at the back stay red."),
         ("Warning the Rider", "A rear-facing ultrasonic sensor measures distance ten times per second. When something gets too close behind the rider, a buzzer sounds.")],
-        ["blinkr/02.jpg"], "Blinkr helmet with turn signal and rear light on", flip=True)) +
+        ["blinkr/helmet-real.jpg", "blinkr/02.jpg"], "Blinkr helmet", flip=True, fit=False)) +
+    d_sec("Building It", d_split([
+        ("Starting on a Breadboard", "We wired two buttons to an ESP32 first and wrote the code to turn each signal on, cancel it, and switch sides."),
+        ("Adding the Helmet", "Next we connected the LED strip and tested the lights on the helmet while the controls were still on the breadboard."),
+        ("Fitting the Remote", "The ESP32, battery, and two switches all had to fit in a housing small enough for a handlebar. We printed several versions and numbered them as we went."),
+        ("Mounting the Switches", "Each switch sits under the lid and pokes up through a small hole, where a larger printed cap presses on it.")],
+        [["blinkr/breadboard.jpg", "blinkr/bench-test.jpg"], ["blinkr/base-fit.jpg", "blinkr/lid-switch.jpg"]], "Building Blinkr", fit=False)) +
     d_sec("The Electronics", d_split([
+        ("Remote", "The remote runs on an Adafruit ESP32-S3 Feather and a 3.7 V battery. Each button connects an input pin to ground and uses the ESP32’s built-in pull-up resistor, so the pin reads high until the button is pressed."),
+        ("Wireless Messages", "The remote’s code turns those presses into a left, right, or off message and sends it to the helmet.")],
+        ["blinkr/schematic-remote.jpg"], "Blinkr remote schematic", fit=False) +
+      d_split([
         ("Power", "A 9 V battery feeds a step-down converter that supplies 5 V to the helmet’s ESP32, LED strip, and buzzer."),
-        ("Control", "A second ESP32 receives the remote’s commands, drives the LEDs, and reads the distance sensor. The buzzer is switched through a logic-level MOSFET."),
+        ("Control", "A second ESP32-S3 receives the remote’s messages, drives a WS2812B LED strip, and reads an RCWL-1601 ultrasonic sensor. The 1,500 Hz buzzer is switched through a logic-level MOSFET."),
         ("Code", "Both boards run MicroPython. The helmet handles wireless messages, blinking, and distance readings in one loop, so a sensor reading doesn’t have to wait for a blink to finish.")],
-        ["blinkr/04.jpg"], "Blinkr helmet schematic", fit=False)) +
+        ["blinkr/schematic-helmet.jpg"], "Blinkr helmet schematic", flip=True, fit=False)) +
+    d_sec("Project Report", '<div class="d-over one solo"><p>The full report covers the problem, the design approach, and how each part works, along with the MicroPython code for both boards.</p></div>' + REPORT) +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("vex.html", "Previous project", "VEX Robotics"), ("projects.html", "All projects", "Projects")) + "</div></section>")
+body = body.replace('</div><figure class="snap tilt-r"', REPORT + '</div><figure class="snap tilt-r"', 1)
 page("blinkr.html", "Blinkr — Rhyan Shah", body, "Projects",
      "Blinkr: a smart helmet and handlebar remote with turn signals and rear proximity alerts for scooter, bike, and skateboard riders.")
 
