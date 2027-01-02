@@ -730,6 +730,7 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "wind/team.jpg": "With the finished turbine on test day, May 7, 2026",
     "wind/rotor.jpg": "The printed rotor on the generator",
     "wind/rotor-cad.jpg": "Rotor model in SolidWorks",
     "wind/tower-cad.jpg": "Full turbine model",
@@ -1097,6 +1098,9 @@ body = (d_hero("Wind Turbine", "ENGIN 26 team project · Spring 2026 · UC Berke
         ("Smoother Blades", "The printed layers leave small ridges that disturb the air. Sanding or a thin epoxy coat would help the blades spin faster."),
         ("Automatic Load Control", "We found the peak by turning a knob. A small controller could adjust the load on its own as the wind changes."),
         ("A Lighter Tower", "The safety factor shows there is material to spare. A printed lattice could cut weight while keeping the stiffness.")], [])) +
+    d_sec("The Team", d_strip([
+        ("Group 8", "I worked on this with Samuel Pasternak, Joseph Li, Aiden Reyes, and Alan Wang."),
+        ("The Class", "We built it for ENGIN 26 at UC Berkeley, taught by Professor Ken Youssefi.")], ["wind/team.jpg"])) +
     d_sec("Project Report", '<div class="d-split rep"><div class="d-text"><div class="d-blk"><h3>What’s Inside</h3><p>The full report goes deeper into the aerodynamics and structural theory, the design decisions, the engineering drawings, and the complete test results.</p></div></div>'
           '<a class="rep-card" href="assets/wind/wind-turbine-report.pdf" target="_blank" rel="noopener"><span class="rep-stack">' + img("wind/report-page.jpg", "", "under", zoom=False) + img("wind/report-cover.jpg", "Title page of the wind turbine project report", "cover", zoom=False) +
           '</span><span class="rep-cap">Open the full report (PDF) <span>&rarr;</span></span></a></div>') +
