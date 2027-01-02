@@ -1004,7 +1004,9 @@ body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
         ("Control", "A second ESP32-S3 receives the remote’s messages, drives a WS2812B LED strip, and reads an RCWL-1601 ultrasonic sensor. The 1,500 Hz buzzer is switched through a logic-level MOSFET."),
         ("Code", "Both boards run MicroPython. The helmet handles wireless messages, blinking, and distance readings in one loop, so a sensor reading doesn’t have to wait for a blink to finish.")],
         ["blinkr/schematic-helmet.jpg"], "Blinkr helmet schematic", flip=True, fit=False)) +
-    d_sec("Project Report", '<div class="d-over one solo"><p>The full report covers the problem, the design approach, and how each part works, along with the MicroPython code for both boards.</p></div>' + REPORT) +
+    d_sec("Project Report", '<div class="d-split rep"><div class="d-text"><div class="d-blk"><h3>What’s Inside</h3><p>The full report covers the problem, the design approach, and how each part works, along with the MicroPython code for both boards.</p></div></div>'
+          '<a class="rep-card" href="assets/blinkr/blinkr-report.pdf" target="_blank" rel="noopener"><span class="rep-stack">' + img("blinkr/report-page.jpg", "", "under", zoom=False) + img("blinkr/report-cover.jpg", "Title page of the Blinkr project report", "cover", zoom=False) +
+          '</span><span class="rep-cap">Open the full report (PDF) <span>&rarr;</span></span></a></div>') +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("vex.html", "Previous project", "VEX Robotics"), ("projects.html", "All projects", "Projects")) + "</div></section>")
 body = body.replace('</div><figure class="snap tilt-r"', REPORT + '</div><figure class="snap tilt-r"', 1)
 page("blinkr.html", "Blinkr — Rhyan Shah", body, "Projects",
