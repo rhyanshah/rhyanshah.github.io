@@ -131,7 +131,7 @@ def overview(role, paras):
 HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html",
          "vex.html", "vex-iq.html", "vex-middle-school.html", "vex-high-school.html", "gallery-vex-iq.html", "gallery-middle-school.html",
          "gallery-tipping-point.html", "gallery-spin-up.html", "gallery-over-under.html", "gallery-high-stakes.html",
-         "bfr.html", "blinkr.html"}
+         "bfr.html", "gallery-bfr.html", "blinkr.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -554,7 +554,7 @@ def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, duo
     if awards:
         text += '<div class="d-blk"><h3>Awards</h3><ul class="s-awards">' + "".join(f"<li>{e(a)}</li>" for a in awards) + "</ul></div>"
     if gal:
-        text += f'<p class="s-more"><a class="d-link" href="{gal}">Photos &amp; videos <span>&rarr;</span></a></p>'
+        text += f'<p class="s-more"><a class="d-link" href="{gal}">Photo gallery <span>&rarr;</span></a></p>'
     alt = name + " season"
     pics = ('<div class="d-media duo">' + "".join(media(f, alt) for f in files) + "</div>") if duo else d_rows(files, alt)
     return d_sec(name, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>', id_=slugify(name))
@@ -730,6 +730,7 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "bfr/02.jpg": "The car on track",
     "bfr/shift-torque.jpg": "Measuring shift torque by hand",
     "bfr/shield-engine.jpg": "Shield concept over the air tank",
     "bfr/shield-proto.jpg": "Early prototype for checking fit",
@@ -893,6 +894,8 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Current Concept", "The plan is a curved sheet of 1 mm 6061 aluminum that follows the shape of the tank. It would mount to three tabs on the chassis tubes, with holes along the edge for captive nuts."),
         ("Checking the Fit", "Before cutting any aluminum, we made an early prototype to check the shape and how it lines up for mounting.")],
         ["bfr/shield-engine.jpg", ["bfr/shield-proto.jpg", "bfr/shield-mount.jpg"]], "Shifting shield concept", flip=True, fit=False), cls=" sub") +
+    d_sec("Media Gallery", '<div class="d-strip first">' + d_rows([["bfr/02.jpg", "bfr/shift-rear.jpg", "projects/10.jpg"]], "Berkeley Formula Racing", False) +
+          '<div class="d-links"><a class="d-link" href="gallery-bfr.html">See the full gallery <span>&rarr;</span></a></div></div>', cls=" sub") +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
 # The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
 bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
@@ -925,8 +928,24 @@ bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – 
     section(st("What I’d Do Differently") + '<div class="overview">' + para("[FILL IN: If you started these parts over tomorrow, what would you change first? What did this car teach you that a class couldn’t? Two or three honest sentences are enough.]") + "</div>"))
 if SHOW_DRAFTS:
     body += bfr_drafts
+GAL_LINK = '<div class="d-links"><a class="d-link" href="gallery-bfr.html">Photo gallery <span>&rarr;</span></a></div>'
+body = body.replace('</div><figure class="snap tilt-r"', GAL_LINK + '</div><figure class="snap tilt-r"', 1)
 page("bfr.html", "Berkeley Formula Racing — Rhyan Shah", body, "Projects",
      "Mechanical design for Berkeley Formula Racing: dashboard, driver impact protection, electronics enclosures, and shifting system work.")
+
+# BFR gallery. To add media, put .jpg or .mp4 files (each .mp4 with a .poster.jpg) in assets/g-bfr/car or assets/g-bfr/shop and rebuild.
+def dropped(folder):
+    d = A / "g-bfr" / folder
+    return [f"g-bfr/{folder}/{f.name}" for f in sorted(d.glob("*")) if f.suffix in (".jpg", ".mp4") and not f.name.endswith(".poster.jpg")] if d.exists() else []
+
+secs = [("The Car", ["bfr/02.jpg", "projects/10.jpg", "bfr/dash-car.jpg"] + dropped("car")),
+        ("In the Shop", ["bfr/dash-fit.jpg", "bfr/shift-rear.jpg", "bfr/shift-tank.jpg", "bfr/12.jpg", "bfr/07.jpg", "bfr/pdm-prints.jpg", "bfr/pdm-board.jpg", "bfr/shift-torque.jpg"] + dropped("shop"))]
+body = ('<section class="d-hero plain"><div class="wrap"><div><a class="d-back" href="bfr.html"><span>&larr;</span> Berkeley Formula Racing</a>'
+        '<h1>BFR Gallery</h1><p class="d-lead">Photos of the car, on track and in the shop.</p><div class="d-links">' +
+        "".join(f'<a class="d-link" href="#{slugify(t)}">{e(t)} <span>&darr;</span></a>' for t, _ in secs) + "</div></div></div></section>" +
+        "".join(d_sec(t, rows_gallery(files, f"Berkeley Formula Racing: {t}"), id_=slugify(t)) for t, files in secs) +
+        d_end(("bfr.html", "Back to", "Berkeley Formula Racing"), ("projects.html", "All projects", "Projects")))
+page("gallery-bfr.html", "BFR Gallery — Rhyan Shah", body, "Projects", "Photos of the Berkeley Formula Racing car, on track and in the shop.")
 
 # ---------------------------------------------------------------- Blinkr
 body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
