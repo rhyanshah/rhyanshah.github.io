@@ -382,7 +382,7 @@ body = (d_hero("Phillips Connect", "Mechanical Engineering Intern · Summer 2025
         ("What Changed", "The results drove adjustments to wall thickness, fillet geometry, and the features near the fasteners. I then checked the regions flagged in simulation against physical assemblies and environmental tests, to see if they lined up with the fit and sealing issues we were seeing.")],
         ["phillips/06.jpg", "phillips/07.jpg"], "NASTRAN simulation results", flip=True)) +
     d_sec("Environmental Validation", d_split([
-        ("The Tests", "I ran 2-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed."),
+        ("The Tests", "I ran 30-minute water-dunk tests and vacuum tests on the Megatron, SolarNet, Cyclops, and door sensor to check IP67 sealing under both immersion and a pressure difference. Pressure-decay data and visual inspection caught microleaks that the dunk tests missed."),
         ("The Fixes", "I matched each leak against the enclosure geometry, fastener placement, and deformation from the NASTRAN results. Assemblies were then reworked and retested to prove out changes to the gasket geometry, housing stiffness, and interface features, until sealing stayed consistent across temperature cycling and assembly variation.")],
         ["phillips/12.jpg", "phillips/18.jpg"], "Validation testing", pair=True)) +
     d_sec("Media Gallery", d_gallery([
