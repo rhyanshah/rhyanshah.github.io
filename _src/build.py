@@ -500,8 +500,9 @@ page("tpsf-academy.html", "TPSF Academy — Rhyan Shah", body, "Experiences",
 
 # ================================================================ PROJECTS
 TILES = [
-    ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ in elementary school to leading my high school program.", "projects/04.jpg", "vex.html"),
+    # every card is the same size; listed in order of importance
     ("BFR Electromechanical", "Formula SAE · 2025–present", "Dashboard, driver impact defense system and sealed electronics enclosures for our combustion race car.", "projects/11.jpg", "bfr.html"),
+    ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ in elementary school to leading my high school program.", "projects/04.jpg", "vex.html"),
     ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", None),
     ("WatchH2O", "Founder · 2024–2025", "A clip-on sink device that gives real-time water-use feedback, with ESP32 firmware written in C++.", "projects/07.jpg", None),
     ("BFR Engine Projects", "Formula SAE", "Shifting system work for our race car.", "projects/05.png", None),
