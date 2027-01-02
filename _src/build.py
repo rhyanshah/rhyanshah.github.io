@@ -429,8 +429,7 @@ body = (d_hero("TUSD Robotics", "Robotics Coach · 2022–2025 · Tustin Unified
     d_sec("Technical Mentorship", d_split([
         ("Mechanical Design", "I guided teams through the full build cycle, from defining the problem to prototyping, assembly, and testing. I helped with machining and robot assembly, and introduced CAD in Inventor, Fusion 360, and SolidWorks as their designs called for it."),
         ("Programming & Controls", "I coached teams in C++, PID control, and autonomous routines. We debugged code together and tuned the control logic until the robot performed reliably enough for matches."),
-        ("Documentation & Judging", "I taught students to keep an engineering notebook, record the reasoning behind each design decision, and present their work clearly in judged interviews."),
-        ("Coaching Approach", "I tried not to hand out answers. Instead, I helped students break a problem into smaller steps, weigh the tradeoffs, and test their own ideas.")],
+        ("Documentation & Judging", "I taught students to keep an engineering notebook, record the reasoning behind each design decision, and present their work clearly in judged interviews.")],
         ["tusd/10.jpg"], "Coaching robotics students")) +
     d_sec("Program & Event Leadership", d_split([
         ("Running Tournaments", "I helped organize about 14 VEX tournaments with more than 35 teams each, serving as head referee, referee, head judge, and judge. I also managed schedules and volunteers, helped with setup and teardown, and resolved rule disputes."),
