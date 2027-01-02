@@ -743,7 +743,7 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Load Case", "The main load on the DIDS is the driver’s legs. We ran a static structural analysis in ANSYS Mechanical, with the load applied as a pressure and the part held by two fixed supports."),
         ("Result", "The first version had a maximum total deformation of 5.70 mm and an average of 1.11 mm. Red marks the most movement, in the middle of the span, and dark blue marks almost none, down at the supports."),
         ("Why Deflection Matters", "The enclosures are right below the panel, so how far it bends under load matters as much as whether it breaks.")],
-        ["bfr/04.jpg"], "ANSYS total deformation of the first DIDS version", flip=True, fit=False) +
+        ["bfr/04.jpg"], "ANSYS total deformation of the first DIDS version", flip=True) +
       d_split([
         ("Foam Mold", "We made a mold of the DIDS out of foam, then sanded it smooth. The carbon fiber takes the shape of whatever it’s laid on, so the mold surface sets the quality of the finished part."),
         ("Carbon-Fiber Layup", "With the mold ready, we did a custom carbon-fiber layup inside it. The cured part is the DIDS frame itself."),
