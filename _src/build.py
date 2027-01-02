@@ -513,6 +513,23 @@ def d_season(name, meta, intro_, items, awards, files, gal=None, flip=False, tal
     pics = ('<div class="d-media three">' + "".join(media(f, alt) for f in files) + "</div>") if tall else trio(files, alt)
     return d_sec(name, f'<div class="d-split{" flip" if flip else ""}"><div class="d-text">{text}</div>{pics}</div>', id_=slugify(name))
 
+def d_feature(name, meta, intro_, lead, items, strip, awards=None, gal=None):
+    """Full-width season: intro beside one large photo, facts in columns, then a photo row at one height.
+    strip is a list of (file, caption); caption may be empty."""
+    more = f'<p class="s-more"><a class="d-link" href="{gal}">Photos &amp; videos <span>&rarr;</span></a></p>' if gal else ""
+    top = f'<div class="f-text"><p class="s-meta">{e(meta)}</p><p class="s-intro">{e(intro_)}</p>{more}</div>'
+    facts = f'<div class="f-facts n{len(items)}">' + "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in items) + "</div>"
+    if lead:
+        head = f'<div class="f-top">{top}<div class="d-media">{img(lead, name + " season")}</div></div>{facts}'
+    else:
+        head = f'<div class="f-top side">{top}{facts}</div>'
+    row = '<div class="f-strip">' + "".join(
+        f'<figure style="flex:{1 / ratio(f):.4f} 1 0"><div style="aspect-ratio:{1 / ratio(f):.4f}">{media(f, c or name + " season")}</div>'
+        + (f"<figcaption>{e(c)}</figcaption>" if c else "") + "</figure>" for f, c in strip) + "</div>"
+    aw = ('<div class="f-awards"><h3>Awards</h3><ul>' + "".join(
+        f"<li><b>{e(a)}</b><span>{e(w)}</span></li>" for a, w in awards) + "</ul></div>") if awards else ""
+    return d_sec(name, head + row + aw, id_=slugify(name))
+
 def d_era(title, meta, paras, file, link, seasons, flip=False):
     ps = "".join(f"<p>{e(p)}</p>" for p in paras)
     pills = "".join(f'<a class="d-link" href="{link}#{slugify(n)}">{e(n)} <span>&rarr;</span></a>' for n in seasons)
@@ -608,21 +625,23 @@ page("vex-iq.html", "VEX IQ — Rhyan Shah", body, "Projects", "Three seasons of
 # ---------------------------------------------------------------- Middle school
 body = (d_hero("Middle School", "2019–2021 · Seventh to eighth grade",
                "Moving from plastic to metal: two seasons in the VEX Robotics Competition.",
-               ["Tower Takeover", "Change Up", "Fabrication", "CAD"], "vex-ms/04.jpg", BACK_VEX) +
+               ["Tower Takeover", "Change Up", "Fabrication", "CAD"], "vex-ms/11.jpg", BACK_VEX) +
     d_sec("Overview", d_overview([
         "In seventh and eighth grade, we moved up from VEX IQ to the VEX Robotics Competition (VRC). This is where I learned iterative engineering: making mistakes, learning from them, and building on them to improve the robot throughout the entire season."], [])) +
-    d_season("Tower Takeover", "2019–2020 · Seventh grade",
+    d_feature("Tower Takeover", "2019–2020 · Seventh grade",
         "My first year in VRC, and my first time working with metal instead of plastic. I learned a lot about manufacturing, since we could now cut and customize our own parts.",
+        "g-ms/09.jpg",
         [("The Game", "Robots scored cubes in goal zones and placed them in towers to raise the value of each color."),
          ("The Robot", "A tray bot. It took in cubes, then tilted its tray vertical to set down the stack. A two-bar lift arm scored in the towers."),
          ("My Role", "Mainly building and strategy. I used the year to learn from the people around me: how to design, how to build, and how to play a 2v2 game.")],
-        ["Tournament Champions, TUSD Regionals", "Tournament Finalists, San Diego Regionals", "Think Award, San Diego Regionals", "Amaze Award, Damien Regionals"],
-        ["vex-ms/05.jpg", "vex-ms/06.jpg", "vex-ms/07.jpg"], "gallery-middle-school.html") +
-    d_season("Change Up", "2020–2021 · Eighth grade",
-        "We didn’t compete this year because of COVID, but we kept designing and developing our own robots.",
+        [("vex-ms/07.jpg", ""), ("vex-ms/06.jpg", ""), ("g-ms/14.jpg", "")],
+        [("Tournament Champions", "TUSD Regionals"), ("Tournament Finalists", "San Diego Regionals"), ("Think Award", "San Diego Regionals"), ("Amaze Award", "Damien Regionals")],
+        "gallery-middle-school.html") +
+    d_feature("Change Up", "2020–2021 · Eighth grade",
+        "We didn’t compete this year because of COVID, but we kept designing and developing our own robots.", None,
         [("The Game", "Robots scored balls into nine goals and connected rows of them."),
-         ("My Role", "Mostly CAD. Only a few of us could be there in person to build, so CAD was how the team kept communicating and designing together.")], None,
-        ["vex-ms/10.jpg", "vex-ms/08.mp4", "vex-ms/09.mp4"], None, flip=True, tall=True) +
+         ("My Role", "Mostly CAD. Only a few of us could be there in person to build, so CAD was how the team kept communicating and designing together.")],
+        [("vex-ms/10.jpg", "CAD model"), ("vex-ms/08.mp4", "Picking up a ball"), ("vex-ms/09.mp4", "Scoring in a goal")]) +
     d_end(("vex-iq.html", "Previous era", "VEX IQ"), ("vex-high-school.html", "Next era", "High School")))
 page("vex-middle-school.html", "Middle School Robotics — Rhyan Shah", body, "Projects", "Middle school VEX Robotics Competition seasons: Tower Takeover and Change Up.")
 

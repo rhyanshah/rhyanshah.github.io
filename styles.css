@@ -859,3 +859,32 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
   .g-row{display:contents}
   .g-row figure{display:block;margin:0 0 10px;break-inside:avoid;border-radius:14px}
 }
+
+/* ---------- full-width season layout (middle school) ---------- */
+.f-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:center}
+.f-top.side{align-items:start}
+.f-top .s-intro{margin-bottom:0}
+.f-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,44px);margin-top:clamp(32px,4vw,48px)}
+.f-facts.n2{grid-template-columns:1fr 1fr}
+.f-top .f-facts{margin-top:0}
+.f-facts .d-blk+.d-blk{margin-top:0}
+.f-strip{display:flex;gap:14px;margin-top:clamp(32px,4vw,48px)}
+.f-strip figure{margin:0;min-width:0}
+.f-strip figure>div{border-radius:18px;overflow:hidden;box-shadow:var(--lift);background:var(--card)}
+.f-strip img,.f-strip video{width:100%;height:100%;object-fit:cover;display:block}
+.f-strip figcaption{margin-top:12px;font-size:.98rem;text-align:center}
+.f-awards{margin-top:clamp(32px,4vw,48px)}
+.f-awards h3{font-size:clamp(1.3rem,1.8vw,1.5rem);line-height:1.2;margin-bottom:14px}
+.f-awards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.f-awards li{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 0 0 1px var(--h-line)}
+.f-awards b{display:block;font-weight:600;color:var(--h-ink);line-height:1.35}
+.f-awards span{display:block;margin-top:4px;font-size:.95rem}
+@media (max-width:900px){.f-awards ul{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .f-top,.f-facts,.f-facts.n2{grid-template-columns:minmax(0,1fr)}
+  .f-strip{flex-wrap:wrap;gap:12px}
+  .f-strip figure{flex:1 1 calc(50% - 6px)!important}
+  .f-strip figure:first-child:has(figcaption),.f-strip figure:nth-child(2):not(:has(figcaption)){flex-basis:100%!important}
+  .f-strip figure:nth-child(2):not(:has(figcaption)){order:-1}
+  .f-awards li{padding:14px 16px}
+}
