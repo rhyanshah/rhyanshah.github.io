@@ -730,6 +730,16 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "bfr/shift-cad.jpg": "The shifting package for our 2027 car (B27)",
+    "bfr/tab-change.jpg": "The tab for last year’s car (B26) and the new one (B27)",
+    "bfr/tab-car.jpg": "Where it sits, at the back of the car",
+    "bfr/tab-new.jpg": "The new tab on the round tube",
+    "bfr/tab-setup.jpg": "FEA setup on the left, mesh on the right",
+    "bfr/tab-stress.jpg": "Upshift stress, in psi",
+    "bfr/tab-deform.jpg": "Upshift deformation, in inches",
+    "bfr/shift-rear.jpg": "The shift cylinder at the back of the car",
+    "bfr/shift-tabs.jpg": "A pair of tabs welded to the older rectangular tube",
+    "bfr/shift-tank.jpg": "The air tank in gold wrap, next to the regulator and valves",
     "bfr/pdm-board.jpg": "The PDM circuit board from the electrical team",
     "bfr/pdm-cad.jpg": "PDM enclosure in CAD, power connector in red",
     "bfr/pdm-cad-2.jpg": "Another lid design, with a larger window",
@@ -759,7 +769,7 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
     d_sec("Overview", d_overview([
         "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. My work is split across two subteams, and this page is divided the same way."], [
         ("Electrical Subteam · Electromechanical Lead", "I lead mechanical design and integration for the car’s electronics: enclosures, the driver impact defense system, the dashboard, mounting, harness routing, and sensor integration"),
-        ("Engine Subteam · Member", "I contribute to the shifting system")])) +
+        ("Engine Subteam · Member", "I work on the pneumatic shifting system: the mounting tabs that hold it to the chassis, and a shield for the pressurized parts")])) +
     d_part("Electrical Subteam", "Electromechanical Lead",
            "A bare circuit board won’t last long around water, heat, and vibration. I design the parts that hold, protect, and connect the car’s electronics so that everything survives the track.") +
     d_sec("Electrical Enclosures", d_overview([
@@ -843,7 +853,36 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Across Teams", "I run design reviews and work with the electrical, chassis, and suspension teams on structure, packaging, tolerances, and serviceability"),
         ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision")]), cls=" sub") +
     d_part("Engine Subteam", "Member",
-           "I’m also a member of the engine subteam, where I have worked on the shifting system for our race car.") +
+           "I work on the system that lets the driver change gears. My part is the structure around it: the tabs that hold it to the chassis and the shield that will cover it.") +
+    d_sec("Pneumatic Shifting System", d_overview([
+        "The shifting system moves the car through its five gears while driving. The driver pulls a paddle, and the system works with the engine and its control unit (ECU) to make the shift using compressed air.",
+        "Every shift has to land in the right gear, and it has to happen fast. Those two goals drive the work on our 2027 car, the B27."], [
+        ("Reliability", "Get rid of misshifts, where the car doesn’t go into the gear the driver asked for"),
+        ("Speed", "Hit our target of 40 ms between the paddle press and the actual shift"),
+        ("My Work", "Design the mounting tabs for the shift cylinder, and a shield for the pressurized parts")]) +
+      d_pins("How a Shift Happens", "Air is stored in the tank and released in short bursts to push the shifter one way or the other.", [
+        (78, 11, "Air tank.", "Holds the compressed air that powers every shift."),
+        (47, 45, "Regulator and fittings.", "Bring the air down to a working pressure of about 90 psi."),
+        (24, 72, "Solenoid valves.", "Open on an electrical signal and send air to one side of the piston or the other."),
+        (66, 90, "Pneumatic cylinder.", "A 1.5-inch piston that pulls for an upshift and pushes for a downshift."),
+        (95, 66, "Mounting tab.", "Holds the end of the cylinder to the chassis. This is the part I worked on.")],
+        "bfr/shift-cad.jpg") +
+      d_split([
+        ("Why It Had to Change", "The tube at the back of the chassis went from rectangular on the B26 to round on the B27. The old tab had a square notch for the old tube, so it couldn’t be welded to the new one."),
+        ("The New Shape", "The new tab has a curved edge that wraps around the round tube and gives the weld a continuous surface to follow. The bolt hole at the bottom holds the end of the shift cylinder."),
+        ("Where the Material Goes", "The tab works as a pair, with one plate on each side of the cylinder’s rod end. The opening in the middle takes out weight and leaves two arms that carry the load up to the tube."),
+        ("Why It Matters for Shifting", "Every shift pushes or pulls on this tab. If it flexes, some of the piston’s travel goes into bending the mount instead of moving the shifter.")],
+        ["bfr/tab-change.jpg", ["bfr/tab-car.jpg", "bfr/tab-new.jpg"]], "Shifting mount tab redesign", flip=True, fit=False) +
+      d_split([
+        ("Load Case", "At 90 psi, the 1.5-inch piston pushes with about 160 lbf. We applied that force at the bolt holes, in line with the cylinder, and fixed the curved edges where the tabs are welded to the chassis."),
+        ("Both Directions", "An upshift puts the mount in tension and a downshift puts it in compression, so we ran both. The force acts about 25.8° from horizontal, matching the angle of the cylinder."),
+        ("Stress", "Peak stress was about 13.2 ksi in both cases, along the lower arm. The tabs are 4130 steel with a yield strength of 63 ksi, which gives a safety factor of about 4.8."),
+        ("Deformation", "The most the tab moved was 0.00159 inches, or about 0.04 mm, at the bolt hole. That keeps the cylinder’s mounting point close to rigid during a shift.")],
+        ["bfr/tab-setup.jpg", ["bfr/tab-stress.jpg", "bfr/tab-deform.jpg"]], "FEA of the shifting mount", fit=False) +
+      d_strip([
+        ("Learning from the Current Hardware", "We started from the shifting system already on the car, looking at how the cylinder, tabs, and rod end fit together before changing the mount."),
+        ("Shifting Shield (In Progress)", "I’m now designing a shield to cover the pressurized system. If something were to fail, the shield would sit between those parts and everything around them.")],
+        ["bfr/shift-rear.jpg", "bfr/shift-tabs.jpg", "bfr/shift-tank.jpg"]), cls=" sub") +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
 # The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
 bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
