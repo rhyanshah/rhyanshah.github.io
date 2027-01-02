@@ -39,7 +39,7 @@ def img(rel, alt="", cls="", zoom=True, lazy=True):
 def vid(rel, cls=""):
     poster = rel[:-4] + ".poster.jpg"
     p = f' poster="assets/{poster}"' if (A / poster).exists() else ""
-    return (f'<video src="assets/{rel}"{p} controls muted playsinline preload="none"'
+    return (f'<video src="assets/{rel}"{p} controls{"" if "-sound" in rel else " muted"} playsinline preload="none"'
             f'{f" class=\"{cls}\"" if cls else ""}></video>')
 
 def media(rel, alt="", cls=""):
@@ -941,11 +941,11 @@ def g(names):
 
 secs = [
     ("The 2026 Car", g("car-sunset car-container car-above car-lights car-front projects/10.jpg bfr/dash-car.jpg dash-night car-trailer")),
-    ("Driving", g("demo-turn demo-close demo-side launch.mp4 demo-road lap.mp4 track-clouds test-clouds")),
-    ("Spring Testing", g("test-night test-skyline test-chassis test-drive.mp4 test-sunset test-night-2 skyline-run.mp4 test-tent night-launch.mp4 scales night-work")),
+    ("Driving", g("demo-turn demo-close demo-side launch-sound.mp4 demo-road lap-sound.mp4 track-clouds test-clouds")),
+    ("Spring Testing", g("test-night test-skyline test-chassis test-drive-sound.mp4 test-sunset test-night-2 skyline-run-sound.mp4 test-tent night-launch-sound.mp4 scales night-work")),
     ("Fall 2025", g("b25-skyline b25-track b25-close b25-corner bfr/02.jpg b25-hills b25-display")),
     ("In the Shop", g("shop-car shop-wide shop-b25 shop-chassis shop-rear shop-work")),
-    ("Dyno Room", g("dyno dyno-2 dyno-3")),
+    ("Dyno Room", g("dyno dyno-desk dyno-engine dyno-2 dyno-3")),
     ("Parts Up Close", g("dash-wheel bfr/dash-fit.jpg bfr/shift-rear.jpg bfr/shift-tank.jpg bfr/12.jpg bfr/07.jpg bfr/pdm-prints.jpg bfr/pdm-board.jpg bfr/shift-torque.jpg")),
 ]
 body = ('<section class="d-hero plain"><div class="wrap"><div><a class="d-back" href="bfr.html"><span>&larr;</span> Berkeley Formula Racing</a>'
