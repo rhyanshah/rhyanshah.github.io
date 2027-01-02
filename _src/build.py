@@ -131,7 +131,7 @@ def overview(role, paras):
 HOMEY = {"index.html", "experience.html", "projects.html", "phillips-connect.html", "msi.html", "tusd-robotics.html", "tpsf-academy.html",
          "vex.html", "vex-iq.html", "vex-middle-school.html", "vex-high-school.html", "gallery-vex-iq.html", "gallery-middle-school.html",
          "gallery-tipping-point.html", "gallery-spin-up.html", "gallery-over-under.html", "gallery-high-stakes.html",
-         "bfr.html", "gallery-bfr.html", "blinkr.html"}
+         "bfr.html", "gallery-bfr.html", "blinkr.html", "wind-turbine.html"}
 
 # ---- homey detail-page helpers
 def d_hero(title, sub, lead, chips, photo, back):
@@ -180,7 +180,7 @@ def d_pins(title, intro, pins, f, flip=False):
 def d_strip(items, files):
     """Short text blocks side by side with one full-width row of photos under them."""
     text = "".join(f'<div class="d-blk"><h3>{e(t)}</h3><p>{e(x)}</p></div>' for t, x in items)
-    return f'<div class="d-strip"><div class="cols">{text}</div>{d_rows([files], "", False)}</div>'
+    return f'<div class="d-strip"><div class="cols">{text}</div>{d_rows([files], "", False) if files else ""}</div>'
 
 def rows_gallery(files, alt, width=1032, target=300, gap=14):
     """Justified rows: every photo and video shows whole, and each row fills the width exactly."""
@@ -520,7 +520,7 @@ TILES = [
     ("Berkeley Formula Racing", "Formula SAE · 2025–present", "Dashboard, driver impact defense system, sealed electronics enclosures, and shifting system work for our combustion race car.", "projects/11.jpg", "bfr.html"),
     ("VEX Robotics", "Robotics · 2016–2025", "Nine seasons, from VEX IQ in elementary school to leading my high school program.", "projects/04.jpg", "vex.html"),
     ("Blinkr", "Smart helmet · 2026", "A helmet and handlebar remote that give scooter, bike, and skateboard riders turn signals and a warning when something is close behind.", "blinkr/01.jpg", "blinkr.html"),
-    ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", None),
+    ("Horizontal-Axis Wind Turbine", "Mechanical design · 2026", "Designed, simulated and 3D printed. Produced 2.216 W at 4,200 RPM, about 11% above target.", "projects/13.jpg", "wind-turbine.html"),
     ("WatchH2O", "Founder · 2024–2025", "A clip-on sink device that gives real-time water-use feedback, with ESP32 firmware written in C++.", "projects/07.jpg", None),
     ("Irvine CubeSat", "Aerospace", "Hands-on work building a small satellite.", "projects/09.jpg", None),
     ("StudyBot", "Software", "A Discord bot that makes studying easier.", "projects/14.jpg", None),
@@ -730,6 +730,16 @@ def d_part(name, role, text):
             f'<p>{e(text)}</p></div></div></section>')
 
 CAPS.update({
+    "wind/rotor.jpg": "The printed rotor on the generator",
+    "wind/rotor-cad.jpg": "Rotor model in SolidWorks",
+    "wind/tower-cad.jpg": "Full turbine model",
+    "wind/exploded.jpg": "The rotor and two tower halves",
+    "wind/fea-deflection.jpg": "Simulated deflection under a 1 kg load",
+    "wind/fea-stress.jpg": "Simulated stress under the same load",
+    "wind/stiff-side.jpg": "Weights pull on the top of the tower through a pulley",
+    "wind/stiff-top.jpg": "The dial indicator measures how far it moves",
+    "wind/spin.webp": "The rotor spinning during the power test",
+    "wind/meter.jpg": "The meter at our peak of 2,216 mW",
     "blinkr/remote-exploded.webp": "Exploded view of the remote",
     "blinkr/helmet-real.jpg": "The finished helmet with its LED strip",
     "blinkr/02.jpg": "Rendering of the turn signal and rear light",
@@ -1007,9 +1017,88 @@ body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
     d_sec("Project Report", '<div class="d-split rep"><div class="d-text"><div class="d-blk"><h3>What’s Inside</h3><p>The full report covers the problem, the design approach, and how each part works, along with the MicroPython code for both boards.</p></div></div>'
           '<a class="rep-card" href="assets/blinkr/blinkr-report.pdf" target="_blank" rel="noopener"><span class="rep-stack">' + img("blinkr/report-page.jpg", "", "under", zoom=False) + img("blinkr/report-cover.jpg", "Title page of the Blinkr project report", "cover", zoom=False) +
           '</span><span class="rep-cap">Open the full report (PDF) <span>&rarr;</span></span></a></div>') +
-    '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("vex.html", "Previous project", "VEX Robotics"), ("projects.html", "All projects", "Projects")) + "</div></section>")
+    '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("vex.html", "Previous project", "VEX Robotics"), ("wind-turbine.html", "Next project", "Wind Turbine")) + "</div></section>")
 body = body.replace('</div><figure class="snap tilt-r"', REPORT + '</div><figure class="snap tilt-r"', 1)
 page("blinkr.html", "Blinkr — Rhyan Shah", body, "Projects",
      "Blinkr: a smart helmet and handlebar remote with turn signals and rear proximity alerts for scooter, bike, and skateboard riders.")
+
+# ---------------------------------------------------------------- Wind turbine
+W_LOAD = [(0.1, .02), (0.2, .06), (0.3, .09), (0.4, .13), (0.5, .16), (0.6, .20), (0.7, .24), (0.8, .28), (0.9, .31), (1.0, .35)]   # kg, mm
+W_POWER = [(0.24, 315.1, 74.36, 1000), (0.40, 287.0, 115.9, 1059), (0.60, 461.5, 276.9, 2033), (0.75, 415.2, 310.5, 1791), (1.00, 643.4, 645.9, 2545), (1.24, 730.7, 908.9, 3149),
+           (1.38, 732.1, 1010, 3161), (1.61, 793.6, 1279, 3506), (1.77, 787.7, 1395, 3830), (2.30, 965.5, 2216, 4200), (2.55, 687.9, 1752, 4779), (2.82, 619.2, 1746, 5005)]   # V, mA, mW, RPM
+
+def w_chart(title, pts, xs, ys, xlab, ylab, tip, mark, goal=None, goal_at="start"):
+    """Single-series line chart. mark: (index, label, dx, dy, anchor). goal: (y, label)."""
+    x0, y0, x1, y1 = 52, 20, 464, 250
+    X = lambda v: x0 + (v - xs[0]) / (xs[-1] - xs[0]) * (x1 - x0)
+    Y = lambda v: y1 - (v - ys[0]) / (ys[-1] - ys[0]) * (y1 - y0)
+    o = "".join(f'<line class="g" x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text x="{x0 - 9}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:g}</text>' for v in ys)
+    o += "".join(f'<text x="{X(v):.1f}" y="{y1 + 20}" text-anchor="middle">{v:,g}</text>' for v in xs)
+    o += f'<text class="ax" x="{(x0 + x1) / 2}" y="{y1 + 42}" text-anchor="middle">{e(xlab)}</text>'
+    if goal:
+        gx, an = (x0 + 6, "start") if goal_at == "start" else (x1, "end")
+        o += f'<line class="goal" x1="{x0}" x2="{x1}" y1="{Y(goal[0]):.1f}" y2="{Y(goal[0]):.1f}"/><text x="{gx}" y="{Y(goal[0]) - 7:.1f}" text-anchor="{an}">{e(goal[1])}</text>'
+    o += '<polyline points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts) + '"/>'
+    i, lab, dx, dy, an = mark
+    o += f'<text class="pk" x="{X(pts[i][0]) + dx:.1f}" y="{Y(pts[i][1]) + dy:.1f}" text-anchor="{an}">{e(lab)}</text>'
+    o += "".join(f'<g class="pt"><circle class="hit" cx="{X(a):.1f}" cy="{Y(b):.1f}" r="13"/><circle class="dot" cx="{X(a):.1f}" cy="{Y(b):.1f}" r="{5.5 if k == i else 4}"/><title>{e(tip(k))}</title></g>' for k, (a, b) in enumerate(pts))
+    return (f'<figure class="w-chart"><figcaption><strong>{e(title)}</strong><span>{e(ylab)}</span></figcaption>'
+            f'<svg viewBox="0 0 480 300" role="img" aria-label="{e(title)}. {e(lab)}. All values are in the table below.">{o}</svg></figure>')
+
+w_pw = sorted((r[3], r[2] / 1000) for r in W_POWER)
+w_rows = lambda rows: "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+W_RESULTS = ('<div class="w-charts">' +
+    w_chart("Power vs. rotor speed", w_pw, [0, 1000, 2000, 3000, 4000, 5000], [0, .5, 1, 1.5, 2, 2.5], "Rotor speed (RPM)", "Watts, in 24.9 mph wind",
+            lambda k: f"{w_pw[k][0]:,} RPM: {w_pw[k][1]:.3f} W", ([a for a, _ in w_pw].index(4200), "2.216 W at 4,200 RPM", -14, -6, "end"), (2, "Goal: 2 W")) +
+    w_chart("Deflection vs. load", W_LOAD, [0, .2, .4, .6, .8, 1], [0, .1, .2, .3, .4, .5], "Load (kg)", "Millimeters at the top of the tower",
+            lambda k: f"{W_LOAD[k][0]:g} kg: {W_LOAD[k][1]:.2f} mm", (9, "0.35 mm at 1 kg", -14, -6, "end"), (.5, "Limit: 0.5 mm")) +
+    '</div><details class="w-data"><summary>See all the test data</summary><div class="w-tabs">'
+    '<table><thead><tr><th>Voltage (V)</th><th>Current (mA)</th><th>Power (mW)</th><th>Speed (RPM)</th></tr></thead><tbody>' +
+    w_rows((f"{a:.2f}", f"{b:.1f}", f"{c:,g}", f"{d:,}") for a, b, c, d in W_POWER) + '</tbody></table>'
+    '<table><thead><tr><th>Load (kg)</th><th>Deflection (mm)</th></tr></thead><tbody>' + w_rows((f"{a:.1f}", f"{b:.2f}") for a, b in W_LOAD) + '</tbody></table></div></details>')
+
+body = (d_hero("Wind Turbine", "ENGIN 26 team project · Spring 2026 · UC Berkeley",
+               "A small 3D-printed wind turbine that my team designed in SolidWorks, simulated, and tested for power and stiffness.",
+               ["SolidWorks", "FEA", "3D printing", "PLA & ABS", "Testing"], "wind/hero.jpg", BACK_PROJ) +
+    d_sec("Overview", d_overview([
+        "Our five-person team had two goals that affect each other: get as much power as possible out of a small rotor, and hold it up with a tower that is stiff but light. We aimed for 2 W of power and less than 0.5 mm of movement under a 1 kg load, and we beat both.",
+        "The limits were tight. The rotor could be no wider than 6 inches, the generator had to sit exactly 16 inches up, and the whole tower had to use less than 17 cubic inches of material. Ours came in at 16.997."], [
+        ("2.216 W", "Peak power at 4,200 RPM in 24.9 mph wind, about 11% above our goal"),
+        ("0.35 mm", "Movement at the top of the tower under a 1 kg sideways load"),
+        ("290.3 g", "Total tower weight, for a stiffness of 26.8 N/mm")])) +
+    d_sec("The Blades", d_split([
+        ("Three Blades", "More blades catch more wind but add drag and weight. Three gave us a good balance of torque, speed, and smooth running, and we used the full 6 inches we were allowed."),
+        ("A Shape for Small Turbines", "Air behaves differently at this size, so a full-scale blade shape wouldn’t work well. We based ours on a curved airfoil from published research on small turbines."),
+        ("Twist", "The tip of a blade moves much faster than the base, so the wind meets it at a different angle. We twisted each blade from about 17° at the hub to 12° in the middle and 6° at the tip, so the whole length works efficiently."),
+        ("From Model to Print", "Each blade is three airfoil profiles joined into one smooth shape in SolidWorks. We printed the rotor in PLA.")],
+        ["wind/rotor.jpg", "wind/rotor-cad.jpg"], "Turbine rotor", fit=False)) +
+    d_sec("The Tower", d_split([
+        ("Five Sides", "Five legs lean in toward the top, with X-shaped bracing on every face. A four-sided tower would have been easier to model, but five sides are more stable and disturb the air behind the rotor less."),
+        ("Saving Weight", "The legs are oval so air moves around them more easily, and the horizontal rods are hollow. That kept us just under the material limit."),
+        ("Generator Mount", "An open half-cylinder holds the 26 mm motor with zip ties, so it is easy to take out and wire up. Honeycomb cutouts make it lighter."),
+        ("Printed in Two Pieces", "The tower was too tall for the printer, so we split it about 10 inches up and added pegs to line up the joint and give the glue more surface. Both halves are ABS.")],
+        [["wind/tower-cad.jpg", "wind/exploded.jpg"]], "Turbine tower model", flip=True, fit=False)) +
+    d_sec("Simulation", d_split([
+        ("Checking It Before Printing", "We ran a finite element analysis (FEA) in SolidWorks with the five feet fixed and a 1 kg load on the generator mount, the same way the real tower would be tested."),
+        ("What It Showed", "It predicted 0.286 mm of movement, mostly at the top, and a minimum safety factor of about 10. Strength was never going to be the problem, so we focused on stiffness.")],
+        [["wind/fea-deflection.jpg", "wind/fea-stress.jpg"]], "Tower simulation", fit=False)) +
+    d_sec("Testing", d_split([
+        ("Stiffness", "We clamped the base to a table and ran a string from the top of the tower over a pulley. We added weight 100 g at a time, up to 1 kg, and recorded the movement with a dial indicator at each step."),
+        ("Real vs. Simulated", "The tower moved 0.35 mm, compared with 0.286 mm in the simulation. The glued joint, the layers in the print, and the way the base was clamped likely account for the difference, since the simulation treats it all as one perfect part.")],
+        [["wind/stiff-side.jpg", "wind/stiff-top.jpg"]], "Stiffness test", flip=True, fit=False) +
+      d_split([
+        ("Power", "A blower pushed 24.9 mph wind at the rotor while an adjustable load drew power from the generator. A laser tachometer tracked the speed using a strip of reflective tape on one blade."),
+        ("Finding the Peak", "We adjusted the load in steps and recorded voltage, current, power, and speed at 12 points. The best was 2.30 V at 965.5 mA, which is 2.216 W.")],
+        [["wind/spin.webp", "wind/meter.jpg"]], "Power test", fit=False)) +
+    d_sec("Results", d_strip([
+        ("Power", "Power climbed with speed up to 4,200 RPM, then dropped as the rotor spun faster with less load on it. At the peak, the turbine turned 14.4% of the wind’s energy into electricity, or 24.3% of the most any turbine could capture."),
+        ("Stiffness", "The tower moved almost perfectly in step with the load, which means it was flexing evenly and nothing was slipping or giving way. It came out to 92.4 N/mm of stiffness per kilogram.")], []) + W_RESULTS) +
+    d_sec("What We’d Change", d_strip([
+        ("Smoother Blades", "The printed layers leave small ridges that disturb the air. Sanding or a thin epoxy coat would help the blades spin faster."),
+        ("Automatic Load Control", "We found the peak by turning a knob. A small controller could adjust the load on its own as the wind changes."),
+        ("A Lighter Tower", "The safety factor shows there is material to spare. A printed lattice could cut weight while keeping the stiffness.")], [])) +
+    '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("blinkr.html", "Previous project", "Blinkr"), ("projects.html", "All projects", "Projects")) + "</div></section>")
+page("wind-turbine.html", "Wind Turbine — Rhyan Shah", body, "Projects",
+     "A 3D-printed horizontal-axis wind turbine designed in SolidWorks, simulated, and tested: 2.216 W at 4,200 RPM with a 290 g tower.")
 
 print("done")

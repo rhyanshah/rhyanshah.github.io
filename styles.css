@@ -908,3 +908,25 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 .rep-cap span{color:var(--sea)}
 @media (prefers-reduced-motion:reduce){.rep-stack img{transition:none}}
 .d-split.rep{align-items:center}
+/* wind turbine charts */
+.w-charts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.w-chart{margin:0;background:var(--card);border-radius:20px;box-shadow:var(--lift);padding:24px 22px 14px}
+.w-chart figcaption strong{display:block;font:600 1.15rem/1.3 var(--h-serif);color:var(--h-ink)}
+.w-chart figcaption span{font:400 .9rem/1.5 var(--h-sans);color:var(--h-soft)}
+.w-chart svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.w-chart text{font:400 12.5px var(--h-sans);fill:var(--h-soft)}
+.w-chart .pk{font-weight:600;font-size:13.5px;fill:var(--h-ink);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.w-chart .g{stroke:var(--h-line);stroke-width:1}
+.w-chart .goal{stroke:var(--h-soft);stroke-width:1.5;stroke-dasharray:5 5}
+.w-chart polyline{fill:none;stroke:var(--sea);stroke-width:2;stroke-linejoin:round}
+.w-chart .dot{fill:var(--sea);stroke:var(--card);stroke-width:2}
+.w-chart .hit{fill:transparent}
+.w-chart .pt:hover .dot{r:7px}
+.w-data{margin-top:22px;font-family:var(--h-sans);color:var(--h-body)}
+.w-data summary{cursor:pointer;font-weight:600;color:var(--sea)}
+.w-tabs{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:16px;align-items:start;overflow-x:auto}
+.w-tabs table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+.w-tabs th,.w-tabs td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--h-line)}
+.w-tabs th{font-weight:600;color:var(--h-ink)}
+@media (max-width:720px){.w-charts,.w-tabs{grid-template-columns:minmax(0,1fr)}.w-chart{padding:20px 14px 10px}.w-chart text{font-size:17px}.w-chart .pk{font-size:18px}.w-tabs th,.w-tabs td{padding:7px 6px;font-size:.85rem}}
+@media (min-width:721px){.d-strip .cols:last-child:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
