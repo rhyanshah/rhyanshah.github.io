@@ -709,28 +709,53 @@ for fname, name, sub, back, secs in GALS:
     page(fname, f"{name} Gallery — Rhyan Shah", body, "Projects", f"{name} VEX robotics photos and videos.")
 
 # ---------------------------------------------------------------- BFR
-body = (d_hero("Berkeley Formula Racing", "Lead Mechanical Engineer, Electrical Subteam · Aug 2025 – present",
-               "Mechanical design for the electronics on a combustion Formula SAE race car, plus shifting system work on the engine side.",
+def d_part(name, role, text):
+    """A band that opens one subteam's part of the page."""
+    return (f'<section class="h-sec d-part"><div class="wrap"><div class="band"><div><h2>{e(name)}</h2><p class="role">{e(role)}</p></div>'
+            f'<p>{e(text)}</p></div></div></section>')
+
+body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subteam Member · Aug 2025 – present",
+               "I work on two subteams of our combustion Formula SAE car. I lead mechanical design for the electrical subteam, and I’m a member of the engine subteam.",
                ["SolidWorks", "ANSYS", "Composites & CNC", "10th overall, FSAE Michigan 2026"], "bfr/03.jpg", BACK_PROJ) +
     d_sec("Overview", d_overview([
-        "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. I lead mechanical design and integration for the electrical subsystem, so I design the parts that hold, protect, and connect the car’s electronics.",
-        "A bare circuit board won’t last long around water, heat, and vibration, and it’s my job to make sure everything survives the track. My work also covers mounting, harness routing, and sensor integration across the car."], [
-        ("Dashboard", "The driver’s controls, switches, lights, and display, packaged around the steering wheel and the driver’s sightlines"),
-        ("Driver Impact Defense", "The driver impact defense system (DIDS), built to protect the driver in a crash"),
-        ("Electrical Enclosures", "Water-resistant housings for the BSPD, PDM, and IMU, sealed with custom silicone gaskets")])) +
-    d_sec("Electromechanical Design", d_split([
-        ("In CAD", "I drive the subsystem CAD and design reviews in SolidWorks. Most of the work is in the interfaces: every part I design has to fit around the chassis, suspension, and wiring."),
-        ("Across Teams", "I coordinate with the electrical, chassis, and suspension teams to resolve structural, packaging, tolerance, and serviceability constraints, so parts can still be reached once the car is built."),
-        ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")],
-        ["projects/10.jpg"], "BFR dashboard")) +
-    d_sec("Enclosures & Fabrication", d_overview([
+        "Berkeley Formula Racing designs and builds a combustion Formula SAE race car. My work is split across two subteams, and this page is divided the same way."], [
+        ("Electrical Subteam · Electromechanical Lead", "I lead mechanical design and integration for the car’s electronics: enclosures, the driver impact defense system, the dashboard, mounting, harness routing, and sensor integration"),
+        ("Engine Subteam · Member", "I contribute to the shifting system")])) +
+    d_part("Electrical Subteam", "Electromechanical Lead",
+           "A bare circuit board won’t last long around water, heat, and vibration. I design the parts that hold, protect, and connect the car’s electronics so that everything survives the track.") +
+    d_sec("Electrical Enclosures", d_overview([
         "The electrical team hands me a circuit board, and I design the box around it. It has to keep out water and dust, handle heat, and stop vibration from cracking the board."], [
-        ("IMU Enclosure", "Housing for the car’s motion sensor, designed to an IP67 target for water and dust"),
-        ("Prototype to Car", "3D-printed boxes sealed with custom silicone gaskets, carried from first prototype through final vehicle assembly"),
-        ("Fabrication", "Carbon-fiber layups, foam molding, CNC machining, and 3D printing for hardware that goes on the car")])) +
-    d_sec("Engine Projects", d_split([
-        ("Shifting System", "On the engine side, I have worked on the shifting system for our race car. The image is a finite element analysis (FEA) from the BFR engine projects.")],
-        ["bfr/04.jpg"], "Finite element analysis from the BFR engine projects", flip=True, fit=False)) +
+        ("BSPD, PDM & IMU", "Water-resistant housings for three of the car’s electronics units, sealed with custom silicone gaskets"),
+        ("IP67 Target", "The housing for the IMU, the car’s motion sensor, is designed to an IP67 target for water and dust"),
+        ("Prototype to Car", "3D-printed boxes carried from first prototype through final vehicle assembly")]), cls=" sub") +
+    d_sec("Driver Impact Defense System (DIDS)", d_overview([
+        "The DIDS is a removable carbon-fiber cover that sits between the driver’s legs and the electrical enclosures on the floor of the car. The driver can rest their legs on it, and it keeps them off the hardware underneath.",
+        "We designed it because contact between the driver and the enclosures came up as a potential danger during testing and at previous competitions."], [
+        ("Protect", "Put a solid barrier between the driver’s legs and the electronics below"),
+        ("Support", "Carry the weight of the driver’s legs without bending down into the enclosures"),
+        ("Service", "Come out of the car easily whenever we need to reach the electronics")]) +
+      d_split([
+        ("Finding the Space", "The enclosures sit on the floorboard just ahead of the seat, directly under the driver’s legs. The cover has to clear the tallest enclosure while taking up as little legroom as possible, all inside the chassis tubes."),
+        ("Setting the Profile", "The red line is an early sketch of the shape, drawn over the full-car CAD. It starts flat on the floorboard, rises in front of the enclosures, curves over the top of them, and comes back down to the floor on the other side."),
+        ("Modeling It", "We modeled the part in SolidWorks from that outline. The flat flanges on both ends give it a surface to mount to, and the raised middle section spans the electronics.")],
+        ["bfr/05.jpg", "bfr/06.jpg"], "CAD of the car and an early sketch of the DIDS profile") +
+      d_split([
+        ("Load Case", "The main load on the DIDS is the driver’s legs. We ran a static structural analysis in ANSYS Mechanical, with the load applied as a pressure and the part held by two fixed supports."),
+        ("Result", "The first version had a maximum total deformation of 5.70 mm and an average of 1.11 mm. Red marks the most movement, in the middle of the span, and dark blue marks almost none, down at the supports."),
+        ("Why Deflection Matters", "The enclosures are right below the panel, so how far it bends under load matters as much as whether it breaks.")],
+        ["bfr/04.jpg"], "ANSYS total deformation of the first DIDS version", flip=True, fit=False) +
+      d_split([
+        ("Foam Mold", "We made a mold of the DIDS out of foam, then sanded it smooth. The carbon fiber takes the shape of whatever it’s laid on, so the mold surface sets the quality of the finished part."),
+        ("Carbon-Fiber Layup", "With the mold ready, we did a custom carbon-fiber layup inside it. The cured part is the DIDS frame itself."),
+        ("Mounting & Service", "The frame attaches to the floorboard with Dual Lock, a reclosable fastener that snaps together and pulls apart. There are no bolts to undo, so the whole cover lifts out when we need to get to the electronics.")],
+        ["bfr/07.jpg"], "Foam mold for the DIDS during sanding"), cls=" sub") +
+    d_sec("Dashboard & Integration", d_split([
+        ("Dashboard", "The dashboard holds the driver’s controls, switches, lights, and display, packaged around the steering wheel and the driver’s sightlines."),
+        ("Across Teams", "Every part I design has to fit around the chassis, suspension, and wiring. I run design reviews and work with those teams on structure, packaging, tolerances, and serviceability."),
+        ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")],
+        ["projects/10.jpg"], "BFR dashboard"), cls=" sub") +
+    d_part("Engine Subteam", "Member",
+           "I’m also a member of the engine subteam, where I have worked on the shifting system for our race car.") +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
 # The original Canva draft sections below are kept for reference. Set SHOW_DRAFTS = True to see them with their prompts.
 bfr_drafts = (    overview("Mechanical Engineer, Electrical Subteam · 2025 – present", [
