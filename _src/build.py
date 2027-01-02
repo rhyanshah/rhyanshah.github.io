@@ -749,11 +749,30 @@ body = (d_hero("Berkeley Formula Racing", "Electromechanical Lead & Engine Subte
         ("Carbon-Fiber Layup", "With the mold ready, we did a custom carbon-fiber layup inside it. The cured part is the DIDS frame itself."),
         ("Mounting & Service", "The frame attaches to the floorboard with Dual Lock, a reclosable fastener that snaps together and pulls apart. There are no bolts to undo, so the whole cover lifts out when we need to get to the electronics.")],
         ["bfr/07.jpg"], "Foam mold for the DIDS during sanding"), cls=" sub") +
-    d_sec("Dashboard & Integration", d_split([
-        ("Dashboard", "The dashboard holds the driver’s controls, switches, lights, and display, packaged around the steering wheel and the driver’s sightlines."),
-        ("Across Teams", "Every part I design has to fit around the chassis, suspension, and wiring. I run design reviews and work with those teams on structure, packaging, tolerances, and serviceability."),
-        ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision.")],
-        ["projects/10.jpg"], "BFR dashboard"), cls=" sub") +
+    d_sec("Dashboard", d_overview([
+        "The dashboard is the driver’s main point of contact with the car’s electronics. It’s a carbon-fiber panel that sits behind the steering wheel and holds the display and every control the driver needs to reach while strapped in.",
+        "We designed it from the components in. We started with what had to fit on the panel, then shaped the panel to fit the chassis."], [
+        ("Display", "The CANARY screen, which shows gear, engine speed, temperature, voltage, and fuel level, with a row of LEDs across the top"),
+        ("Controls", "The emergency stop, fuel pump, and comms, along with the rest of the driver’s buttons and switches"),
+        ("Structure", "Flat carbon-fiber pieces bonded into one panel and fastened to the chassis with screws and nuts")]) +
+      d_split([
+        ("Designing in the Chassis", "We placed the dashboard inside the full chassis model in SolidWorks and designed it in position. That let us check the panel against the frame tubes, the steering wheel, and the driver’s view before cutting anything."),
+        ("Laying Out the Controls", "The screen goes in the center, in line with the steering wheel, and the controls are split between the two sides. The emergency stop sits out in the open on the right, away from the smaller switches."),
+        ("Recessing the Screen", "The CANARY sits in a pocket instead of flat on the panel. Two triangular side walls set its angle, so the screen can tilt separately from the rest of the dashboard.")],
+        ["bfr/09.jpg", "bfr/10.jpg"], "Dashboard CAD and the back of the bonded carbon-fiber panel", fit=False) +
+      d_split([
+        ("Cutting the Pieces", "Every piece of the dashboard is flat, so the whole thing could be cut from carbon-fiber sheet straight from the CAD. The main panel already has its cutouts for the buttons, switches, and mounting hardware."),
+        ("Bonding the Panel", "We joined the pieces with structural adhesive. The side walls and base form the pocket, and the screen’s faceplate closes it off at the back."),
+        ("Why Flat Pieces", "Building a 3D shape out of flat parts meant we didn’t need a mold like we did for the DIDS, and the cutouts could come straight from the model.")],
+        ["bfr/11.jpg", "bfr/12.jpg"], "Cut carbon-fiber dashboard pieces and the assembled panel", flip=True) +
+      d_split([
+        ("In the Car", "The finished panel mounts to the chassis with screws and nuts, so it can be unbolted to get to the wiring behind it."),
+        ("What the Driver Sees", "The screen sits above the top of the steering wheel, so the driver can read it without looking far from the track. The switches, buttons, and emergency stop stay visible on either side of the wheel.")],
+        ["projects/10.jpg"], "The finished dashboard installed in the car", fit=False), cls=" sub") +
+    d_sec("Integration & Testing", d_overview([
+        "The enclosures, DIDS, and dashboard all share the car with other subteams’ parts, so much of my work is in how everything fits together."], [
+        ("Across Teams", "I run design reviews and work with the electrical, chassis, and suspension teams on structure, packaging, tolerances, and serviceability"),
+        ("On the Car", "I use ANSYS and on-car testing to evaluate hardware under driving loads, then feed what I learn back into the next revision")]), cls=" sub") +
     d_part("Engine Subteam", "Member",
            "I’m also a member of the engine subteam, where I have worked on the shifting system for our race car.") +
     '<section class="h-sec h-last d-end"><div class="wrap">' + d_pager(("projects.html", "All projects", "Projects"), ("vex.html", "Next project", "VEX Robotics")) + "</div></section>")
