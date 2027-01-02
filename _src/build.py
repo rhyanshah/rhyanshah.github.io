@@ -613,7 +613,7 @@ page("vex-iq.html", "VEX IQ — Rhyan Shah", body, "Projects", "Three seasons of
 # ---------------------------------------------------------------- Middle school
 body = (d_hero("Middle School", "2019–2021 · Seventh to eighth grade",
                "Moving from plastic to metal: two seasons in the VEX Robotics Competition.",
-               ["Tower Takeover", "Change Up", "Fabrication", "CAD"], "g-ms/12.jpg", BACK_VEX) +
+               ["Tower Takeover", "Change Up", "Fabrication", "CAD"], "vex-ms/06.jpg", BACK_VEX) +
     d_sec("Overview", d_overview([
         "In seventh and eighth grade, we moved up from VEX IQ to the VEX Robotics Competition (VRC). This is where I learned iterative engineering: making mistakes, learning from them, and building on them to improve the robot throughout the entire season."], [])) +
     d_season("Tower Takeover", "2019–2020 · Seventh grade",
