@@ -975,6 +975,11 @@ body = (d_hero("Blinkr", "ME 100 final project · Fall 2026 · UC Berkeley",
         ("Remote", "A 3D-printed, two-button controller that straps to the handlebar"),
         ("Turn Signals", "An LED strip around the helmet that shows left, right, and a steady red rear light"),
         ("Rear Alert", "An ultrasonic sensor and buzzer that warn the rider when something is close behind")])) +
+    d_sec("See It Work", d_split([
+        ("Turn Signals", "Pressing a button on the remote lights up that side of the helmet in amber. Here we turn on one side, then switch to the other."),
+        ("Rear Light", "The red light at the back stays on the whole time, so the rider can be seen even when they aren’t signaling."),
+        ("Rear Alert", "Near the end, we hold a hand behind the helmet to stand in for something getting too close, and the buzzer goes off.")],
+        ["blinkr/demo-sound.mp4"], "Blinkr demo", solo=True), cls=" demo") +
     d_sec("The Remote", d_split([
         ("How It Works", "Press a side to start that turn signal, press it again to cancel, or press the other side to switch. Both hands stay on the handlebars the whole time."),
         ("The Enclosure", "The housing is a two-part 3D print. The base holds the ESP32 microcontroller and a 3.7 V battery, and the lid holds the two switches under larger white caps that are easier to hit while riding. Velcro attaches it to the handlebar, so it can move between vehicles."),

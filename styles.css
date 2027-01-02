@@ -895,3 +895,4 @@ a.x-more:hover span,.x-link:hover .x-more span{transform:translateX(4px)}
 @media (min-width:1180px){.pinned{align-items:center}.m-rows.fit figure.capd{display:flex;flex-direction:column}.fit .capd .cph{flex:1 1 0;min-height:0;aspect-ratio:auto}}
 @media (max-width:720px){.d-strip .cols{grid-template-columns:minmax(0,1fr)}.d-strip .m-row{flex-direction:column}.d-strip .m-row figure{flex:none!important}}
 .d-strip.first{margin-top:0}
+.h-head.demo + .d-split .d-media.solo video{aspect-ratio:9/16;max-width:300px;object-position:center}
